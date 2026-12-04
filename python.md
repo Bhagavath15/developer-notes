@@ -216,7 +216,7 @@ A variable is a name that refers to an object stored in memory.
 It allows us to store and access values in our programs.
 
 ```python
-name = "Bhagavath"
+name = "Peter"
 age = 25
 salary = 45000.50
 ```
@@ -225,7 +225,7 @@ Let's understand the assignment:
 
 - `name`, `age`, and `salary` are variable names.
 - `=` is the assignment operator.
-- `"Bhagavath"` is a string object.
+- `"Peter"` is a string object.
 - `25` is an integer object.
 - `45000.50` is a float object.
 
@@ -240,7 +240,7 @@ Python supports different ways of assigning values.
 ### A. Separate Assignment
 
 ```python
-name = "Bhagavath"
+name = "Peter"
 age = 25
 role = "Developer"
 ```
@@ -250,7 +250,7 @@ Each variable is assigned independently.
 ### B. Multiple Assignment
 
 ```python
-name, age, role = "Bhagavath", 25, "Developer"
+name, age, role = "Peter", 25, "Developer"
 
 print(name)
 print(age)
@@ -260,7 +260,7 @@ print(role)
 **Output:**
 
 ```text
-Bhagavath
+Peter
 25
 Developer
 ```
@@ -269,7 +269,7 @@ Python unpacks the values on the right and assigns them in order.
 
 | Variable | Value |
 | --- | --- |
-| name | "Bhagavath" |
+| name | "Peter" |
 | age | 25 |
 | role | "Developer" |
 
@@ -352,7 +352,7 @@ number1 = 10
 Python treats uppercase and lowercase names differently.
 
 ```python
-name = "Bhagavath"
+name = "Peter"
 Name = "Python"
 NAME = "Developer"
 
@@ -373,7 +373,7 @@ These are three separate variables.
 | _leading_underscore | `_internal_value` | Internal-use convention |
 
 ```python
-user_name = "Bhagavath"
+user_name = "Peter"
 
 MAX_RETRIES = 3
 
@@ -579,7 +579,7 @@ Use `#` to write comments.
 
 ```python
 # Store the user's name
-name = "Bhagavath"
+name = "Peter"
 
 print(name)
 ```
@@ -1546,3 +1546,5063 @@ Identify which values are truthy and falsy.
 - Common conversion functions are `int()`, `float()`, `str()`, `bool()`, and `complex()`.
 
 **Day 3 Completed: Python Data Types and Type Conversion.**
+
+# Day 4 – Python Strings
+
+## 1. What is a String?
+
+A **string** is a sequence of characters used to represent text in Python.
+
+Strings can be created using single quotes, double quotes, or triple quotes.
+
+```python
+name = 'Python'
+language = "Python"
+description = """Python is a programming language."""
+message = '''Welcome to Python learning!'''
+
+print(name)
+print(type(name))  # <class 'str'>
+```
+
+- Single and double quotes are interchangeable.
+- Triple quotes are useful for multiline strings and docstrings.
+- Different quotation styles help avoid unnecessary escaping.
+
+```python
+message = "It's a beautiful day"
+message = 'He said "Hello"'
+```
+
+## 2. String Indexing
+
+**Indexing** means accessing an individual character using its position.
+
+```python
+language = "Python"
+```
+
+| Character | P | y | t | h | o | n |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Positive index | 0 | 1 | 2 | 3 | 4 | 5 |
+| Negative index | -6 | -5 | -4 | -3 | -2 | -1 |
+
+- Positive indexing starts from `0` on the left.
+- Negative indexing starts from `-1` on the right.
+
+```python
+language = "Python"
+
+print(language[0])   # P
+print(language[2])   # t
+print(language[-1])  # n
+print(language[-2])  # o
+```
+
+Accessing an index that doesn't exist raises an `IndexError`.
+
+```python
+print(language[10])  # IndexError
+```
+
+## 3. String Slicing
+
+**Slicing** extracts a portion of a string, whereas indexing accesses a single character.
+
+**Syntax:**
+
+```python
+string[start:end:step]
+```
+
+| Parameter | Meaning |
+| --- | --- |
+| `start` | Starting index (included) |
+| `end` | Ending index (excluded) |
+| `step` | Number of positions to move |
+
+```python
+language = "Python"
+
+print(language[0:3])  # Pyt
+print(language[2:5])  # tho
+print(language[1:])   # ython
+print(language[:4])   # Pyth
+print(language[:])    # Python
+```
+
+When start or end is omitted, Python uses the beginning or end of the string.
+
+**Negative indexing in slicing:**
+
+```python
+language = "Python"
+
+print(language[-3:])    # hon
+print(language[:-2])    # Pyth
+print(language[-4:-1])  # tho
+```
+
+**Step examples:**
+
+```python
+numbers = "123456789"
+
+print(numbers[::1])  # 123456789
+print(numbers[::2])  # 13579
+print(numbers[::3])  # 147
+```
+
+The step controls how many positions Python moves between selected characters.
+
+**Reverse a string:**
+
+```python
+language = "Python"
+print(language[::-1])  # nohtyP
+```
+
+Here, `-1` makes Python move backwards through the string.
+
+## 4. Strings Are Immutable
+
+**Immutable means an existing string cannot be modified after creation.**
+
+```python
+language = "Python"
+language[0] = "J"  # TypeError
+```
+
+You cannot directly replace individual characters.
+
+To get a changed string, create a new one:
+
+```python
+language = "Python"
+language = "J" + language[1:]
+
+print(language)  # Jython
+```
+
+Here:
+
+1. `language[1:]` extracts `"ython"`.
+2. `"J" + "ython"` creates a new string.
+3. The variable now refers to the new string.
+
+**Remember:** We are creating a new string, not modifying the original one.
+
+## 5. Common String Methods
+
+Python provides built-in string methods for modifying, searching, and checking text.
+
+Most string methods return a new value without changing the original string.
+
+### A. Case Conversion
+
+```python
+name = "python programming"
+
+print(name.upper())       # PYTHON PROGRAMMING
+print(name.lower())       # python programming
+print(name.title())       # Python Programming
+print(name.capitalize())  # Python programming
+print(name.swapcase())    # PYTHON PROGRAMMING
+```
+
+| Method | Purpose |
+| --- | --- |
+| `upper()` | Converts to uppercase |
+| `lower()` | Converts to lowercase |
+| `title()` | Capitalizes each word |
+| `capitalize()` | Capitalizes the first character |
+| `swapcase()` | Changes uppercase to lowercase and vice versa |
+
+### B. Removing Whitespace
+
+```python
+message = "   Hello Python   "
+
+print(message.strip())
+print(message.lstrip())
+print(message.rstrip())
+```
+
+| Method | Purpose |
+| --- | --- |
+| `strip()` | Removes whitespace from both ends |
+| `lstrip()` | Removes whitespace from the left |
+| `rstrip()` | Removes whitespace from the right |
+
+Useful when processing user input:
+
+```python
+email = input("Enter your email: ").strip()
+print(email)
+```
+
+### C. Searching and Checking
+
+```python
+message = "Python programming"
+
+print(message.find("programming"))   # 7
+print(message.index("Python"))       # 0
+print(message.count("m"))            # 2
+print(message.startswith("Python"))  # True
+print(message.endswith("ing"))       # True
+```
+
+| Method | Purpose |
+| --- | --- |
+| `find()` | Returns the matching position or `-1` if not found |
+| `index()` | Returns the matching position or raises `ValueError` |
+| `count()` | Counts occurrences |
+| `startswith()` | Checks the beginning of a string |
+| `endswith()` | Checks the ending of a string |
+
+**Interview point:** `find()` and `index()` behave differently when the requested text doesn't exist.
+
+### D. Replacing and Splitting
+
+**replace()** returns a new string with the matching text replaced.
+
+```python
+message = "I love Java"
+updated_message = message.replace("Java", "Python")
+
+print(updated_message)  # I love Python
+```
+
+**split()** converts a string into a list using a separator.
+
+```python
+skills = "React,Python,Node,TypeScript"
+
+result = skills.split(",")
+
+print(result)
+# ['React', 'Python', 'Node', 'TypeScript']
+
+print(type(result))  # <class 'list'>
+```
+
+### E. Joining Strings
+
+**join()** combines an iterable of strings into a single string.
+
+```python
+skills = ["React", "Python", "Node"]
+
+result = ", ".join(skills)
+
+print(result)  # React, Python, Node
+```
+
+Remember:
+
+- `split()` → String to list.
+- `join()` → Iterable of strings to string.
+
+## 6. String Formatting
+
+String formatting allows us to insert variables and expressions into strings.
+
+### A. f-strings (Recommended)
+
+```python
+name = "John"
+age = 25
+
+message = f"My name is {name} and I am {age} years old."
+print(message)
+```
+
+The `f` before the string allows Python to evaluate expressions inside `{}`.
+
+```python
+price = 100
+quantity = 3
+
+print(f"Total price: {price * quantity}")  # Total price: 300
+```
+
+### B. format()
+
+```python
+name = "John"
+age = 25
+
+message = "My name is {} and I am {} years old.".format(name, age)
+print(message)
+```
+
+### C. Old-style Formatting
+
+```python
+name = "John"
+age = 25
+
+message = "My name is %s and I am %d years old." % (name, age)
+print(message)
+```
+
+| Format | Meaning |
+| --- | --- |
+| `%s` | String |
+| `%d` | Integer |
+| `%f` | Floating-point number |
+
+**Remember:** Prefer f-strings in modern Python because they are easier to read and maintain.
+
+## 7. Escape Characters
+
+Escape characters represent special characters inside strings. They begin with a backslash (`\`).
+
+```python
+print("Hello\nPython")
+print("Hello\tPython")
+print("It's a \"beautiful\" day")
+print("C:\\Users\\Developer")
+```
+
+| Escape sequence | Purpose |
+| --- | --- |
+| `\n` | New line |
+| `\t` | Tab |
+| `\\` | Backslash |
+| `\'` | Single quote |
+| `\"` | Double quote |
+
+### Raw Strings
+
+Raw strings treat backslashes as literal characters in most cases.
+
+```python
+path = r"C:\Users\Developer\Python"
+print(path)
+```
+
+Raw strings are useful when working with Windows file paths and regular expressions.
+
+## 8. Useful Built-in String Operations
+
+These are Python built-in functions, not string methods.
+
+```python
+message = "Python Programming"
+
+print(len(message))
+print(max(message))
+print(min(message))
+```
+
+| Function | Purpose |
+| --- | --- |
+| `len()` | Returns the number of characters |
+| `max()` | Returns the character with the highest Unicode code point |
+| `min()` | Returns the character with the lowest Unicode code point |
+
+**Note:** `len()` also counts spaces and other characters.
+
+---
+
+# 9. Interview Questions and Answers
+
+### Q1. What is a string in Python?
+
+A string is a sequence of characters used to represent text. It is created using single, double, or triple quotes.
+
+### Q2. What is the difference between indexing and slicing?
+
+- Indexing accesses a single character.
+- Slicing extracts a portion of a string.
+
+```python
+text = "Python"
+
+print(text[0])    # P
+print(text[0:3])  # Pyt
+```
+
+### Q3. What is the difference between positive and negative indexing?
+
+- Positive indexing starts from `0` on the left.
+- Negative indexing starts from `-1` on the right.
+
+### Q4. Why are strings immutable in Python?
+
+Strings cannot be modified after creation. Any operation that changes their content creates a new string instead.
+
+### Q5. What happens if we access an invalid string index?
+
+Python raises an `IndexError`.
+
+```python
+text = "Python"
+print(text[10])  # IndexError
+```
+
+### Q6. What is the difference between `find()` and `index()`?
+
+Both return the position of matching text.
+
+- `find()` returns `-1` when the text is not found.
+- `index()` raises a `ValueError` when the text is not found.
+
+### Q7. What is the difference between `split()` and `join()`?
+
+- `split()` converts a string into a list.
+- `join()` combines an iterable of strings into one string.
+
+### Q8. What is the difference between `strip()`, `lstrip()`, and `rstrip()`?
+
+- `strip()` removes whitespace from both ends.
+- `lstrip()` removes whitespace from the left.
+- `rstrip()` removes whitespace from the right.
+
+### Q9. How can you reverse a string in Python?
+
+Using slicing with a step of `-1`.
+
+```python
+text = "Python"
+print(text[::-1])  # nohtyP
+```
+
+### Q10. What is the difference between `replace()` and modifying a string directly?
+
+`replace()` returns a new string with the requested changes. It does not modify the original string because strings are immutable.
+
+### Q11. What is an f-string?
+
+An f-string is a way to insert variables and expressions directly into a string using curly braces.
+
+```python
+name = "John"
+print(f"Hello {name}")
+```
+
+### Q12. What is the difference between a normal string and a raw string?
+
+A normal string interprets escape sequences such as `\n`. A raw string treats backslashes as literal characters in most cases.
+
+---
+
+# 10. Hands-on Practice Tasks
+
+Try solving these without looking at solutions. Focus on understanding the logic rather than memorizing methods.
+
+## Level 1 – Basic
+
+**Task 1: String Information**
+
+Create a variable containing your full name and print:
+
+- The complete string.
+- Its length.
+- Its first character.
+- Its last character.
+- Its data type.
+
+**Task 2: Indexing and Slicing**
+
+Given:
+
+```python
+language = "Programming"
+```
+
+Print:
+
+1. First character.
+2. Last character.
+3. First five characters.
+4. Last three characters.
+5. String in reverse order.
+6. Every second character.
+
+**Task 3: Case Conversion**
+
+Given:
+
+```python
+message = "python is interesting"
+```
+
+Print the string in:
+
+1. Uppercase.
+2. Lowercase.
+3. Title case.
+4. Capitalized format.
+
+## Level 2 – Intermediate
+
+**Task 4: Count a Character**
+
+Given:
+
+```python
+text = "programming"
+```
+
+Find how many times the character `"m"` appears without manually counting it.
+
+**Task 5: Reverse a String**
+
+Take a string as input from the user and reverse it using slicing.
+
+Example:
+
+```text
+Input: Python
+Output: nohtyP
+```
+
+**Task 6: Remove Extra Spaces**
+
+Given:
+
+```python
+email = "   developer@gmail.com   "
+```
+
+Remove unnecessary spaces from both ends and print the cleaned email.
+
+**Task 7: Replace Text**
+
+Given:
+
+```python
+message = "I am learning Java"
+```
+
+Replace `"Java"` with `"Python"` and print the updated message.
+
+**Task 8: Split and Join**
+
+Given:
+
+```python
+skills = "React,Python,Node,TypeScript"
+```
+
+1. Convert the string into a list using `split()`.
+2. Print each skill.
+3. Join the list using `" | "` as the separator.
+
+## Level 3 – Problem Solving
+
+**Task 9: Count Vowels**
+
+Take a string from the user and count the total number of vowels (`a`, `e`, `i`, `o`, `u`).
+
+Example:
+
+```text
+Input: programming
+Output: 3
+```
+
+**Task 10: Palindrome Checker**
+
+Check whether a given string reads the same forward and backward.
+
+Example:
+
+```text
+Input: madam
+Output: Palindrome
+```
+
+```text
+Input: python
+Output: Not a palindrome
+```
+
+**Task 11: Character Frequency**
+
+Given:
+
+```python
+text = "banana"
+```
+
+Count how many times each character appears.
+
+Expected result:
+
+```text
+b: 1
+a: 3
+n: 2
+```
+
+**Task 12: Word Counter**
+
+Take a sentence from the user and count the total number of words.
+
+Example:
+
+```text
+Input: Python is easy to learn
+Output: 5
+```
+
+*Hint: Think about which string method can convert a sentence into individual words.*
+
+---
+
+# Day 5 – Python Operators
+
+## 1. What are Operators?
+
+Operators are special symbols or keywords used to perform operations on values and variables.
+
+```python
+a = 10
+b = 5
+
+result = a + b
+print(result)
+```
+
+**Output:**
+
+```text
+15
+```
+
+Here:
+
+- `a` and `b` are operands.
+- `+` is the operator.
+- `a + b` is an expression.
+- `result` stores the evaluated result.
+
+### Types of Operators
+
+| Category | Purpose |
+| --- | --- |
+| Arithmetic | Perform mathematical operations |
+| Assignment | Assign or update values |
+| Comparison | Compare values |
+| Logical | Combine conditions |
+| Membership | Check whether a value exists in a collection |
+| Identity | Check whether two references point to the same object |
+| Bitwise | Perform operations on binary numbers |
+
+Let's understand each one.
+
+---
+
+## 2. Arithmetic Operators
+
+Arithmetic operators perform mathematical calculations.
+
+```python
+a = 20
+b = 6
+```
+
+| Operator | Name | Example | Result |
+| --- | --- | --- | --- |
+| `+` | Addition | `a + b` | 26 |
+| `-` | Subtraction | `a - b` | 14 |
+| `*` | Multiplication | `a * b` | 120 |
+| `/` | Division | `a / b` | 3.333... |
+| `//` | Floor division | `a // b` | 3 |
+| `%` | Modulus | `a % b` | 2 |
+| `**` | Exponentiation | `a ** b` | 64000000 |
+
+```python
+a = 20
+b = 6
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a // b)
+print(a % b)
+print(a ** b)
+```
+
+### Difference between `/`, `//`, and `%`
+
+```python
+print(25 / 7)
+print(25 // 7)
+print(25 % 7)
+```
+
+**Output:**
+
+```text
+3.5714285714285716
+3
+4
+```
+
+Remember:
+
+- `/` returns the division result as a float.
+- `//` performs floor division.
+- `%` returns the remainder.
+
+### Negative number floor division
+
+This is an important interview concept.
+
+```python
+print(10 // 3)
+print(-10 // 3)
+```
+
+**Output:**
+
+```text
+3
+-4
+```
+
+Why does `-10 // 3` return `-4`, not `-3`?
+
+Because Python's floor division rounds down towards negative infinity.
+
+\[
+-10 / 3 = -3.333...
+\]
+
+The nearest integer towards negative infinity is `-4`.
+
+**Important:** Floor division is not simply removing the decimal portion.
+
+### Modulus with negative numbers
+
+```python
+print(10 % 3)
+print(-10 % 3)
+```
+
+**Output:**
+
+```text
+1
+2
+```
+
+Python follows this relationship:
+
+\[
+a = (a // b) \times b + (a \% b)
+\]
+
+For `-10 % 3`:
+
+\[
+-10 = (-4 \times 3) + 2
+\]
+
+Therefore, the result is `2`.
+
+---
+
+## 3. Assignment Operators
+
+Assignment operators assign values to variables or update their existing values.
+
+### Basic assignment
+
+```python
+age = 25
+```
+
+Here, `=` assigns the value `25` to `age`.
+
+### Compound assignment operators
+
+```python
+number = 10
+
+number += 5
+print(number)  # 15
+
+number -= 3
+print(number)  # 12
+
+number *= 2
+print(number)  # 24
+
+number /= 4
+print(number)  # 6.0
+```
+
+| Operator | Equivalent expression |
+| --- | --- |
+| `=` | `x = value` |
+| `+=` | `x = x + value` |
+| `-=` | `x = x - value` |
+| `*=` | `x = x * value` |
+| `/=` | `x = x / value` |
+| `//=` | `x = x // value` |
+| `%=` | `x = x % value` |
+| `**=` | `x = x ** value` |
+
+Example:
+
+```python
+score = 50
+score += 10
+
+print(score)  # 60
+```
+
+This is commonly used for counters, totals, and updating values.
+
+**Important distinction:**
+
+- `=` is assignment.
+- `==` is comparison.
+
+They are not interchangeable.
+
+---
+
+## 4. Comparison Operators
+
+Comparison operators compare two values and return a Boolean result (`True` or `False`).
+
+```python
+a = 10
+b = 20
+
+print(a == b)
+print(a != b)
+print(a > b)
+print(a < b)
+print(a >= b)
+print(a <= b)
+```
+
+**Output:**
+
+```text
+False
+True
+False
+True
+False
+True
+```
+
+| Operator | Meaning |
+| --- | --- |
+| `==` | Equal to |
+| `!=` | Not equal to |
+| `>` | Greater than |
+| `<` | Less than |
+| `>=` | Greater than or equal to |
+| `<=` | Less than or equal to |
+
+### Practical example
+
+Imagine a cricket match.
+
+```python
+runs = 85
+target = 80
+
+print(runs > target)
+```
+
+**Output:**
+
+```text
+True
+```
+
+You can use comparison operators inside conditional statements.
+
+### Chained comparisons
+
+Python allows you to combine comparisons naturally.
+
+```python
+age = 25
+
+print(18 <= age <= 60)
+```
+
+**Output:**
+
+```text
+True
+```
+
+This is equivalent to:
+
+```python
+print(age >= 18 and age <= 60)
+```
+
+Both conditions must be true.
+
+---
+
+## 5. Logical Operators
+
+Logical operators combine multiple conditions.
+
+Python provides three logical operators:
+
+- `and`
+- `or`
+- `not`
+
+### A. AND operator
+
+Returns `True` only when both conditions are true.
+
+| Condition A | Condition B | A and B |
+| --- | --- | --- |
+| True | True | True |
+| True | False | False |
+| False | True | False |
+| False | False | False |
+
+Example:
+
+```python
+age = 25
+has_license = True
+
+print(age >= 18 and has_license)
+```
+
+**Output:**
+
+```text
+True
+```
+
+Both conditions are true.
+
+### B. OR operator
+
+Returns `True` when at least one condition is true.
+
+| Condition A | Condition B | A or B |
+| --- | --- | --- |
+| True | True | True |
+| True | False | True |
+| False | True | True |
+| False | False | False |
+
+Example:
+
+```python
+has_email = False
+has_phone = True
+
+print(has_email or has_phone)
+```
+
+**Output:**
+
+```text
+True
+```
+
+At least one condition is true.
+
+### C. NOT operator
+
+Reverses a Boolean value.
+
+```python
+is_active = True
+
+print(not is_active)
+```
+
+**Output:**
+
+```text
+False
+```
+
+### Short-circuit evaluation
+
+This is an important Python interview topic.
+
+Python does not always evaluate every condition in a logical expression.
+
+**For `and`:**
+
+- If the first operand is falsy, Python stops.
+- It doesn't need to evaluate the second operand.
+
+**For `or`:**
+
+- If the first operand is truthy, Python stops.
+- It doesn't need to evaluate the second operand.
+
+Example:
+
+```python
+print(False and (10 / 0))
+print(True or (10 / 0))
+```
+
+**Output:**
+
+```text
+False
+True
+```
+
+Notice that Python doesn't raise a division-by-zero error because it never evaluates `10 / 0`.
+
+### `and` and `or` don't always return Boolean values
+
+Python's logical operators can return one of their operands.
+
+```python
+print(10 and 20)
+print(0 and 20)
+
+print(10 or 20)
+print(0 or 20)
+```
+
+**Output:**
+
+```text
+20
+0
+10
+20
+```
+
+Why?
+
+- `and` returns the first falsy operand, or the last operand if all are truthy.
+- `or` returns the first truthy operand, or the last operand if all are falsy.
+
+This behavior is useful in Python, but don't confuse it with operators that always return `True` or `False`.
+
+---
+
+## 6. Membership Operators
+
+Membership operators check whether an element exists inside a sequence or collection.
+
+Python provides:
+
+- `in`
+- `not in`
+
+Example:
+
+```python
+skills = ["React", "React Native", "Python", "Node"]
+
+print("Python" in skills)
+print("Java" in skills)
+print("Java" not in skills)
+```
+
+**Output:**
+
+```text
+True
+False
+True
+```
+
+### Membership with strings
+
+```python
+message = "Python programming"
+
+print("Python" in message)
+print("Java" in message)
+print("thon" in message)
+```
+
+**Output:**
+
+```text
+True
+False
+True
+```
+
+Membership is case-sensitive.
+
+```python
+print("python" in "Python")
+```
+
+**Output:**
+
+```text
+False
+```
+
+### Membership with dictionaries
+
+An important detail: membership checks dictionary keys by default, not values.
+
+```python
+user = {
+    "name": "John",
+    "age": 25
+}
+
+print("name" in user)
+print("John" in user)
+print("John" in user.values())
+```
+
+**Output:**
+
+```text
+True
+False
+True
+```
+
+Remember:
+
+- `in user` checks dictionary keys.
+- `in user.values()` checks dictionary values.
+
+---
+
+## 7. Identity Operators
+
+Identity operators check whether two variables refer to the same object in memory.
+
+Python provides:
+
+- `is`
+- `is not`
+
+Remember:
+
+- `==` compares values.
+- `is` compares object identity.
+
+Example:
+
+```python
+first_list = [10, 20]
+second_list = [10, 20]
+third_list = first_list
+
+print(first_list == second_list)
+print(first_list is second_list)
+
+print(first_list == third_list)
+print(first_list is third_list)
+```
+
+**Output:**
+
+```text
+True
+False
+True
+True
+```
+
+Why?
+
+- `first_list` and `second_list` contain the same values, but they are separate objects.
+- `third_list` refers to the same object as `first_list`.
+
+### When should we use `is`?
+
+A very common use case is checking `None`.
+
+```python
+email = None
+
+if email is None:
+    print("Email is not provided")
+```
+
+Prefer:
+
+```python
+email is None
+```
+
+Instead of:
+
+```python
+email == None
+```
+
+For checking `None`, identity comparison is the recommended approach.
+
+---
+
+## 8. Bitwise Operators
+
+Bitwise operators work on the binary representation of integers.
+
+Before learning these operators, let's understand binary numbers.
+
+Computers represent numbers using binary digits:
+
+- `0`
+- `1`
+
+For example:
+
+| Decimal | Binary |
+| --- | --- |
+| 1 | `0001` |
+| 2 | `0010` |
+| 3 | `0011` |
+| 4 | `0100` |
+| 5 | `0101` |
+| 6 | `0110` |
+
+Consider:
+
+```python
+a = 5
+b = 3
+```
+
+Binary representation:
+
+```text
+5 = 0101
+3 = 0011
+```
+
+### A. Bitwise AND (`&`)
+
+Returns `1` only when both corresponding bits are `1`.
+
+```text
+  0101
+& 0011
+------
+  0001
+```
+
+```python
+print(5 & 3)
+```
+
+**Output:**
+
+```text
+1
+```
+
+### B. Bitwise OR (`|`)
+
+Returns `1` when at least one corresponding bit is `1`.
+
+```text
+  0101
+| 0011
+------
+  0111
+```
+
+```python
+print(5 | 3)
+```
+
+**Output:**
+
+```text
+7
+```
+
+### C. Bitwise XOR (`^`)
+
+Returns `1` when the corresponding bits are different.
+
+```text
+  0101
+^ 0011
+------
+  0110
+```
+
+```python
+print(5 ^ 3)
+```
+
+**Output:**
+
+```text
+6
+```
+
+Remember: `^` is bitwise XOR, not modulus.
+
+### D. Bitwise NOT (`~`)
+
+Inverts the bits of a number.
+
+```python
+print(~5)
+```
+
+**Output:**
+
+```text
+-6
+```
+
+Python follows this relationship:
+
+\[
+\sim n = -(n+1)
+\]
+
+Therefore:
+
+\[
+\sim 5 = -6
+\]
+
+### E. Left shift (`<<`)
+
+Moves bits to the left.
+
+```python
+print(5 << 1)
+```
+
+**Output:**
+
+```text
+10
+```
+
+Binary:
+
+```text
+0101 → 1010
+```
+
+For positive integers, shifting left by one position is equivalent to multiplying by 2.
+
+### F. Right shift (`>>`)
+
+Moves bits to the right.
+
+```python
+print(5 >> 1)
+```
+
+**Output:**
+
+```text
+2
+```
+
+Binary:
+
+```text
+0101 → 0010
+```
+
+For positive integers, shifting right by one position is equivalent to floor division by 2.
+
+**Practical note:** Bitwise operations are useful in permissions, flags, low-level programming, and performance-sensitive operations. You don't need to memorize every binary calculation immediately.
+
+---
+
+## 9. Operator Precedence
+
+Now we come to one of today's most important topics.
+
+When an expression contains multiple operators, which operation should Python execute first?
+
+Python follows operator precedence rules.
+
+Consider:
+
+```python
+result = 10 + 5 * 2
+
+print(result)
+```
+
+**Output:**
+
+```text
+20
+```
+
+Why not `30`?
+
+Because multiplication has higher precedence than addition.
+
+Python evaluates:
+
+1. `5 * 2` → `10`
+2. `10 + 10` → `20`
+
+### Common operator precedence order
+
+From higher precedence to lower precedence:
+
+| Priority | Operators | Description |
+| --- | --- | --- |
+| 1 | `()` | Parentheses |
+| 2 | `**` | Exponentiation |
+| 3 | `+x`, `-x`, `~x` | Unary operators |
+| 4 | `*`, `/`, `//`, `%`, `@` | Multiplication and division |
+| 5 | `+`, `-` | Addition and subtraction |
+| 6 | `<<`, `>>` | Bitwise shifts |
+| 7 | `&` | Bitwise AND |
+| 8 | `^` | Bitwise XOR |
+| 9 | `\|` | Bitwise OR |
+| 10 | Comparisons, `in`, `is` | Comparison and membership |
+| 11 | `not` | Logical NOT |
+| 12 | `and` | Logical AND |
+| 13 | `or` | Logical OR |
+
+We are focusing on the commonly used operators here; this is not the entire Python precedence table.
+
+### Example 1: Multiplication and addition
+
+```python
+result = 10 + 5 * 2
+
+print(result)
+```
+
+**Output:** `20`
+
+### Example 2: Parentheses
+
+```python
+result = (10 + 5) * 2
+
+print(result)
+```
+
+**Output:** `30`
+
+Parentheses have higher precedence and allow you to control evaluation order.
+
+### Example 3: Multiple operators
+
+```python
+result = 10 + 20 * 3 - 5
+
+print(result)
+```
+
+Evaluation:
+
+```text
+20 * 3 = 60
+10 + 60 - 5 = 65
+```
+
+**Output:**
+
+```text
+65
+```
+
+### Example 4: Exponentiation
+
+```python
+print(2 ** 3 ** 2)
+```
+
+**Output:**
+
+```text
+512
+```
+
+Why?
+
+Exponentiation is right-associative.
+
+Python evaluates:
+
+```python
+2 ** (3 ** 2)
+```
+
+Which becomes:
+
+```python
+2 ** 9 = 512
+```
+
+Not:
+
+```python
+(2 ** 3) ** 2 = 64
+```
+
+This is a common interview question.
+
+### Precedence vs Associativity
+
+- **Precedence** determines which operator is evaluated first when different operators are used.
+- **Associativity** determines the evaluation direction when operators have the same precedence.
+
+For example:
+
+```python
+print(10 - 5 - 2)
+```
+
+**Output:**
+
+```text
+3
+```
+
+Subtraction is left-associative:
+
+```python
+(10 - 5) - 2
+```
+
+Exponentiation is right-associative:
+
+```python
+2 ** 3 ** 2
+```
+
+is evaluated as:
+
+```python
+2 ** (3 ** 2)
+```
+
+---
+
+## 10. Common Mistakes to Avoid
+
+| Mistake | Correct understanding |
+| --- | --- |
+| `=` and `==` are the same | `=` assigns; `==` compares |
+| `^` means modulus | `^` means bitwise XOR |
+| `is` compares values | `is` compares object identity |
+| `and` always returns Boolean | It can return an operand |
+| `or` always returns Boolean | It can return an operand |
+| `//` removes decimal digits | It rounds down towards negative infinity |
+| `in` checks dictionary values | It checks keys by default |
+| `2 ** 3 ** 2` equals `64` | It equals `512` because exponentiation is right-associative |
+
+---
+
+## 11. Interview Questions and Answers
+
+**Q1. What are operators in Python?**
+
+Operators are symbols or keywords that perform operations on operands, such as arithmetic, comparison, logical, and bitwise operations.
+
+**Q2. What is the difference between `=` and `==`?**
+
+`=` assigns a value, whereas `==` checks whether two values are equal.
+
+**Q3. What is the difference between `is` and `==`?**
+
+`==` compares values; `is` checks whether two references point to the same object.
+
+**Q4. What is short-circuit evaluation?**
+
+Python stops evaluating a logical expression once its result is determined.
+
+For example, `False and something` doesn't evaluate `something`.
+
+**Q5. What is operator precedence?**
+
+Operator precedence determines the order in which operators are evaluated in an expression.
+
+**Q6. What is associativity?**
+
+Associativity determines the evaluation direction when operators have the same precedence.
+
+**Q7. Why does `2 ** 3 ** 2` return `512`?**
+
+Because exponentiation is right-associative. Python evaluates `2 ** (3 ** 2)`.
+
+**Q8. What is the difference between `in` and `not in`?**
+
+`in` checks whether an element exists, while `not in` checks whether it doesn't exist.
+
+**Q9. What does `^` do in Python?**
+
+It performs bitwise XOR, returning `1` for positions where the corresponding bits differ.
+
+**Q10. Why does `-10 // 3` return `-4`?**
+
+Because floor division rounds towards negative infinity, not towards zero.
+
+**Q11. What is the difference between `and` and `&`?**
+
+- `and` is a logical operator that evaluates conditions and supports short-circuiting.
+- `&` is a bitwise AND operator that works on binary representations of integers.
+
+**Q12. What is the result of `10 or 20`?**
+
+It returns `10` because `10` is truthy, so Python short-circuits the expression.
+
+---
+
+## 12. Practical Tasks
+
+Try these without looking up the solutions. We'll review your code line by line.
+
+### Day 5 Task Tracker
+
+**Task 1: Arithmetic operators**
+
+Create two numbers, `25` and `7`. Perform addition, subtraction, multiplication, division, floor division, modulus, and exponentiation. Print every result.
+
+**Task 2: Assignment operators**
+
+Start with `score = 100`. Increase it by 50, decrease it by 20, multiply it by 2, and divide it by 5 using compound assignment operators. Print the final result.
+
+**Task 3: Comparison operators**
+
+Create variables `age = 25` and `minimum_age = 18`. Check greater than, less than, equality, inequality, and whether age is between 18 and 60 using chained comparison.
+
+**Task 4: Logical operators**
+
+Create `age = 25`, `has_license = True`, and `has_vehicle = False`. Check eligibility using AND, OR, and NOT.
+
+**Task 5: Membership operators**
+
+Create a list of cricket skills: batting, bowling, fielding, wicketkeeping. Check whether batting and captaincy exist, and use `not in` for captaincy.
+
+**Task 6: Identity operators**
+
+Create two separate lists with the same values and a third variable referencing the first list. Compare them using `==` and `is`. Explain the results.
+
+**Task 7: Operator precedence**
+
+Predict the result before executing:
+
+```python
+10 + 5 * 2
+(10 + 5) * 2
+2 ** 3 ** 2
+20 - 10 // 3
+```
+
+Print and verify.
+
+**Task 8: Bitwise operators**
+
+Use `a = 5` and `b = 3`. Calculate:
+
+```python
+a & b
+a | b
+a ^ b
+a << 1
+a >> 1
+```
+
+Try to explain the binary results.
+
+---
+
+## 13. Final Knowledge Check
+
+Answer these five questions in your own words:
+
+1. What is the difference between `//` and `%`? Explain using `-10` and `3`.
+2. What is short-circuit evaluation? Why does `False and (10 / 0)` not raise an error?
+3. What is the difference between `and` and `&` in Python?
+4. Why does `2 ** 3 ** 2` return `512` instead of `64`?
+5. What is the difference between `==` and `is`?
+
+---
+
+# Python – Day 6: Conditional Statements
+
+## 1. What are Conditional Statements?
+
+Conditional statements allow a program to make decisions based on whether a condition is `True` or `False`.
+
+For example, imagine a cricket application:
+
+- If a team scores more than the target, it wins.
+- If both teams score the same runs, the match is tied.
+- Otherwise, the second team wins.
+
+Python uses conditional statements to implement this type of decision-making.
+
+---
+
+## 2. The `if` Statement
+
+The `if` statement executes a block of code only when its condition is `True`.
+
+**Syntax:**
+
+```python
+if condition:
+    # Code executes when condition is True
+```
+
+**Example:**
+
+```python
+age = 25
+
+if age >= 18:
+    print("Eligible to vote")
+```
+
+**Output:**
+
+```text
+Eligible to vote
+```
+
+**Explanation:**
+
+1. `age = 25` stores the value.
+2. `age >= 18` checks whether the age is at least 18.
+3. The condition evaluates to `True`.
+4. Python executes the indented block.
+
+### What happens when the condition is False?
+
+```python
+age = 15
+
+if age >= 18:
+    print("Eligible to vote")
+
+print("Program completed")
+```
+
+**Output:**
+
+```text
+Program completed
+```
+
+The `if` block is skipped because the condition is false. The statement outside the block still executes.
+
+---
+
+## 3. Python Indentation
+
+Indentation is the whitespace at the beginning of a line.
+
+Unlike JavaScript or Java, Python uses indentation to define code blocks.
+
+**Correct:**
+
+```python
+age = 25
+
+if age >= 18:
+    print("Eligible")
+    print("You can vote")
+```
+
+**Incorrect:**
+
+```python
+age = 25
+
+if age >= 18:
+print("Eligible")
+```
+
+The incorrect version raises:
+
+```text
+IndentationError
+```
+
+### Important Rules
+
+- Use four spaces for each indentation level.
+- Keep statements in the same block at the same indentation level.
+- Use a colon `:` after conditional statements.
+- Be consistent with indentation.
+- Nested blocks require an additional indentation level.
+
+---
+
+## 4. The `if-else` Statement
+
+When you want to execute one block if a condition is true and another block if it is false, use `if-else`.
+
+**Syntax:**
+
+```python
+if condition:
+    # Executes when True
+else:
+    # Executes when False
+```
+
+**Example:**
+
+```python
+runs = 150
+
+if runs >= 100:
+    print("Century scored")
+else:
+    print("No century")
+```
+
+**Output:**
+
+```text
+Century scored
+```
+
+Change the value:
+
+```python
+runs = 85
+
+if runs >= 100:
+    print("Century scored")
+else:
+    print("No century")
+```
+
+**Output:**
+
+```text
+No century
+```
+
+Only one of these two blocks executes.
+
+**Important:** The `else` block does not have a condition. It executes when the preceding `if` condition is false.
+
+---
+
+## 5. The `if-elif-else` Statement
+
+What if you have multiple conditions?
+
+For example, consider grading a student based on marks.
+
+| Marks    | Grade |
+| -------- | ----- |
+| 90–100   | A     |
+| 80–89    | B     |
+| 70–79    | C     |
+| 60–69    | D     |
+| Below 60 | Fail  |
+
+We can use `if-elif-else`.
+
+**Syntax:**
+
+```python
+if condition1:
+    # First condition
+elif condition2:
+    # Second condition
+elif condition3:
+    # Third condition
+else:
+    # None of the above conditions
+```
+
+**Example:**
+
+```python
+marks = 85
+
+if marks >= 90:
+    print("Grade A")
+elif marks >= 80:
+    print("Grade B")
+elif marks >= 70:
+    print("Grade C")
+elif marks >= 60:
+    print("Grade D")
+else:
+    print("Fail")
+```
+
+**Output:**
+
+```text
+Grade B
+```
+
+### How does Python execute this?
+
+Python checks the conditions from top to bottom.
+
+1. `marks >= 90` → False.
+2. `marks >= 80` → True.
+3. Executes `print("Grade B")`.
+4. Skips all remaining `elif` and `else` blocks.
+
+**Important:** Once a condition is satisfied, Python executes that block and skips the remaining branches.
+
+### Order of conditions matters
+
+Consider:
+
+```python
+marks = 95
+
+if marks >= 60:
+    print("Grade D")
+elif marks >= 90:
+    print("Grade A")
+```
+
+**Output:**
+
+```text
+Grade D
+```
+
+Why?
+
+Because `marks >= 60` is already true. Python never checks the next condition.
+
+This is a common logical mistake.
+
+Always place more specific or higher-range conditions before broader ones when your conditions overlap.
+
+### Validate input ranges
+
+What happens if someone enters `120` marks?
+
+The previous grading example would incorrectly assign Grade A.
+
+A better implementation:
+
+```python
+marks = 120
+
+if marks < 0 or marks > 100:
+    print("Invalid marks")
+elif marks >= 90:
+    print("Grade A")
+elif marks >= 80:
+    print("Grade B")
+elif marks >= 70:
+    print("Grade C")
+elif marks >= 60:
+    print("Grade D")
+else:
+    print("Fail")
+```
+
+**Output:**
+
+```text
+Invalid marks
+```
+
+This demonstrates how comparison and logical operators from Day 5 work together with conditional statements.
+
+---
+
+## 6. Nested `if` Statements
+
+A nested `if` means placing one conditional statement inside another conditional statement.
+
+Use this when a decision depends on another decision.
+
+**Syntax:**
+
+```python
+if condition1:
+    if condition2:
+        # Executes when both conditions are true
+    else:
+        # condition1 is true, condition2 is false
+else:
+    # condition1 is false
+```
+
+**Example:**
+
+```python
+age = 25
+has_license = True
+
+if age >= 18:
+    if has_license:
+        print("You can drive")
+    else:
+        print("License required")
+else:
+    print("You are underage")
+```
+
+**Output:**
+
+```text
+You can drive
+```
+
+### Execution Flow
+
+1. Check `age >= 18`.
+2. If true, check `has_license`.
+3. If the license is available, print `"You can drive"`.
+4. If the license is unavailable, print `"License required"`.
+5. If the age condition is false, print `"You are underage"`.
+
+### Nested conditions vs logical operators
+
+The same logic can sometimes be written without nesting.
+
+**Nested:**
+
+```python
+if age >= 18:
+    if has_license:
+        print("Eligible")
+```
+
+**Using `and`:**
+
+```python
+if age >= 18 and has_license:
+    print("Eligible")
+```
+
+Both work for this scenario.
+
+### When should you use nested conditions?
+
+Use nested conditions when the second decision should only be considered after the first condition succeeds, especially when there are multiple dependent decisions or different outcomes.
+
+Avoid unnecessary nesting because deeply nested code becomes difficult to read and maintain.
+
+---
+
+## 7. Multiple Conditions Using Logical Operators
+
+You already learned `and`, `or`, and `not` on Day 5. Now let's apply them to real scenarios.
+
+### A. AND
+
+Both conditions must be true.
+
+```python
+age = 25
+has_license = True
+
+if age >= 18 and has_license:
+    print("Eligible to drive")
+else:
+    print("Not eligible")
+```
+
+### B. OR
+
+At least one condition must be true.
+
+```python
+has_email = False
+has_phone = True
+
+if has_email or has_phone:
+    print("Contact information available")
+else:
+    print("Contact information missing")
+```
+
+### C. NOT
+
+Reverses a Boolean condition.
+
+```python
+is_blocked = False
+
+if not is_blocked:
+    print("User can access the application")
+```
+
+### D. Combining Conditions
+
+You can combine multiple logical operators in one condition.
+
+```python
+age = 25
+is_verified = True
+is_blocked = False
+
+if age >= 18 and is_verified and not is_blocked:
+    print("Access granted")
+else:
+    print("Access denied")
+```
+
+**Output:**
+
+```text
+Access granted
+```
+
+This kind of condition is commonly used in authentication and authorization logic.
+
+---
+
+## 8. Truthy and Falsy Values in Conditions
+
+Python does not require every condition to explicitly return `True` or `False`.
+
+It evaluates values using truthiness.
+
+### Common Falsy Values
+
+- `False`
+- `None`
+- `0`
+- `0.0`
+- `""` – Empty string
+- `[]` – Empty list
+- `{}` – Empty dictionary
+- `set()` – Empty set
+- `()` – Empty tuple
+
+Most other values are truthy.
+
+**Example:**
+
+```python
+username = ""
+
+if username:
+    print("Username provided")
+else:
+    print("Username is empty")
+```
+
+**Output:**
+
+```text
+Username is empty
+```
+
+Because an empty string is falsy.
+
+### Practical Application
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+if players:
+    print("Players available")
+else:
+    print("No players found")
+```
+
+**Output:**
+
+```text
+Players available
+```
+
+You don't need to write:
+
+```python
+if len(players) > 0:
+```
+
+You can simply write:
+
+```python
+if players:
+```
+
+This is a common Python convention.
+
+### Checking whether a value is empty
+
+```python
+players = []
+
+if not players:
+    print("No players found")
+```
+
+Here, `not` reverses the falsy value into `True`.
+
+---
+
+## 9. Conditional Expression (Ternary Operator)
+
+Sometimes you need to assign a value based on a condition without writing a complete `if-else` block.
+
+Python supports conditional expressions.
+
+**Syntax:**
+
+```python
+value_if_true if condition else value_if_false
+```
+
+**Example:**
+
+```python
+age = 20
+
+status = "Adult" if age >= 18 else "Minor"
+
+print(status)
+```
+
+**Output:**
+
+```text
+Adult
+```
+
+Equivalent normal condition:
+
+```python
+age = 20
+
+if age >= 18:
+    status = "Adult"
+else:
+    status = "Minor"
+
+print(status)
+```
+
+Both produce the same result.
+
+### Another Example
+
+```python
+runs = 85
+
+result = "Century" if runs >= 100 else "No century"
+
+print(result)
+```
+
+**Output:**
+
+```text
+No century
+```
+
+Use conditional expressions for simple decisions. For complex conditions, normal `if-else` is easier to read.
+
+**Important:** Python's conditional expression is often called a ternary operator because it has three parts: the true value, the condition, and the false value.
+
+---
+
+## 10. The `match-case` Statement
+
+Python introduced structural pattern matching in **Python 3.10**.
+
+The `match-case` statement allows you to compare a value against multiple patterns.
+
+It is somewhat similar to `switch-case` in JavaScript, but Python's pattern matching supports more than simple value comparisons.
+
+**Syntax:**
+
+```python
+match variable:
+    case value1:
+        # Code for value1
+    case value2:
+        # Code for value2
+    case _:
+        # Default case
+```
+
+**Example:**
+
+```python
+day = 3
+
+match day:
+    case 1:
+        print("Monday")
+    case 2:
+        print("Tuesday")
+    case 3:
+        print("Wednesday")
+    case 4:
+        print("Thursday")
+    case 5:
+        print("Friday")
+    case _:
+        print("Invalid day")
+```
+
+**Output:**
+
+```text
+Wednesday
+```
+
+### What is `case _`?
+
+The underscore `_` acts as a wildcard pattern.
+
+It matches anything that hasn't matched an earlier case.
+
+It is commonly used as the default case.
+
+### Match-case with application roles
+
+```python
+role = "admin"
+
+match role:
+    case "admin":
+        print("Full access")
+    case "manager":
+        print("Management access")
+    case "user":
+        print("Standard access")
+    case _:
+        print("Unknown role")
+```
+
+### Match-case with multiple values
+
+You can match multiple values in one case using `|`.
+
+```python
+status = 200
+
+match status:
+    case 200 | 201:
+        print("Success")
+    case 400 | 401 | 403:
+        print("Client error")
+    case 500 | 502:
+        print("Server error")
+    case _:
+        print("Unknown status")
+```
+
+**Output:**
+
+```text
+Success
+```
+
+Here, `|` means the pattern can match either value. It is not performing a bitwise operation in this context.
+
+### Match-case vs if-elif
+
+| `if-elif-else`                             | `match-case`                                                        |
+| ------------------------------------------ | ------------------------------------------------------------------- |
+| Supports arbitrary Boolean conditions      | Matches values and structural patterns                              |
+| Works in older Python versions             | Requires Python 3.10+                                               |
+| Suitable for ranges and complex conditions | Suitable for matching structured patterns and specific alternatives |
+| Uses `elif`                                | Uses `case`                                                         |
+
+**Important:** `match-case` is not a replacement for every `if-elif` statement. Choose whichever makes the code clearer.
+
+---
+
+## 11. The `pass` Statement
+
+Sometimes you want to create a conditional block but haven't implemented its logic yet.
+
+Python doesn't allow an empty code block.
+
+This causes an error:
+
+```python
+age = 25
+
+if age >= 18:
+```
+
+To avoid this, use `pass`.
+
+```python
+age = 25
+
+if age >= 18:
+    pass
+else:
+    print("Underage")
+```
+
+`pass` does nothing. It simply acts as a placeholder.
+
+It is useful while building code step by step.
+
+**Important:** `pass` does not stop execution or skip the entire program. It simply performs no operation when Python reaches it.
+
+---
+
+## 12. Common Mistakes to Avoid
+
+| Mistake                             | Correct Approach                                    |
+| ----------------------------------- | --------------------------------------------------- |
+| Forgetting `:`                      | Add a colon after `if`, `elif`, `else`, and `case`  |
+| Incorrect indentation               | Use consistent four-space indentation               |
+| Using `=` inside a condition        | Use `==` for equality comparison                    |
+| Incorrect condition ordering        | Check more specific conditions first                |
+| Writing unnecessary `len(list) > 0` | Use `if list:`                                      |
+| Using deeply nested conditions      | Prefer simpler logical expressions when appropriate |
+| Using `match-case` in Python 3.9    | Use Python 3.10 or newer                            |
+| Writing an empty conditional block  | Use `pass` as a placeholder                         |
+
+---
+
+## 13. Interview Questions and Answers
+
+**Q1. What are conditional statements in Python?**
+
+Conditional statements control program execution based on whether a condition evaluates to true or false.
+
+**Q2. Difference between `if`, `elif`, and `else`?**
+
+- `if` checks the first condition.
+- `elif` checks additional conditions when previous conditions are false.
+- `else` executes when none of the previous conditions are true.
+
+**Q3. Can we use multiple `elif` blocks?**
+
+Yes. Python supports multiple `elif` blocks in one conditional chain.
+
+**Q4. Can we write an `if` statement without `else`?**
+
+Yes. The `else` block is optional.
+
+**Q5. What is a nested if statement?**
+
+A conditional statement placed inside another conditional statement.
+
+**Q6. What is indentation in Python?**
+
+Indentation is the whitespace at the beginning of a line. Python uses it to define code blocks.
+
+**Q7. What is a ternary operator in Python?**
+
+Python's conditional expression allows a value to be selected based on a condition.
+
+```python
+result = "Pass" if marks >= 40 else "Fail"
+```
+
+**Q8. What is `match-case`?**
+
+It is Python's structural pattern-matching statement, introduced in Python 3.10.
+
+**Q9. What is the purpose of `pass`?**
+
+It is a placeholder statement that performs no operation.
+
+**Q10. What are truthy and falsy values?**
+
+Truthy values evaluate to `True` in a condition, while falsy values evaluate to `False`.
+
+Examples:
+
+- Truthy: `10`, `"Python"`, `[1, 2, 3]`
+- Falsy: `0`, `""`, `None`
+
+**Q11. What happens if multiple conditions in an `if-elif` chain are true?**
+
+Only the first matching block executes. Python skips the remaining branches.
+
+**Q12. When should we use nested conditions instead of `and`?**
+
+Use nested conditions when the second decision depends on the outcome of the first, especially when each level has different possible actions. Use `and` for simple conditions that must all be true.
+
+---
+
+## 14. Practical Tasks
+
+Try these tasks without looking for solutions. We'll review your code line by line.
+
+### Day 6 Task Tracker
+
+**Task 1: Positive, Negative or Zero**
+
+Create a number and check whether it is positive, negative, or zero using `if-elif-else`.
+
+**Task 2: Even or Odd**
+
+Create a number and check whether it is even or odd using the modulus operator.
+
+**Task 3: Voting Eligibility**
+
+Create age and citizenship variables. Allow voting only if age is at least 18 and citizenship is `True`. Use `if-else`.
+
+**Task 4: Student Grading**
+
+Create a marks variable.
+
+- Validate that marks are between 0 and 100.
+- Assign A for 90+.
+- Assign B for 80+.
+- Assign C for 70+.
+- Assign D for 60+.
+- Assign Fail otherwise.
+
+**Task 5: Largest of Three Numbers**
+
+Create three numbers and identify the largest using conditional statements. Handle equal values correctly.
+
+**Task 6: Nested Conditions**
+
+Create username, password, and `is_active` variables.
+
+- First check whether the username and password are valid.
+- If valid, check whether the account is active.
+- Print suitable messages for each scenario.
+
+**Task 7: Conditional Expression**
+
+Create a `runs` variable. Assign `"Century"` if runs are at least 100; otherwise assign `"No Century"`, using a conditional expression.
+
+**Task 8: Match-case Calculator**
+
+Create two numbers and an operator variable.
+
+Use `match-case` to perform:
+
+- Addition
+- Subtraction
+- Multiplication
+- Division
+
+Handle an invalid operator and division by zero.
+
+**Task 9: Cricket Match Result**
+
+Create `team_a_runs` and `team_b_runs`.
+
+Determine whether:
+
+- Team A won.
+- Team B won.
+- The match was tied.
+
+Use `if-elif-else`.
+
+---
+
+## 15. Final Knowledge Check
+
+Answer these in your own words:
+
+1. What is the difference between `if`, `elif`, and `else`?
+2. Why does the order of conditions matter in an `if-elif` chain?
+3. What is the difference between nested `if` statements and using `and`?
+4. What are truthy and falsy values? Give three examples of each.
+5. What is the difference between `match-case` and `if-elif-else`?
+6. What is a conditional expression? Write one example.
+7. What is the purpose of the `pass` statement?
+
+---
+
+# Day 7 – Python Loops
+
+## 1. What are Loops?
+
+A **loop** allows us to execute a block of code repeatedly without writing the same statements multiple times.
+
+For example, printing numbers from 1 to 5 without a loop:
+
+```python
+print(1)
+print(2)
+print(3)
+print(4)
+print(5)
+```
+
+Using a loop:
+
+```python
+for number in range(1, 6):
+    print(number)
+```
+
+**Output:**
+
+```text
+1
+2
+3
+4
+5
+```
+
+### Why do we need loops?
+
+Loops are useful when:
+
+- Repeating a task multiple times.
+- Iterating through strings and collections.
+- Processing player records or match data.
+- Validating user input.
+- Performing calculations repeatedly.
+
+For example, in ScoreWick, we can use loops to display player names or calculate total runs.
+
+Python provides two primary types of loops:
+
+1. `for` loop
+2. `while` loop
+
+---
+
+## 2. For Loop
+
+A `for` loop is used to iterate over an iterable, executing a block of code for each item.
+
+### Syntax
+
+```python
+for variable in sequence:
+    # Code to execute
+```
+
+**Example:**
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Gill"]
+
+for player in players:
+    print(player)
+```
+
+**Output:**
+
+```text
+Virat
+Rohit
+Dhoni
+Gill
+```
+
+### How does it work?
+
+1. Python takes the first item from the list.
+2. Assigns it to the `player` variable.
+3. Executes the loop body.
+4. Moves to the next item.
+5. Repeats until all items are processed.
+
+The loop variable is assigned a new value during every iteration.
+
+### Iterating through a string
+
+Strings are iterable, so we can loop through individual characters.
+
+```python
+language = "Python"
+
+for character in language:
+    print(character)
+```
+
+**Output:**
+
+```text
+P
+y
+t
+h
+o
+n
+```
+
+### Iterating through numbers using `range()`
+
+The `range()` function provides a sequence of integers, commonly used with `for` loops.
+
+**Syntax:**
+
+```python
+range(start, stop, step)
+```
+
+| Parameter | Description | Default |
+| --- | --- | --- |
+| `start` | Starting number (inclusive) | `0` |
+| `stop` | Ending boundary (exclusive) | Required |
+| `step` | Increment or decrement | `1` |
+
+**Example 1: `range(stop)`**
+
+```python
+for number in range(5):
+    print(number)
+```
+
+Output:
+
+```text
+0
+1
+2
+3
+4
+```
+
+**Example 2: `range(start, stop)`**
+
+```python
+for number in range(1, 6):
+    print(number)
+```
+
+Output:
+
+```text
+1
+2
+3
+4
+5
+```
+
+**Example 3: `range(start, stop, step)`**
+
+```python
+for number in range(2, 11, 2):
+    print(number)
+```
+
+Output:
+
+```text
+2
+4
+6
+8
+10
+```
+
+**Example 4: Decrementing using a negative step**
+
+```python
+for number in range(5, 0, -1):
+    print(number)
+```
+
+Output:
+
+```text
+5
+4
+3
+2
+1
+```
+
+**Important:**
+
+- The `start` value is included.
+- The `stop` value is always excluded.
+- The `step` determines how much the value changes each iteration.
+- The step cannot be zero.
+
+---
+
+## 3. Using `range()` with `len()`
+
+Sometimes we need the index of each item rather than just the item itself.
+
+**Example:**
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+for index in range(len(players)):
+    print(index, players[index])
+```
+
+Output:
+
+```text
+0 Virat
+1 Rohit
+2 Dhoni
+```
+
+Here:
+
+- `len(players)` returns `3`.
+- `range(3)` provides `0, 1, 2`.
+- `players[index]` accesses the item at that index.
+
+### Better approach: `enumerate()`
+
+Python provides `enumerate()` to access both the index and value while iterating.
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+for index, player in enumerate(players):
+    print(index, player)
+```
+
+Output:
+
+```text
+0 Virat
+1 Rohit
+2 Dhoni
+```
+
+We will study `enumerate()` in more detail when learning Python's built-in functions.
+
+---
+
+## 4. While Loop
+
+A `while` loop executes a block of code repeatedly as long as its condition is `True`.
+
+### Syntax
+
+```python
+while condition:
+    # Code to execute
+```
+
+**Example:**
+
+```python
+number = 1
+
+while number <= 5:
+    print(number)
+    number += 1
+```
+
+Output:
+
+```text
+1
+2
+3
+4
+5
+```
+
+### How does it work?
+
+1. Initialize `number = 1`.
+2. Check whether `number <= 5`.
+3. If the condition is true, execute the loop body.
+4. Print the current number.
+5. Increment the number by 1.
+6. Check the condition again.
+7. Stop when the condition becomes false.
+
+### Important: Avoid infinite loops
+
+An infinite loop occurs when the loop condition never becomes false.
+
+**Incorrect example:**
+
+```python
+number = 1
+
+while number <= 5:
+    print(number)
+```
+
+This loop never stops because `number` is never updated.
+
+**Correct example:**
+
+```python
+number = 1
+
+while number <= 5:
+    print(number)
+    number += 1
+```
+
+**Remember:** Make sure the loop has a condition that can eventually become false, unless an intentional infinite loop has an explicit exit mechanism.
+
+---
+
+## 5. Difference Between `for` and `while`
+
+| `for` loop | `while` loop |
+| --- | --- |
+| Iterates over an iterable or sequence | Executes while a condition is true |
+| Useful when processing collections | Useful when repetition depends on a condition |
+| Iteration is generally managed automatically | You often manage the condition and updates manually |
+| Commonly used with lists, strings, tuples and `range()` | Commonly used for input validation and repeated attempts |
+
+**Example – `for`:**
+
+```python
+for number in range(1, 6):
+    print(number)
+```
+
+**Example – `while`:**
+
+```python
+number = 1
+
+while number <= 5:
+    print(number)
+    number += 1
+```
+
+Both produce the same output, but their looping mechanisms are different.
+
+---
+
+## 6. Break Statement
+
+The `break` statement immediately terminates the nearest enclosing loop.
+
+**Example:**
+
+```python
+for number in range(1, 11):
+    if number == 5:
+        break
+
+    print(number)
+```
+
+Output:
+
+```text
+1
+2
+3
+4
+```
+
+When `number == 5`, Python executes `break` and exits the loop.
+
+### Real-world example
+
+Imagine searching for a particular player.
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Gill"]
+
+for player in players:
+    if player == "Dhoni":
+        print("Player found")
+        break
+```
+
+Output:
+
+```text
+Player found
+```
+
+Once the player is found, there is no need to continue searching.
+
+**Important:** `break` exits only the nearest enclosing loop. It does not automatically terminate every outer loop in a nested loop structure.
+
+---
+
+## 7. Continue Statement
+
+The `continue` statement skips the remaining statements in the current iteration and moves to the next iteration.
+
+**Example:**
+
+```python
+for number in range(1, 6):
+    if number == 3:
+        continue
+
+    print(number)
+```
+
+Output:
+
+```text
+1
+2
+4
+5
+```
+
+When `number == 3`, Python skips `print(number)` and continues with the next iteration.
+
+### Real-world example
+
+Print only active players.
+
+```python
+players = [
+    {"name": "Virat", "is_active": True},
+    {"name": "Rohit", "is_active": False},
+    {"name": "Dhoni", "is_active": True}
+]
+
+for player in players:
+    if not player["is_active"]:
+        continue
+
+    print(player["name"])
+```
+
+Output:
+
+```text
+Virat
+Dhoni
+```
+
+---
+
+## 8. Pass Statement
+
+The `pass` statement is a placeholder that does nothing when executed.
+
+It allows us to write syntactically valid code when we haven't implemented the logic yet.
+
+**Example:**
+
+```python
+for number in range(1, 6):
+    if number == 3:
+        pass
+
+    print(number)
+```
+
+Output:
+
+```text
+1
+2
+3
+4
+5
+```
+
+Unlike `break` and `continue`, `pass` does not change loop execution.
+
+### Difference Between `break`, `continue` and `pass`
+
+| Statement | Behaviour |
+| --- | --- |
+| `break` | Terminates the nearest enclosing loop |
+| `continue` | Skips the current iteration |
+| `pass` | Does nothing; execution continues normally |
+
+---
+
+## 9. Nested Loops
+
+A nested loop means placing one loop inside another loop.
+
+**Example:**
+
+```python
+for row in range(1, 4):
+    for column in range(1, 4):
+        print(row, column)
+```
+
+Output:
+
+```text
+1 1
+1 2
+1 3
+2 1
+2 2
+2 3
+3 1
+3 2
+3 3
+```
+
+### How does it work?
+
+- The outer loop runs three times.
+- For each outer iteration, the inner loop runs three times.
+- Total executions of the inner loop body: `3 × 3 = 9`.
+
+### Pattern example
+
+```python
+for row in range(1, 5):
+    for column in range(row):
+        print("*", end=" ")
+
+    print()
+```
+
+Output:
+
+```text
+*
+* *
+* * *
+* * * *
+```
+
+**New concept: `end` in `print()`**
+
+Normally, `print()` moves to a new line after printing.
+
+```python
+print("Hello")
+print("Python")
+```
+
+Output:
+
+```text
+Hello
+Python
+```
+
+Using `end=" "` prevents `print()` from moving to a new line.
+
+```python
+print("Hello", end=" ")
+print("Python")
+```
+
+Output:
+
+```text
+Hello Python
+```
+
+In the pattern example:
+
+- `end=" "` keeps printing stars on the same line.
+- The final `print()` moves to the next line.
+
+Nested loops are useful for working with tables, grids, matrices and tournament schedules.
+
+---
+
+## 10. Else with Loops
+
+Python supports an `else` block with both `for` and `while` loops.
+
+The `else` block executes when the loop finishes normally, without being terminated by `break`.
+
+### For loop with else
+
+```python
+for number in range(1, 6):
+    print(number)
+else:
+    print("Loop completed")
+```
+
+Output:
+
+```text
+1
+2
+3
+4
+5
+Loop completed
+```
+
+### What happens when `break` is used?
+
+```python
+for number in range(1, 6):
+    if number == 3:
+        break
+
+    print(number)
+else:
+    print("Loop completed")
+```
+
+Output:
+
+```text
+1
+2
+```
+
+The `else` block does not execute because the loop terminated using `break`.
+
+### While loop with else
+
+```python
+number = 1
+
+while number <= 3:
+    print(number)
+    number += 1
+else:
+    print("Loop completed")
+```
+
+Output:
+
+```text
+1
+2
+3
+Loop completed
+```
+
+### Real-world example: Searching for a player
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+search_name = "Gill"
+
+for player in players:
+    if player == search_name:
+        print("Player found")
+        break
+else:
+    print("Player not found")
+```
+
+Output:
+
+```text
+Player not found
+```
+
+**Important:**
+
+- Loop `else` is not the same as an ordinary `if-else`.
+- It executes when the loop completes normally without encountering `break`.
+- It does not execute if the loop is terminated using `break`.
+
+---
+
+## 11. Choosing Between Loops
+
+| Scenario | Recommended loop |
+| --- | --- |
+| Iterate through players | `for` |
+| Print numbers from 1 to 100 | `for` |
+| Process every match in a list | `for` |
+| Ask for a password until correct | `while` |
+| Repeat until the user chooses to exit | `while` |
+| Search a collection and stop when found | `for` with `break` |
+
+---
+
+## 12. Common Mistakes
+
+### Mistake 1: Forgetting to update the while-loop variable
+
+```python
+number = 1
+
+while number <= 5:
+    print(number)
+```
+
+This creates an infinite loop because the condition never becomes false.
+
+### Mistake 2: Incorrect range boundary
+
+```python
+for number in range(1, 5):
+    print(number)
+```
+
+Output:
+
+```text
+1
+2
+3
+4
+```
+
+It does not print `5` because the stop value is excluded.
+
+### Mistake 3: Confusing break and continue
+
+- `break` exits the loop.
+- `continue` skips only the current iteration.
+
+### Mistake 4: Incorrect indentation
+
+```python
+for number in range(1, 4):
+    print(number)
+
+print("Completed")
+```
+
+Here, `"Completed"` executes after the loop, not during every iteration.
+
+### Mistake 5: Forgetting that nested loops multiply iterations
+
+If the outer loop executes 3 times and the inner loop executes 4 times per outer iteration, the inner loop body executes:
+
+`3 × 4 = 12` times.
+
+---
+
+# 13. Interview Questions and Answers
+
+**Q1. What is a loop in Python?**
+
+A loop executes a block of code repeatedly while iterating over an iterable or while a condition remains true.
+
+**Q2. What are the two main types of loops in Python?**
+
+`for` and `while`.
+
+**Q3. What is the difference between `for` and `while`?**
+
+A `for` loop iterates over an iterable, whereas a `while` loop executes as long as its condition is true.
+
+**Q4. What is the purpose of `range()`?**
+
+It provides a sequence of integers, commonly used for repeating a loop a specific number of times.
+
+**Q5. What is an infinite loop?**
+
+A loop that never terminates because its condition never becomes false or it has no exit mechanism.
+
+**Q6. What is the difference between `break` and `continue`?**
+
+`break` terminates the loop, whereas `continue` skips the current iteration.
+
+**Q7. What is the purpose of `pass`?**
+
+It acts as a placeholder and performs no operation.
+
+**Q8. What is a nested loop?**
+
+A loop placed inside another loop.
+
+**Q9. Can we use `else` with loops?**
+
+Yes. The `else` block executes when the loop completes normally without encountering `break`.
+
+**Q10. What is the difference between `range(5)` and `range(1, 5)`?**
+
+- `range(5)` provides `0, 1, 2, 3, 4`.
+- `range(1, 5)` provides `1, 2, 3, 4`.
+
+**Q11. Can we use `break` outside a loop?**
+
+No. Python raises a `SyntaxError`.
+
+**Q12. Can we use `continue` inside a while loop?**
+
+Yes. Both `for` and `while` loops support `continue`.
+
+---
+
+# 14. Practical Tasks
+
+Try to solve these yourself. Don't look for solutions before attempting them.
+
+### Task 1: Print numbers
+
+Use a `for` loop to print numbers from 1 to 20.
+
+Also print only even numbers between 1 and 20.
+
+### Task 2: Sum of numbers
+
+Calculate the sum of all numbers from 1 to 100 using a loop.
+
+Expected output:
+
+```text
+5050
+```
+
+### Task 3: Multiplication table
+
+Create a multiplication table for a given number.
+
+Example:
+
+```python
+number = 5
+```
+
+Expected output:
+
+```text
+5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+...
+5 x 10 = 50
+```
+
+### Task 4: Factorial
+
+Calculate the factorial of a given number using a loop.
+
+Example:
+
+```python
+number = 5
+```
+
+Expected output:
+
+```text
+120
+```
+
+Remember:
+
+`5! = 5 × 4 × 3 × 2 × 1 = 120`
+
+### Task 5: Reverse a number
+
+Reverse a given integer using a `while` loop.
+
+Example:
+
+```python
+number = 12345
+```
+
+Expected output:
+
+```text
+54321
+```
+
+Hint: Explore the `%` and `//` operators from Day 5.
+
+### Task 6: Count digits
+
+Count the number of digits in a given integer using a loop.
+
+Example:
+
+```python
+number = 123456
+```
+
+Expected output:
+
+```text
+6
+```
+
+### Task 7: Find vowels
+
+Given a string, count the total number of vowels using a loop.
+
+Example:
+
+```python
+text = "programming"
+```
+
+Expected output:
+
+```text
+3
+```
+
+Count every vowel occurrence, not just distinct vowels.
+
+### Task 8: Skip and stop
+
+Print numbers from 1 to 20 with these rules:
+
+- Skip multiples of 3 using `continue`.
+- Stop the loop when the number reaches 15 using `break`.
+
+Expected output:
+
+```text
+1
+2
+4
+5
+7
+8
+10
+11
+13
+14
+```
+
+### Task 9: Password validation
+
+Use a `while` loop to repeatedly ask the user to enter a password until they enter the correct password.
+
+For this exercise:
+
+```python
+correct_password = "python123"
+```
+
+Expected behaviour:
+
+```text
+Enter password: hello
+Incorrect password
+
+Enter password: python123
+Login successful
+```
+
+Use `input()` to accept user input.
+
+### Task 10: Nested loop pattern
+
+Print the following pattern using nested loops:
+
+```text
+1
+1 2
+1 2 3
+1 2 3 4
+1 2 3 4 5
+```
+
+---
+
+# 15. Week 1 – Revision Assessment
+
+You have now covered the first seven days. These questions combine the concepts from the entire week.
+
+### Section A: Fundamentals
+
+1. What is Python, and why is it called a dynamically typed language?
+2. What is the difference between an interpreter and a compiler? Explain how CPython executes Python code.
+3. What are variables in Python?
+4. What is the difference between `==` and `is`?
+5. Why are strings immutable?
+6. What is the difference between `int`, `float`, `bool`, and `NoneType`?
+7. What is the difference between `/`, `//`, and `%`?
+
+### Section B: Operators and Conditions
+
+**Question 8: What is the output?**
+
+```python
+print(10 + 5 * 2)
+print(2 ** 3 ** 2)
+print(-10 // 3)
+print(-10 % 3)
+```
+
+1. What is short-circuit evaluation?
+2. What is the difference between `and` and `&`?
+3. What is the difference between `if-elif-else` and `match-case`?
+4. What are truthy and falsy values?
+
+### Section C: Predict the Output
+
+**Question 13**
+
+```python
+value = 10
+
+if value > 5:
+    print("A")
+elif value > 8:
+    print("B")
+else:
+    print("C")
+```
+
+**Question 14**
+
+```python
+for number in range(1, 6):
+    if number == 3:
+        continue
+
+    print(number)
+```
+
+**Question 15**
+
+```python
+number = 1
+
+while number <= 5:
+    if number == 4:
+        break
+
+    print(number)
+    number += 1
+else:
+    print("Completed")
+```
+
+**Question 16**
+
+```python
+for number in range(1, 4):
+    for value in range(1, 3):
+        print(number, value)
+```
+
+---
+
+# Python – Day 8: Lists
+
+---
+
+## 1. What is a List?
+
+A **list** is an ordered, mutable collection used to store multiple items in a single variable.
+
+Instead of creating separate variables:
+
+```python
+player1 = "Virat"
+player2 = "Rohit"
+player3 = "Dhoni"
+```
+
+We can store all the players in one list:
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+```
+
+### Important Characteristics of Lists
+
+1. **Ordered:** Items maintain their insertion order.
+2. **Mutable:** We can add, update, and remove elements.
+3. **Allows duplicates:** The same value can appear multiple times.
+4. **Allows different data types:** A list can contain strings, integers, floats, booleans, and other objects.
+5. **Indexed:** We can access elements using their positions.
+6. **Dynamic size:** Lists can grow or shrink during program execution.
+
+Example:
+
+```python
+player_details = ["Virat", 85, 60.5, True, None]
+
+print(player_details)
+```
+
+Output:
+
+```text
+['Virat', 85, 60.5, True, None]
+```
+
+Unlike arrays in some other languages, Python lists can contain values of different data types.
+
+---
+
+## 2. Creating Lists
+
+Lists are created using square brackets `[]`.
+
+### 2.1 Empty List
+
+```python
+players = []
+
+print(players)
+```
+
+Output:
+
+```text
+[]
+```
+
+We can also use the `list()` constructor:
+
+```python
+players = list()
+
+print(players)
+```
+
+### 2.2 List with Elements
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+runs = [85, 65, 42]
+
+prices = [100.5, 250.75, 500.0]
+```
+
+### 2.3 Mixed Data Types
+
+```python
+player = ["Virat", 85, 60.5, True]
+```
+
+### 2.4 Duplicate Elements
+
+```python
+runs = [50, 75, 50, 100, 75]
+
+print(runs)
+```
+
+Output:
+
+```text
+[50, 75, 50, 100, 75]
+```
+
+Duplicates are allowed in Python lists.
+
+### 2.5 Creating a List from Another Iterable
+
+The `list()` constructor converts an iterable into a list.
+
+Example using a string:
+
+```python
+name = "Python"
+
+characters = list(name)
+
+print(characters)
+```
+
+Output:
+
+```text
+['P', 'y', 't', 'h', 'o', 'n']
+```
+
+Example using `range()`:
+
+```python
+numbers = list(range(1, 6))
+
+print(numbers)
+```
+
+Output:
+
+```text
+[1, 2, 3, 4, 5]
+```
+
+You can also convert tuples and other iterables into lists.
+
+---
+
+## 3. Accessing List Elements – Indexing
+
+Each element in a list has an index.
+
+Python uses **zero-based indexing**, meaning the first element starts at index `0`.
+
+Example:
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Gill"]
+
+print(players[0])
+print(players[1])
+print(players[2])
+print(players[3])
+```
+
+Output:
+
+```text
+Virat
+Rohit
+Dhoni
+Gill
+```
+
+### 3.1 Positive Indexing
+
+Positive indexing starts from the beginning of the list.
+
+| Index | Element |
+| ----- | ------- |
+| `0`   | Virat   |
+| `1`   | Rohit   |
+| `2`   | Dhoni   |
+| `3`   | Gill    |
+
+Index increases from left to right.
+
+### 3.2 Negative Indexing
+
+Negative indexing starts from the end of the list.
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Gill"]
+
+print(players[-1])
+print(players[-2])
+print(players[-3])
+print(players[-4])
+```
+
+Output:
+
+```text
+Gill
+Dhoni
+Rohit
+Virat
+```
+
+| Index | Element |
+| ----- | ------- |
+| `-4`  | Virat   |
+| `-3`  | Rohit   |
+| `-2`  | Dhoni   |
+| `-1`  | Gill    |
+
+**Important:** Index `-1` always refers to the last element.
+
+### 3.3 Index Out of Range
+
+Accessing an index that doesn't exist raises an `IndexError`.
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+print(players[5])
+```
+
+Output:
+
+```text
+IndexError: list index out of range
+```
+
+You can check the list length using `len()` before accessing an index.
+
+```python
+if len(players) > 5:
+    print(players[5])
+```
+
+---
+
+## 4. List Slicing
+
+Slicing extracts a portion of a list.
+
+### Syntax
+
+```python
+list[start:end:step]
+```
+
+| Parameter | Meaning                     |
+| --------- | --------------------------- |
+| `start`   | Starting index (included)   |
+| `end`     | Ending index (excluded)     |
+| `step`    | Number of positions to move |
+
+### 4.1 Basic Slicing
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Gill", "Jadeja"]
+
+print(players[1:4])
+```
+
+Output:
+
+```text
+['Rohit', 'Dhoni', 'Gill']
+```
+
+The start index is included, but the end index is excluded.
+
+### 4.2 Omitting Start and End
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Gill", "Jadeja"]
+
+print(players[:3])
+print(players[2:])
+print(players[:])
+```
+
+Output:
+
+```text
+['Virat', 'Rohit', 'Dhoni']
+['Dhoni', 'Gill', 'Jadeja']
+['Virat', 'Rohit', 'Dhoni', 'Gill', 'Jadeja']
+```
+
+- `[:3]` – Starts from the beginning.
+- `[2:]` – Continues until the end.
+- `[:]` – Returns a shallow copy of the list.
+
+### 4.3 Using Negative Indexes
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Gill", "Jadeja"]
+
+print(players[-3:])
+print(players[:-2])
+```
+
+Output:
+
+```text
+['Dhoni', 'Gill', 'Jadeja']
+['Virat', 'Rohit', 'Dhoni']
+```
+
+### 4.4 Using Step
+
+```python
+numbers = [1, 2, 3, 4, 5, 6, 7, 8]
+
+print(numbers[::2])
+print(numbers[1::2])
+```
+
+Output:
+
+```text
+[1, 3, 5, 7]
+[2, 4, 6, 8]
+```
+
+- `[::2]` – Selects every second element starting from index `0`.
+- `[1::2]` – Selects every second element starting from index `1`.
+
+### 4.5 Reversing a List Using Slicing
+
+```python
+numbers = [1, 2, 3, 4, 5]
+
+print(numbers[::-1])
+```
+
+Output:
+
+```text
+[5, 4, 3, 2, 1]
+```
+
+**Important:** Slicing returns a new list. It does not directly modify the original list.
+
+---
+
+## 5. Updating List Elements
+
+Lists are mutable, meaning we can change their elements after creation.
+
+### 5.1 Updating a Single Element
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+players[1] = "Gill"
+
+print(players)
+```
+
+Output:
+
+```text
+['Virat', 'Gill', 'Dhoni']
+```
+
+Here, the element at index `1` is replaced.
+
+### 5.2 Updating Multiple Elements Using Slicing
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Gill"]
+
+players[1:3] = ["Jadeja", "Bumrah"]
+
+print(players)
+```
+
+Output:
+
+```text
+['Virat', 'Jadeja', 'Bumrah', 'Gill']
+```
+
+You can also replace a slice with a different number of elements.
+
+```python
+numbers = [1, 2, 3, 4, 5]
+
+numbers[1:3] = [20, 30, 40]
+
+print(numbers)
+```
+
+Output:
+
+```text
+[1, 20, 30, 40, 4, 5]
+```
+
+Notice that the list length changes because two elements were replaced with three.
+
+---
+
+## 6. Adding Elements to a List
+
+Python provides three commonly used methods to add elements.
+
+### 6.1 `append()`
+
+Adds one element to the end of the list.
+
+```python
+players = ["Virat", "Rohit"]
+
+players.append("Dhoni")
+
+print(players)
+```
+
+Output:
+
+```text
+['Virat', 'Rohit', 'Dhoni']
+```
+
+Even if you pass a list to `append()`, it adds that list as a single element.
+
+```python
+players = ["Virat", "Rohit"]
+
+players.append(["Dhoni", "Gill"])
+
+print(players)
+```
+
+Output:
+
+```text
+['Virat', 'Rohit', ['Dhoni', 'Gill']]
+```
+
+### 6.2 `extend()`
+
+Adds each element from an iterable to the end of the list.
+
+```python
+players = ["Virat", "Rohit"]
+
+players.extend(["Dhoni", "Gill"])
+
+print(players)
+```
+
+Output:
+
+```text
+['Virat', 'Rohit', 'Dhoni', 'Gill']
+```
+
+### 6.3 `insert()`
+
+Adds an element at a specified index.
+
+**Syntax:**
+
+```python
+list.insert(index, element)
+```
+
+Example:
+
+```python
+players = ["Virat", "Dhoni"]
+
+players.insert(1, "Rohit")
+
+print(players)
+```
+
+Output:
+
+```text
+['Virat', 'Rohit', 'Dhoni']
+```
+
+### Difference Between `append()`, `extend()`, and `insert()`
+
+| Method             | Behaviour                            |
+| ------------------ | ------------------------------------ |
+| `append(x)`        | Adds `x` as one element at the end   |
+| `extend(iterable)` | Adds every element from the iterable |
+| `insert(i, x)`     | Adds `x` at the specified index      |
+
+---
+
+## 7. Removing Elements from a List
+
+Python provides multiple methods to remove elements.
+
+### 7.1 `remove()`
+
+Removes the first occurrence of a specified value.
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Rohit"]
+
+players.remove("Rohit")
+
+print(players)
+```
+
+Output:
+
+```text
+['Virat', 'Dhoni', 'Rohit']
+```
+
+If the value doesn't exist, Python raises a `ValueError`.
+
+### 7.2 `pop()`
+
+Removes an element using its index and returns the removed element.
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+removed_player = players.pop(1)
+
+print(removed_player)
+print(players)
+```
+
+Output:
+
+```text
+Rohit
+['Virat', 'Dhoni']
+```
+
+If no index is provided, `pop()` removes the last element.
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+removed_player = players.pop()
+
+print(removed_player)
+print(players)
+```
+
+Output:
+
+```text
+Dhoni
+['Virat', 'Rohit']
+```
+
+### 7.3 `del`
+
+The `del` statement removes an element or a slice using its index.
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+del players[1]
+
+print(players)
+```
+
+Output:
+
+```text
+['Virat', 'Dhoni']
+```
+
+Remove multiple elements:
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Gill"]
+
+del players[1:3]
+
+print(players)
+```
+
+Output:
+
+```text
+['Virat', 'Gill']
+```
+
+### 7.4 `clear()`
+
+Removes all elements while keeping the list object.
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+players.clear()
+
+print(players)
+```
+
+Output:
+
+```text
+[]
+```
+
+### Difference Between `remove()`, `pop()`, `del`, and `clear()`
+
+| Method            | Purpose                          |
+| ----------------- | -------------------------------- |
+| `remove(value)`   | Removes the first matching value |
+| `pop(index)`      | Removes and returns an element   |
+| `del list[index]` | Deletes an element or slice      |
+| `clear()`         | Removes all elements             |
+
+---
+
+## 8. Searching and Counting in Lists
+
+### 8.1 `index()`
+
+Returns the index of the first occurrence of a value.
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Gill"]
+
+print(players.index("Dhoni"))
+```
+
+Output:
+
+```text
+2
+```
+
+If the value doesn't exist, it raises a `ValueError`.
+
+### 8.2 `count()`
+
+Returns the number of occurrences of a value.
+
+```python
+runs = [50, 75, 50, 100, 50]
+
+print(runs.count(50))
+```
+
+Output:
+
+```text
+3
+```
+
+### 8.3 Membership Operators
+
+Use `in` and `not in` to check whether an element exists.
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+print("Virat" in players)
+print("Gill" not in players)
+```
+
+Output:
+
+```text
+True
+True
+```
+
+- `in` returns `True` if an element exists.
+- `not in` returns `True` if an element does not exist.
+
+---
+
+## 9. Sorting Lists
+
+Python provides `sort()` and `sorted()` to sort elements.
+
+### 9.1 `sort()`
+
+Sorts the original list in place.
+
+```python
+runs = [85, 42, 100, 65, 20]
+
+runs.sort()
+
+print(runs)
+```
+
+Output:
+
+```text
+[20, 42, 65, 85, 100]
+```
+
+### Descending Order
+
+```python
+runs = [85, 42, 100, 65, 20]
+
+runs.sort(reverse=True)
+
+print(runs)
+```
+
+Output:
+
+```text
+[100, 85, 65, 42, 20]
+```
+
+### Sorting Strings
+
+```python
+players = ["Virat", "Dhoni", "Rohit", "Gill"]
+
+players.sort()
+
+print(players)
+```
+
+Output:
+
+```text
+['Dhoni', 'Gill', 'Rohit', 'Virat']
+```
+
+### 9.2 `sorted()`
+
+Returns a new sorted list without modifying the original list.
+
+```python
+runs = [85, 42, 100, 65, 20]
+
+sorted_runs = sorted(runs)
+
+print(sorted_runs)
+print(runs)
+```
+
+Output:
+
+```text
+[20, 42, 65, 85, 100]
+[85, 42, 100, 65, 20]
+```
+
+### Difference Between `sort()` and `sorted()`
+
+| `sort()`                   | `sorted()`                |
+| -------------------------- | ------------------------- |
+| List method                | Built-in function         |
+| Modifies the original list | Returns a new sorted list |
+| Returns `None`             | Returns a sorted list     |
+| Works on lists             | Works on any iterable     |
+
+**Important mistake to avoid:**
+
+```python
+runs = [50, 20, 80]
+
+result = runs.sort()
+
+print(result)
+```
+
+Output:
+
+```text
+None
+```
+
+`sort()` modifies the original list and returns `None`.
+
+---
+
+## 10. Reversing a List
+
+There are two common approaches.
+
+### 10.1 `reverse()`
+
+Reverses the original list in place.
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+players.reverse()
+
+print(players)
+```
+
+Output:
+
+```text
+['Dhoni', 'Rohit', 'Virat']
+```
+
+### 10.2 Slicing
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+reversed_players = players[::-1]
+
+print(reversed_players)
+print(players)
+```
+
+Output:
+
+```text
+['Dhoni', 'Rohit', 'Virat']
+['Virat', 'Rohit', 'Dhoni']
+```
+
+Unlike `reverse()`, slicing creates a new list.
+
+### Difference Between `reverse()` and `[::-1]`
+
+| `reverse()`                | `[::-1]`                |
+| -------------------------- | ----------------------- |
+| Modifies the original list | Creates a new list      |
+| Returns `None`             | Returns a reversed list |
+| Reverses in place          | Uses slicing            |
+
+---
+
+## 11. Iterating Through Lists
+
+We can use loops to access each element in a list.
+
+### 11.1 Using a `for` Loop
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+for player in players:
+    print(player)
+```
+
+### 11.2 Using Indexes
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+for index in range(len(players)):
+    print(players[index])
+```
+
+### 11.3 Using `enumerate()`
+
+`enumerate()` provides both the index and the element.
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+for index, player in enumerate(players):
+    print(index, player)
+```
+
+Output:
+
+```text
+0 Virat
+1 Rohit
+2 Dhoni
+```
+
+### 11.4 Using a `while` Loop
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+index = 0
+
+while index < len(players):
+    print(players[index])
+    index += 1
+```
+
+All four approaches can iterate through the same list.
+
+**Recommended:** Use a direct `for` loop when you only need the elements. Use `enumerate()` when you need both the index and the element.
+
+---
+
+## 12. Nested Lists
+
+A nested list is a list that contains other lists as elements.
+
+Example:
+
+```python
+players = [
+    ["Virat", 85],
+    ["Rohit", 65],
+    ["Dhoni", 42]
+]
+
+print(players)
+```
+
+This can represent player names and their scores.
+
+### 12.1 Accessing Nested Elements
+
+```python
+players = [
+    ["Virat", 85],
+    ["Rohit", 65],
+    ["Dhoni", 42]
+]
+
+print(players[0])
+print(players[0][0])
+print(players[0][1])
+```
+
+Output:
+
+```text
+['Virat', 85]
+Virat
+85
+```
+
+Explanation:
+
+- `players[0]` accesses the first inner list.
+- `players[0][0]` accesses the player's name.
+- `players[0][1]` accesses the player's score.
+
+### 12.2 Iterating Through Nested Lists
+
+```python
+players = [
+    ["Virat", 85],
+    ["Rohit", 65],
+    ["Dhoni", 42]
+]
+
+for player in players:
+    print(f"{player[0]} scored {player[1]} runs")
+```
+
+Output:
+
+```text
+Virat scored 85 runs
+Rohit scored 65 runs
+Dhoni scored 42 runs
+```
+
+---
+
+## 13. Useful Built-in Functions with Lists
+
+Python provides several built-in functions that work with lists.
+
+| Function   | Purpose                                       | Example           |
+| ---------- | --------------------------------------------- | ----------------- |
+| `len()`    | Returns the number of elements                | `len(numbers)`    |
+| `max()`    | Returns the largest element                   | `max(numbers)`    |
+| `min()`    | Returns the smallest element                  | `min(numbers)`    |
+| `sum()`    | Returns the sum of numeric elements           | `sum(numbers)`    |
+| `sorted()` | Returns a sorted list                         | `sorted(numbers)` |
+| `any()`    | Returns `True` if at least one item is truthy | `any(values)`     |
+| `all()`    | Returns `True` if all items are truthy        | `all(values)`     |
+
+### Example
+
+```python
+runs = [85, 42, 100, 65, 20]
+
+print(len(runs))
+print(max(runs))
+print(min(runs))
+print(sum(runs))
+print(sum(runs) / len(runs))
+```
+
+Output:
+
+```text
+5
+100
+20
+312
+62.4
+```
+
+### `any()` and `all()`
+
+```python
+scores = [True, False, True]
+
+print(any(scores))
+print(all(scores))
+```
+
+Output:
+
+```text
+True
+False
+```
+
+- `any()` returns `True` if at least one element is truthy.
+- `all()` returns `True` only if every element is truthy.
+
+**Important:** Both functions also return `True` for an empty iterable when using `all()`, while `any()` returns `False` for an empty iterable.
+
+---
+
+## 14. List Mutability
+
+Lists are mutable, meaning their contents can be changed after creation.
+
+Example:
+
+```python
+numbers = [10, 20, 30]
+
+numbers[0] = 100
+
+print(numbers)
+```
+
+Output:
+
+```text
+[100, 20, 30]
+```
+
+We have updated the existing list rather than creating a completely new list.
+
+This is different from strings, which are immutable.
+
+### Important: List Methods Usually Modify the Original List
+
+Consider:
+
+```python
+numbers = [10, 20, 30]
+
+result = numbers.append(40)
+
+print(numbers)
+print(result)
+```
+
+Output:
+
+```text
+[10, 20, 30, 40]
+None
+```
+
+The list changes, but `append()` returns `None`.
+
+Other in-place methods such as `extend()`, `insert()`, `remove()`, `sort()`, and `reverse()` also modify the original list and return `None`.
+
+We'll explore references, aliases, shallow copies, and deep copies in Day 12.
+
+---
+
+## 15. Common Mistakes
+
+### Mistake 1: Accessing an Invalid Index
+
+```python
+players = ["Virat", "Rohit"]
+
+print(players[3])
+```
+
+Raises:
+
+```text
+IndexError: list index out of range
+```
+
+### Mistake 2: Confusing `append()` and `extend()`
+
+Using `append()`:
+
+```python
+numbers = [1, 2, 3]
+
+numbers.append([4, 5])
+
+print(numbers)
+```
+
+Output:
+
+```text
+[1, 2, 3, [4, 5]]
+```
+
+Using `extend()`:
+
+```python
+numbers = [1, 2, 3]
+
+numbers.extend([4, 5])
+
+print(numbers)
+```
+
+Output:
+
+```text
+[1, 2, 3, 4, 5]
+```
+
+### Mistake 3: Assigning the Result of `sort()`
+
+```python
+numbers = [3, 1, 2]
+
+numbers = numbers.sort()
+
+print(numbers)
+```
+
+Output:
+
+```text
+None
+```
+
+`sort()` modifies the original list and returns `None`.
+
+### Mistake 4: Confusing `remove()` and `pop()`
+
+`remove()` removes by value:
+
+```python
+numbers = [10, 20, 30]
+
+numbers.remove(20)
+```
+
+`pop()` removes by index:
+
+```python
+numbers = [10, 20, 30]
+
+numbers.pop(1)
+```
+
+### Mistake 5: Assuming Slicing Modifies the Original List
+
+```python
+numbers = [1, 2, 3, 4]
+
+numbers[1:3]
+
+print(numbers)
+```
+
+Output:
+
+```text
+[1, 2, 3, 4]
+```
+
+The original list remains unchanged because slicing returns a new list.
+
+To update the original list, assign the sliced result or use slice assignment.
+
+---
+
+# 16. Interview Questions and Answers
+
+**Q1. What is a list in Python?**
+
+A list is an ordered, mutable collection that can store multiple elements of different data types.
+
+**Q2. Are lists mutable or immutable?**
+
+Lists are mutable. We can add, update, and remove elements after creating them.
+
+**Q3. Can lists contain duplicate elements?**
+
+Yes. Lists allow duplicate elements.
+
+**Q4. Can a list contain different data types?**
+
+Yes. A list can contain integers, strings, floats, booleans, and other objects.
+
+**Q5. What is the difference between `append()` and `extend()`?**
+
+`append()` adds one element, while `extend()` adds each element from an iterable.
+
+**Q6. What is the difference between `remove()` and `pop()`?**
+
+`remove()` deletes an element by value, whereas `pop()` deletes an element by index and returns the removed value.
+
+**Q7. What is the difference between `sort()` and `sorted()`?**
+
+`sort()` modifies the original list and returns `None`. `sorted()` returns a new sorted list without changing the original.
+
+**Q8. What is negative indexing?**
+
+Negative indexing accesses elements from the end of a list. `-1` refers to the last element.
+
+**Q9. What is list slicing?**
+
+Slicing extracts a portion of a list using `start`, `end`, and `step`.
+
+**Q10. What is a nested list?**
+
+A nested list is a list containing one or more lists as its elements.
+
+**Q11. How do you find the length of a list?**
+
+Using the `len()` function.
+
+**Q12. What happens when you access an invalid list index?**
+
+Python raises an `IndexError`.
+
+**Q13. What is the difference between `reverse()` and `[::-1]`?**
+
+`reverse()` modifies the original list. `[::-1]` creates a reversed copy.
+
+**Q14. Does `append()` return the updated list?**
+
+No. It modifies the original list and returns `None`.
+
+**Q15. Can we use loops to iterate through lists?**
+
+Yes. We can use `for`, `while`, and `enumerate()` to iterate through lists.
+
+---
+
+# 17. Practical Tasks
+
+Complete these exercises yourself. Solutions will be reviewed after your attempt.
+
+### Task 1: Create and Access a List
+
+Create a list containing five cricket players.
+
+- Print the first player.
+- Print the last player.
+- Print the second and third players using slicing.
+- Print the list length.
+
+### Task 2: Update Elements
+
+Create this list:
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Gill"]
+```
+
+- Change `"Rohit"` to `"Jadeja"`.
+- Change `"Dhoni"` to `"Bumrah"`.
+- Print the updated list.
+
+### Task 3: Add Elements
+
+Create an empty list called `players`.
+
+- Add three players using `append()`.
+- Add two more players using `extend()`.
+- Insert one player at index `1`.
+- Print the final list.
+
+### Task 4: Remove Elements
+
+Create this list:
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Gill", "Jadeja"]
+```
+
+- Remove `"Rohit"` using `remove()`.
+- Remove the last player using `pop()`.
+- Delete the element at index `1` using `del`.
+- Print the final list.
+
+### Task 5: Find and Count Elements
+
+Create this list:
+
+```python
+runs = [50, 75, 100, 50, 85, 50, 75]
+```
+
+- Find how many times `50` appears.
+- Find the index of `100`.
+- Check whether `85` exists.
+- Check whether `200` exists.
+
+### Task 6: Sort a List
+
+Create this list:
+
+```python
+numbers = [45, 12, 89, 23, 67, 10]
+```
+
+- Sort the list in ascending order.
+- Sort the list in descending order.
+- Create a new sorted list without modifying the original.
+
+### Task 7: Find Total and Average Runs
+
+Create this list:
+
+```python
+runs = [85, 45, 100, 65, 55]
+```
+
+Calculate:
+
+- Total runs.
+- Highest score.
+- Lowest score.
+- Average runs.
+
+Use built-in functions wherever appropriate.
+
+### Task 8: Reverse a List
+
+Create a list of five programming languages.
+
+- Reverse it using `reverse()`.
+- Create a separate reversed list using slicing.
+- Print the original and reversed lists.
+
+### Task 9: Find the Largest Number Without `max()`
+
+Given:
+
+```python
+numbers = [25, 85, 12, 100, 45, 65]
+```
+
+Find the largest number using a loop and conditional statements.
+
+**Do not use `max()`.**
+
+### Task 10: Nested List
+
+Create a nested list containing player names and their scores:
+
+```python
+players = [
+    ["Virat", 85],
+    ["Rohit", 65],
+    ["Dhoni", 42],
+    ["Gill", 75]
+]
+```
+
+- Print Virat's score.
+- Print Rohit's name.
+- Iterate through the nested list.
+- Print each player's name and score.
+
+### Task 11: Remove Duplicates
+
+Given:
+
+```python
+numbers = [10, 20, 10, 30, 20, 40, 30]
+```
+
+Create a new list containing unique elements while preserving the original order.
+
+Expected output:
+
+```text
+[10, 20, 30, 40]
+```
+
+**Hint:** Use a loop and membership operator.
+
+### Task 12: Cricket Score Analysis
+
+Given:
+
+```python
+runs = [45, 0, 78, 100, 12, 78, 50, 100]
+```
+
+Calculate:
+
+1. Total runs.
+2. Number of innings.
+3. Highest score.
+4. Lowest score.
+5. Number of centuries.
+6. Number of ducks (zero scores).
+7. Number of times the player scored 78.
+
+---
+
+# 18. Knowledge Check
+
+Answer these questions in your own words.
+
+1. What is a list, and what are its main characteristics?
+2. What is the difference between positive and negative indexing?
+3. What is list slicing? Explain `numbers[1:5:2]`.
+4. What is the difference between `append()`, `extend()`, and `insert()`?
+5. What is the difference between `remove()`, `pop()`, `del`, and `clear()`?
+6. What is the difference between `sort()` and `sorted()`?
+7. Why are lists called mutable?
+8. What is a nested list? How do you access its elements?
+9. What is the difference between `reverse()` and `[::-1]`?
+10. Why does `append()` return `None`?
+11. What happens if we access an index that doesn't exist?
+12. What is the difference between `count()` and `index()`?
+
+---
