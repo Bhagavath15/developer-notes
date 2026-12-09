@@ -6606,3 +6606,3201 @@ Answer these questions in your own words.
 12. What is the difference between `count()` and `index()`?
 
 ---
+
+# Python – Day 10: Sets
+
+---
+
+## 1. What is a Set?
+
+A **set** is an unordered collection of unique elements in Python.
+
+Unlike lists and tuples, sets do not allow duplicate elements.
+
+### Example
+
+```python
+players = {"Virat", "Rohit", "Dhoni", "Virat"}
+
+print(players)
+```
+
+**Output (order may vary):**
+
+```text
+{'Virat', 'Rohit', 'Dhoni'}
+```
+
+Notice that `"Virat"` appears only once, even though we added it twice.
+
+### Important Characteristics of Sets
+
+1. **Unique elements:** Duplicate values are automatically removed.
+2. **Unordered:** Sets do not guarantee positional order.
+3. **Mutable:** You can add and remove elements.
+4. **Different data types:** A set can contain strings, integers, floats, and other hashable objects.
+5. **No indexing:** You cannot access elements using positions like `set[0]`.
+6. **Hashable elements:** Every element inside a set must be hashable.
+
+### Example
+
+```python
+player_details = {"Virat", 85, 60.5, True}
+
+print(player_details)
+```
+
+A set can contain multiple data types.
+
+**Important:** Do not depend on the order in which set elements are displayed or iterated. Sets do not guarantee positional ordering.
+
+---
+
+## 2. Creating Sets
+
+### 2.1 Creating an Empty Set
+
+This is a common Python mistake.
+
+```python
+players = {}
+
+print(type(players))
+```
+
+**Output:**
+
+```text
+<class 'dict'>
+```
+
+**Why?**
+
+Because `{}` creates an empty dictionary, not an empty set.
+
+To create an empty set, use `set()`.
+
+```python
+players = set()
+
+print(players)
+print(type(players))
+```
+
+**Output:**
+
+```text
+set()
+<class 'set'>
+```
+
+### 2.2 Creating a Set with Elements
+
+```python
+players = {"Virat", "Rohit", "Dhoni"}
+
+print(players)
+print(type(players))
+```
+
+### 2.3 Creating a Set with Duplicate Elements
+
+```python
+runs = {50, 75, 100, 50, 85, 75}
+
+print(runs)
+```
+
+**Output (order may vary):**
+
+```text
+{50, 75, 100, 85}
+```
+
+Duplicates are automatically removed.
+
+### 2.4 Creating a Set Using Different Data Types
+
+```python
+details = {10, "Python", 3.5, True}
+
+print(details)
+```
+
+**Note:** Python considers `True` equal to `1` and `False` equal to `0` when determining uniqueness in sets.
+
+For example:
+
+```python
+values = {1, 2, True, False, 0}
+
+print(values)
+```
+
+**Output (order may vary):**
+
+```text
+{0, 1, 2}
+```
+
+`True` and `1` represent equal values, so only one is retained. The same applies to `False` and `0`.
+
+---
+
+## 3. Converting Other Collections into Sets
+
+The `set()` constructor converts an iterable into a set.
+
+### 3.1 Convert a List into a Set
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Virat"]
+
+unique_players = set(players)
+
+print(unique_players)
+```
+
+**Output (order may vary):**
+
+```text
+{'Virat', 'Rohit', 'Dhoni'}
+```
+
+### 3.2 Convert a Tuple into a Set
+
+```python
+runs = (50, 75, 100, 50, 75)
+
+unique_runs = set(runs)
+
+print(unique_runs)
+```
+
+### 3.3 Convert a String into a Set
+
+```python
+language = "Python"
+
+characters = set(language)
+
+print(characters)
+```
+
+**Output (order may vary):**
+
+```text
+{'P', 'y', 't', 'h', 'o', 'n'}
+```
+
+A set removes duplicate characters as well.
+
+---
+
+## 4. Accessing Set Elements
+
+Sets do not support indexing because they are unordered.
+
+This is invalid:
+
+```python
+players = {"Virat", "Rohit", "Dhoni"}
+
+print(players[0])
+```
+
+**Output:**
+
+```text
+TypeError: 'set' object is not subscriptable
+```
+
+### How Do We Access Set Elements?
+
+Use a `for` loop.
+
+```python
+players = {"Virat", "Rohit", "Dhoni"}
+
+for player in players:
+    print(player)
+```
+
+The iteration order is not guaranteed.
+
+### Membership Checking
+
+You can check whether an element exists using `in` and `not in`.
+
+```python
+players = {"Virat", "Rohit", "Dhoni"}
+
+print("Virat" in players)
+print("Gill" not in players)
+```
+
+**Output:**
+
+```text
+True
+True
+```
+
+Membership checking is generally very efficient for sets because they use hashing internally.
+
+---
+
+## 5. Adding Elements to Sets
+
+Sets are mutable, so you can add elements after creation.
+
+### 5.1 `add()`
+
+Adds a single element to a set.
+
+```python
+players = {"Virat", "Rohit"}
+
+players.add("Dhoni")
+
+print(players)
+```
+
+**Output (order may vary):**
+
+```text
+{'Virat', 'Rohit', 'Dhoni'}
+```
+
+Adding an existing element does not create a duplicate.
+
+```python
+players.add("Virat")
+
+print(players)
+```
+
+The set remains unchanged in terms of its unique values.
+
+### 5.2 `update()`
+
+Adds multiple elements from one or more iterables.
+
+```python
+players = {"Virat", "Rohit"}
+
+players.update(["Dhoni", "Gill", "Jadeja"])
+
+print(players)
+```
+
+You can pass other iterables too:
+
+```python
+players.update(("Bumrah", "Siraj"))
+players.update({"Hardik", "Pant"})
+
+print(players)
+```
+
+### Difference Between `add()` and `update()`
+
+| Method     | Purpose                                  |
+| ---------- | ---------------------------------------- |
+| `add()`    | Adds one element                         |
+| `update()` | Adds elements from one or more iterables |
+
+**Important:**
+
+```python
+players = {"Virat", "Rohit"}
+
+players.add(("Dhoni", "Gill"))
+
+print(players)
+```
+
+This adds the entire tuple as one element because tuples containing hashable elements are hashable.
+
+But:
+
+```python
+players = {"Virat", "Rohit"}
+
+players.update(("Dhoni", "Gill"))
+
+print(players)
+```
+
+This adds `"Dhoni"` and `"Gill"` separately.
+
+---
+
+## 6. Removing Elements from Sets
+
+Python provides multiple methods to remove elements.
+
+### 6.1 `remove()`
+
+Removes the specified element.
+
+```python
+players = {"Virat", "Rohit", "Dhoni"}
+
+players.remove("Rohit")
+
+print(players)
+```
+
+If the element doesn't exist, Python raises `KeyError`.
+
+```python
+players.remove("Gill")
+```
+
+**Output:**
+
+```text
+KeyError: 'Gill'
+```
+
+### 6.2 `discard()`
+
+Removes the specified element if it exists.
+
+```python
+players = {"Virat", "Rohit", "Dhoni"}
+
+players.discard("Rohit")
+players.discard("Gill")
+
+print(players)
+```
+
+Unlike `remove()`, `discard()` does not raise an error if the element is missing.
+
+### 6.3 `pop()`
+
+Removes and returns an arbitrary element from the set.
+
+```python
+players = {"Virat", "Rohit", "Dhoni"}
+
+removed_player = players.pop()
+
+print(removed_player)
+print(players)
+```
+
+Because sets are unordered, you should not expect a particular element to be removed.
+
+### 6.4 `clear()`
+
+Removes all elements.
+
+```python
+players = {"Virat", "Rohit", "Dhoni"}
+
+players.clear()
+
+print(players)
+```
+
+**Output:**
+
+```text
+set()
+```
+
+### Difference Between Removal Methods
+
+| Method      | Behavior if element doesn't exist                        |
+| ----------- | -------------------------------------------------------- |
+| `remove()`  | Raises `KeyError`                                        |
+| `discard()` | Does nothing                                             |
+| `pop()`     | Removes an arbitrary element; raises `KeyError` if empty |
+| `clear()`   | Removes all elements                                     |
+
+---
+
+## 7. Set Operations
+
+This is the most important topic in today's lesson.
+
+Set operations are useful when comparing two collections, finding common values, and identifying differences.
+
+Consider two cricket teams:
+
+```python
+team_a = {"Virat", "Rohit", "Dhoni", "Jadeja"}
+
+team_b = {"Rohit", "Dhoni", "Gill", "Bumrah"}
+```
+
+### 7.1 Union (`|`)
+
+Union combines all unique elements from both sets.
+
+```python
+team_a = {"Virat", "Rohit", "Dhoni", "Jadeja"}
+team_b = {"Rohit", "Dhoni", "Gill", "Bumrah"}
+
+result = team_a | team_b
+
+print(result)
+```
+
+**Output (order may vary):**
+
+```text
+{'Virat', 'Rohit', 'Dhoni', 'Jadeja', 'Gill', 'Bumrah'}
+```
+
+You can also use the `union()` method:
+
+```python
+result = team_a.union(team_b)
+
+print(result)
+```
+
+### 7.2 Intersection (`&`)
+
+Returns elements that exist in both sets.
+
+```python
+result = team_a & team_b
+
+print(result)
+```
+
+**Output (order may vary):**
+
+```text
+{'Rohit', 'Dhoni'}
+```
+
+Using the method:
+
+```python
+result = team_a.intersection(team_b)
+
+print(result)
+```
+
+### 7.3 Difference (`-`)
+
+Returns elements that exist in the first set but not in the second.
+
+```python
+result = team_a - team_b
+
+print(result)
+```
+
+**Output (order may vary):**
+
+```text
+{'Virat', 'Jadeja'}
+```
+
+Using the method:
+
+```python
+result = team_a.difference(team_b)
+
+print(result)
+```
+
+**Important: Difference is directional.**
+
+```python
+print(team_b - team_a)
+```
+
+**Output (order may vary):**
+
+```text
+{'Gill', 'Bumrah'}
+```
+
+`team_a - team_b` and `team_b - team_a` can produce different results.
+
+### 7.4 Symmetric Difference (`^`)
+
+Returns elements that exist in either set, but not in both.
+
+```python
+result = team_a ^ team_b
+
+print(result)
+```
+
+**Output (order may vary):**
+
+```text
+{'Virat', 'Jadeja', 'Gill', 'Bumrah'}
+```
+
+Using the method:
+
+```python
+result = team_a.symmetric_difference(team_b)
+
+print(result)
+```
+
+### Set Operations Summary
+
+| Operation            | Operator | Meaning                              |
+| -------------------- | -------- | ------------------------------------ |
+| Union                | `\|`     | Elements from both sets              |
+| Intersection         | `&`      | Common elements                      |
+| Difference           | `-`      | Elements in first but not second     |
+| Symmetric difference | `^`      | Elements in either set, but not both |
+
+**Important:** These operations return new sets and do not modify the original sets.
+
+---
+
+## 8. Set Comparison Methods
+
+Python provides methods to compare relationships between sets.
+
+Consider:
+
+```python
+a = {1, 2, 3, 4, 5}
+b = {2, 3}
+c = {6, 7}
+```
+
+### 8.1 `issubset()`
+
+Checks whether all elements of one set exist in another.
+
+```python
+print(b.issubset(a))
+```
+
+**Output:**
+
+```text
+True
+```
+
+You can also use `<=`:
+
+```python
+print(b <= a)
+```
+
+### 8.2 `issuperset()`
+
+Checks whether a set contains all elements of another set.
+
+```python
+print(a.issuperset(b))
+```
+
+**Output:**
+
+```text
+True
+```
+
+You can also use `>=`:
+
+```python
+print(a >= b)
+```
+
+### 8.3 `isdisjoint()`
+
+Checks whether two sets have no common elements.
+
+```python
+print(a.isdisjoint(c))
+```
+
+**Output:**
+
+```text
+True
+```
+
+If they share at least one element, the result is `False`.
+
+### Summary
+
+| Method         | Purpose                                          |
+| -------------- | ------------------------------------------------ |
+| `issubset()`   | Checks whether all elements exist in another set |
+| `issuperset()` | Checks whether a set contains another set        |
+| `isdisjoint()` | Checks whether two sets have no common elements  |
+
+---
+
+## 9. Updating Sets Using Set Operations
+
+So far, we have used operations that return new sets.
+
+Python also provides methods that update the original set.
+
+### 9.1 `update()`
+
+Adds elements from another iterable.
+
+```python
+a = {1, 2, 3}
+b = {3, 4, 5}
+
+a.update(b)
+
+print(a)
+```
+
+**Output:**
+
+```text
+{1, 2, 3, 4, 5}
+```
+
+### 9.2 `intersection_update()`
+
+Keeps only common elements in the original set.
+
+```python
+a = {1, 2, 3, 4}
+b = {3, 4, 5}
+
+a.intersection_update(b)
+
+print(a)
+```
+
+**Output:**
+
+```text
+{3, 4}
+```
+
+### 9.3 `difference_update()`
+
+Removes elements that exist in another set.
+
+```python
+a = {1, 2, 3, 4}
+b = {3, 4, 5}
+
+a.difference_update(b)
+
+print(a)
+```
+
+**Output:**
+
+```text
+{1, 2}
+```
+
+### 9.4 `symmetric_difference_update()`
+
+Keeps elements that exist in either set but not both.
+
+```python
+a = {1, 2, 3}
+b = {3, 4, 5}
+
+a.symmetric_difference_update(b)
+
+print(a)
+```
+
+**Output:**
+
+```text
+{1, 2, 4, 5}
+```
+
+### Important Difference
+
+| Operation                          | Returns new set      | Modifies original |
+| ---------------------------------- | -------------------- | ----------------- |
+| `a.union(b)`                       | Yes                  | No                |
+| `a.intersection(b)`                | Yes                  | No                |
+| `a.difference(b)`                  | Yes                  | No                |
+| `a.symmetric_difference(b)`        | Yes                  | No                |
+| `a.update(b)`                      | No meaningful return | Yes               |
+| `a.intersection_update(b)`         | No meaningful return | Yes               |
+| `a.difference_update(b)`           | No meaningful return | Yes               |
+| `a.symmetric_difference_update(b)` | No meaningful return | Yes               |
+
+Like list methods such as `append()`, the update methods modify the original set and return `None`.
+
+---
+
+## 10. Set Comprehension
+
+Set comprehension provides a concise way to create sets.
+
+### Syntax
+
+```python
+{expression for item in iterable if condition}
+```
+
+### Example: Even Numbers
+
+```python
+numbers = [1, 2, 3, 4, 5, 6]
+
+even_numbers = {num for num in numbers if num % 2 == 0}
+
+print(even_numbers)
+```
+
+**Output:**
+
+```text
+{2, 4, 6}
+```
+
+### Example: Unique Characters
+
+```python
+text = "programming"
+
+characters = {char for char in text}
+
+print(characters)
+```
+
+Duplicate characters are automatically removed.
+
+### Example: Squares
+
+```python
+numbers = [1, 2, 3, 4, 5]
+
+squares = {num ** 2 for num in numbers}
+
+print(squares)
+```
+
+**Output:**
+
+```text
+{1, 4, 9, 16, 25}
+```
+
+---
+
+## 11. Frozen Sets – `frozenset()`
+
+A **frozenset** is an immutable version of a set.
+
+Unlike normal sets, frozen sets cannot be modified after creation.
+
+### Example
+
+```python
+players = frozenset(["Virat", "Rohit", "Dhoni"])
+
+print(players)
+print(type(players))
+```
+
+**Output:**
+
+```text
+frozenset({'Virat', 'Rohit', 'Dhoni'})
+<class 'frozenset'>
+```
+
+### Can We Add Elements?
+
+No.
+
+```python
+players.add("Gill")
+```
+
+**Output:**
+
+```text
+AttributeError: 'frozenset' object has no attribute 'add'
+```
+
+### Can We Remove Elements?
+
+No. Frozen sets don't support `remove()`, `discard()`, `pop()`, or `clear()`.
+
+### Why Use a Frozenset?
+
+Because it is immutable and hashable, it can be used as:
+
+- A dictionary key.
+- An element inside another set.
+- A fixed collection that should not be modified.
+
+### Example
+
+```python
+permissions = frozenset(["read", "write"])
+
+user_permissions = {
+    permissions: "Admin"
+}
+
+print(user_permissions)
+```
+
+---
+
+## 12. Difference Between List, Tuple, and Set
+
+| Feature                       | List                   | Tuple             | Set              |
+| ----------------------------- | ---------------------- | ----------------- | ---------------- |
+| Syntax                        | `[]`                   | `()`              | `{}`             |
+| Ordered                       | Yes                    | Yes               | No               |
+| Mutable                       | Yes                    | No                | Yes              |
+| Duplicates                    | Allowed                | Allowed           | Not allowed      |
+| Indexing                      | Yes                    | Yes               | No               |
+| Slicing                       | Yes                    | Yes               | No               |
+| Add elements                  | Yes                    | No                | Yes              |
+| Remove elements               | Yes                    | No                | Yes              |
+| Supports different data types | Yes                    | Yes               | Yes, if hashable |
+| Main use                      | Changeable collections | Fixed collections | Unique elements  |
+
+### When Should You Use Each?
+
+**List:** When you need an ordered collection that can be modified.
+
+```python
+players = ["Virat", "Rohit"]
+
+players.append("Dhoni")
+```
+
+**Tuple:** When you need an ordered collection that should not be modified.
+
+```python
+match_details = ("India", "Australia", "Chennai")
+```
+
+**Set:** When you need unique elements and efficient membership checking.
+
+```python
+player_ids = {101, 102, 103, 101}
+
+print(player_ids)
+```
+
+---
+
+## 13. Real-World Examples
+
+### Example 1: Find Common Players Between Two Teams
+
+```python
+team_a = {"Virat", "Rohit", "Dhoni", "Jadeja"}
+team_b = {"Rohit", "Dhoni", "Gill", "Bumrah"}
+
+common_players = team_a.intersection(team_b)
+
+print(common_players)
+```
+
+### Example 2: Find Unique Players
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Virat", "Gill", "Rohit"]
+
+unique_players = set(players)
+
+print(unique_players)
+```
+
+### Example 3: Find Unique Email Addresses
+
+```python
+emails = [
+    "user1@gmail.com",
+    "user2@gmail.com",
+    "user1@gmail.com",
+    "user3@gmail.com"
+]
+
+unique_emails = set(emails)
+
+print(unique_emails)
+```
+
+This can help identify duplicate values, although a real email-registration system should also enforce uniqueness in its database.
+
+### Example 4: Compare Permissions
+
+```python
+admin_permissions = {"read", "write", "delete", "update"}
+user_permissions = {"read", "write"}
+
+if user_permissions.issubset(admin_permissions):
+    print("Valid permissions")
+else:
+    print("Invalid permissions")
+```
+
+---
+
+## 14. Common Mistakes
+
+### Mistake 1: Using `{}` for an Empty Set
+
+```python
+values = {}
+
+print(type(values))
+```
+
+Returns `dict`, not `set`.
+
+**Correct:**
+
+```python
+values = set()
+
+print(type(values))
+```
+
+### Mistake 2: Trying to Access Set Elements Using Indexes
+
+```python
+values = {10, 20, 30}
+
+print(values[0])
+```
+
+Raises `TypeError`.
+
+### Mistake 3: Expecting Duplicates
+
+```python
+values = {10, 20, 10, 30}
+
+print(values)
+```
+
+The duplicate `10` is automatically removed.
+
+### Mistake 4: Adding a Mutable Element
+
+```python
+values = {10, 20}
+
+values.add([30, 40])
+```
+
+Raises `TypeError` because lists are unhashable.
+
+### Mistake 5: Confusing `remove()` and `discard()`
+
+- `remove()` raises `KeyError` if the element doesn't exist.
+- `discard()` does not raise an error if the element doesn't exist.
+
+### Mistake 6: Assuming `pop()` Removes the Last Element
+
+Sets are unordered, so `pop()` removes an arbitrary element.
+
+### Mistake 7: Expecting Update Methods to Return a New Set
+
+```python
+a = {1, 2}
+b = {2, 3}
+
+result = a.update(b)
+
+print(result)
+```
+
+**Output:**
+
+```text
+None
+```
+
+`update()` modifies `a` directly and returns `None`.
+
+---
+
+## 15. Interview Questions and Answers
+
+**Q1. What is a set in Python?**
+
+A set is an unordered collection of unique, hashable elements.
+
+**Q2. Can a set contain duplicate elements?**
+
+No. Duplicate values are automatically removed.
+
+**Q3. How do you create an empty set?**
+
+Using `set()`. Empty curly braces `{}` create a dictionary.
+
+**Q4. Why don't sets support indexing?**
+
+Sets are unordered collections and do not provide positional indexing.
+
+**Q5. What is the difference between `add()` and `update()`?**
+
+`add()` inserts one element, while `update()` inserts elements from one or more iterables.
+
+**Q6. What is the difference between `remove()` and `discard()`?**
+
+`remove()` raises `KeyError` if the element is missing, while `discard()` does nothing.
+
+**Q7. What does `pop()` do in a set?**
+
+It removes and returns an arbitrary element.
+
+**Q8. Explain union and intersection.**
+
+Union combines unique elements from both sets. Intersection returns only common elements.
+
+**Q9. What is the difference between difference and symmetric difference?**
+
+Difference returns elements in the first set but not the second. Symmetric difference returns elements in either set but not both.
+
+**Q10. What is a subset?**
+
+A set is a subset of another set when all its elements are present in the other set.
+
+**Q11. What is a superset?**
+
+A set is a superset when it contains all elements of another set.
+
+**Q12. What does `isdisjoint()` do?**
+
+Checks whether two sets have no common elements.
+
+**Q13. Can a set contain a list?**
+
+No. Lists are unhashable and cannot be set elements.
+
+**Q14. What is a frozenset?**
+
+A frozenset is an immutable and hashable version of a set.
+
+**Q15. What is the difference between a list and a set?**
+
+A list maintains order and allows duplicates, while a set stores unique elements without guaranteed positional order.
+
+**Q16. Why are sets useful for duplicate removal?**
+
+Because sets automatically retain only unique elements.
+
+**Q17. What is set comprehension?**
+
+A concise way to create a set using an expression, iteration, and an optional condition.
+
+**Q18. Are sets mutable?**
+
+Yes. Normal sets support adding and removing elements. Frozensets are immutable.
+
+---
+
+## 16. Practical Tasks
+
+Complete these exercises yourself. Don't worry about getting everything right on the first attempt.
+
+### Task 1: Create and Access Sets
+
+Create:
+
+- An empty set.
+- A set of five cricket players.
+- A set containing duplicate numbers.
+- A set with different data types.
+
+Print each set and its data type.
+
+### Task 2: Convert Collections into Sets
+
+Given:
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Virat", "Gill", "Rohit"]
+
+runs = (50, 75, 100, 50, 85, 75)
+
+language = "programming"
+```
+
+- Convert the player list into a set.
+- Convert the runs tuple into a set.
+- Convert the string into a set of characters.
+- Print the results.
+
+### Task 3: Set Membership
+
+Given:
+
+```python
+players = {"Virat", "Rohit", "Dhoni", "Gill"}
+```
+
+- Check whether `"Virat"` exists.
+- Check whether `"Jadeja"` exists.
+- Check whether `"Jadeja"` does not exist.
+- Iterate through all elements.
+
+### Task 4: Adding Elements
+
+Create an empty set.
+
+- Add three cricket players using `add()`.
+- Add multiple players using `update()`.
+- Add an existing player again.
+- Print the final set.
+
+### Task 5: Removing Elements
+
+Given:
+
+```python
+players = {"Virat", "Rohit", "Dhoni", "Gill", "Jadeja"}
+```
+
+- Remove `"Rohit"` using `remove()`.
+- Remove `"Gill"` using `discard()`.
+- Remove an arbitrary element using `pop()`.
+- Clear all remaining elements.
+- Print the set after each operation.
+
+### Task 6: Set Union and Intersection
+
+Given:
+
+```python
+team_a = {"Virat", "Rohit", "Dhoni", "Jadeja"}
+
+team_b = {"Rohit", "Dhoni", "Gill", "Bumrah"}
+```
+
+Find:
+
+- All unique players from both teams.
+- Players common to both teams.
+- Players exclusive to Team A.
+- Players exclusive to Team B.
+- Players appearing in either team but not both.
+
+Use both operators and methods where possible.
+
+### Task 7: Set Comparisons
+
+Given:
+
+```python
+all_players = {"Virat", "Rohit", "Dhoni", "Gill", "Jadeja"}
+
+playing_xi = {"Virat", "Rohit", "Dhoni"}
+
+reserve_players = {"Gill", "Jadeja"}
+
+other_players = {"Bumrah", "Siraj"}
+```
+
+Check:
+
+- Whether `playing_xi` is a subset of `all_players`.
+- Whether `all_players` is a superset of `playing_xi`.
+- Whether `playing_xi` and `reserve_players` are disjoint.
+- Whether `playing_xi` and `other_players` are disjoint.
+
+### Task 8: Remove Duplicates from a List
+
+Given:
+
+```python
+numbers = [10, 20, 10, 30, 20, 40, 30, 50]
+```
+
+- Convert the list into a set.
+- Print the unique elements.
+- Convert the set back into a list.
+
+**Note:** The resulting list is not guaranteed to preserve the original order.
+
+### Task 9: Set Comprehension
+
+Given:
+
+```python
+numbers = [10, 15, 20, 25, 30, 35, 40, 45, 50]
+```
+
+Create:
+
+- A set of even numbers.
+- A set of odd numbers.
+- A set of squares of all numbers.
+- A set of numbers divisible by both 2 and 5.
+
+### Task 10: Cricket Player Comparison
+
+Given:
+
+```python
+team_a_players = {"Virat", "Rohit", "Dhoni", "Jadeja", "Hardik"}
+
+team_b_players = {"Rohit", "Dhoni", "Gill", "Bumrah", "Siraj"}
+```
+
+Calculate:
+
+1. Total unique players.
+2. Common players.
+3. Players only in Team A.
+4. Players only in Team B.
+5. Players exclusive to one team.
+6. Whether both teams have any common players.
+
+### Task 11: Mutable and Immutable Set Elements
+
+Create a set and try adding:
+
+- An integer.
+- A string.
+- A tuple.
+- A list.
+- A dictionary.
+
+Observe which operations work and which raise errors. Explain why.
+
+### Task 12: Frozen Sets
+
+Create a frozenset containing five player names.
+
+- Print the frozenset and its type.
+- Try adding an element.
+- Try removing an element.
+- Use it as a dictionary key.
+- Explain why it cannot be modified.
+
+---
+
+## 17. Knowledge Check
+
+Answer these questions in your own words.
+
+1. What is a set, and what are its main characteristics?
+2. What is the difference between a list, tuple, and set?
+3. Why does `{}` create a dictionary instead of a set?
+4. Why don't sets support indexing and slicing?
+5. What is the difference between `add()` and `update()`?
+6. What is the difference between `remove()` and `discard()`?
+7. What happens when we use `pop()` on a set?
+8. Explain union, intersection, difference, and symmetric difference.
+9. What is the difference between `difference()` and `symmetric_difference()`?
+10. What is a subset and superset?
+11. What does `isdisjoint()` check?
+12. Why can't we add a list or dictionary to a set?
+13. What is set comprehension?
+14. What is a frozenset, and how is it different from a normal set?
+15. How can we remove duplicates from a list using a set?
+16. Why is set membership checking generally efficient?
+17. What is the difference between `update()` and `union()`?
+18. Can a tuple be added to a set? Under what condition?
+
+---
+
+# Python – Day 11: Dictionaries
+
+## 1. What is a Dictionary?
+
+A **dictionary** is a built-in Python data structure that stores data in **key-value pairs**.
+
+Each item in a dictionary contains:
+
+- **Key:** Identifies the data.
+- **Value:** Stores the actual information associated with the key.
+
+### Example
+
+```python
+player = {
+    "name": "Virat",
+    "age": 37,
+    "runs": 85,
+    "team": "India"
+}
+
+print(player)
+```
+
+**Output:**
+
+```text
+{'name': 'Virat', 'age': 37, 'runs': 85, 'team': 'India'}
+```
+
+Here:
+
+| Key      | Value     |
+| -------- | --------- |
+| `"name"` | `"Virat"` |
+| `"age"`  | `37`      |
+| `"runs"` | `85`      |
+| `"team"` | `"India"` |
+
+Unlike lists and tuples, dictionaries use keys instead of numeric indexes to access values.
+
+---
+
+## 2. Characteristics of Dictionaries
+
+Important characteristics:
+
+1. Store data as key-value pairs.
+2. Keys must be unique.
+3. Values can be duplicated.
+4. Dictionaries are mutable.
+5. Preserve insertion order in modern Python (3.7+).
+6. Keys must be hashable.
+7. Values can contain any data type, including lists, tuples, sets and other dictionaries.
+
+### Example
+
+```python
+player = {
+    "name": "Virat",
+    "age": 37,
+    "runs": 85,
+    "is_captain": True,
+    "scores": [45, 85, 100]
+}
+
+print(player)
+```
+
+Here, the values have different data types.
+
+**Important:** If you define the same key multiple times, the last assigned value is retained.
+
+```python
+player = {
+    "name": "Virat",
+    "runs": 50,
+    "runs": 85
+}
+
+print(player)
+```
+
+**Output:**
+
+```text
+{'name': 'Virat', 'runs': 85}
+```
+
+---
+
+## 3. Creating Dictionaries
+
+There are multiple ways to create dictionaries.
+
+### Method 1: Using Curly Braces
+
+```python
+player = {
+    "name": "Virat",
+    "runs": 85
+}
+
+print(player)
+```
+
+### Method 2: Creating an Empty Dictionary
+
+```python
+player = {}
+
+print(player)
+print(type(player))
+```
+
+**Output:**
+
+```text
+{}
+<class 'dict'>
+```
+
+### Method 3: Using `dict()`
+
+```python
+player = dict(name="Virat", runs=85)
+
+print(player)
+```
+
+**Output:**
+
+```text
+{'name': 'Virat', 'runs': 85}
+```
+
+### Method 4: Using `dict()` with a List of Tuples
+
+```python
+player = dict([
+    ("name", "Virat"),
+    ("runs", 85),
+    ("team", "India")
+])
+
+print(player)
+```
+
+**Output:**
+
+```text
+{'name': 'Virat', 'runs': 85, 'team': 'India'}
+```
+
+---
+
+## 4. Accessing Dictionary Values
+
+There are two common ways to access values.
+
+### Method 1: Using Square Brackets `[]`
+
+```python
+player = {
+    "name": "Virat",
+    "runs": 85,
+    "team": "India"
+}
+
+print(player["name"])
+print(player["runs"])
+print(player["team"])
+```
+
+**Output:**
+
+```text
+Virat
+85
+India
+```
+
+If the key does not exist, Python raises a `KeyError`.
+
+```python
+print(player["age"])
+```
+
+**Output:**
+
+```text
+KeyError: 'age'
+```
+
+### Method 2: Using `get()`
+
+```python
+print(player.get("name"))
+print(player.get("age"))
+```
+
+**Output:**
+
+```text
+Virat
+None
+```
+
+You can also provide a default value.
+
+```python
+print(player.get("age", 0))
+```
+
+**Output:**
+
+```text
+0
+```
+
+### Difference Between `[]` and `get()`
+
+| `player["age"]`              | `player.get("age")`       |
+| ---------------------------- | ------------------------- |
+| Raises `KeyError` if missing | Returns `None` if missing |
+| Direct access                | Safe access               |
+| No fallback value directly   | Supports a default value  |
+
+**When to use:**
+
+- Use `[]` when the key is expected to exist.
+- Use `get()` when the key might be missing and you want to avoid an error.
+
+---
+
+## 5. Adding and Updating Dictionary Items
+
+Dictionaries are mutable, so you can add new key-value pairs and update existing values.
+
+### Adding a New Item
+
+```python
+player = {
+    "name": "Virat",
+    "runs": 85
+}
+
+player["age"] = 37
+player["team"] = "India"
+
+print(player)
+```
+
+**Output:**
+
+```text
+{'name': 'Virat', 'runs': 85, 'age': 37, 'team': 'India'}
+```
+
+### Updating an Existing Item
+
+```python
+player["runs"] = 100
+
+print(player)
+```
+
+**Output:**
+
+```text
+{'name': 'Virat', 'runs': 100, 'age': 37, 'team': 'India'}
+```
+
+Remember:
+
+- Existing key → Updates the value.
+- New key → Adds a new key-value pair.
+
+---
+
+## 6. Dictionary Methods
+
+Python provides several built-in dictionary methods.
+
+### 6.1 `keys()`
+
+Returns a view of all dictionary keys.
+
+```python
+player = {
+    "name": "Virat",
+    "runs": 85,
+    "team": "India"
+}
+
+print(player.keys())
+```
+
+**Output:**
+
+```text
+dict_keys(['name', 'runs', 'team'])
+```
+
+You can iterate through the keys:
+
+```python
+for key in player.keys():
+    print(key)
+```
+
+### 6.2 `values()`
+
+Returns a view of all dictionary values.
+
+```python
+print(player.values())
+```
+
+**Output:**
+
+```text
+dict_values(['Virat', 85, 'India'])
+```
+
+Iteration:
+
+```python
+for value in player.values():
+    print(value)
+```
+
+### 6.3 `items()`
+
+Returns key-value pairs as tuples.
+
+```python
+print(player.items())
+```
+
+**Output:**
+
+```text
+dict_items([
+    ('name', 'Virat'),
+    ('runs', 85),
+    ('team', 'India')
+])
+```
+
+You can unpack the key and value during iteration:
+
+```python
+for key, value in player.items():
+    print(f"{key}: {value}")
+```
+
+**Output:**
+
+```text
+name: Virat
+runs: 85
+team: India
+```
+
+This is especially useful when working with API responses and application data.
+
+### 6.4 `update()`
+
+Adds multiple items or updates existing items.
+
+```python
+player.update({
+    "runs": 100,
+    "age": 37,
+    "role": "Batsman"
+})
+
+print(player)
+```
+
+If a key already exists, its value is updated. Otherwise, a new item is added.
+
+You can also use keyword arguments:
+
+```python
+player.update(team="India", is_active=True)
+
+print(player)
+```
+
+### 6.5 `pop()`
+
+Removes a specified key and returns its value.
+
+```python
+player = {
+    "name": "Virat",
+    "runs": 85,
+    "team": "India"
+}
+
+removed_value = player.pop("runs")
+
+print(removed_value)
+print(player)
+```
+
+**Output:**
+
+```text
+85
+{'name': 'Virat', 'team': 'India'}
+```
+
+If the key does not exist, it raises `KeyError`, unless you provide a default.
+
+```python
+print(player.pop("age", 0))
+```
+
+**Output:**
+
+```text
+0
+```
+
+### 6.6 `popitem()`
+
+Removes and returns the last inserted key-value pair.
+
+```python
+player = {
+    "name": "Virat",
+    "runs": 85,
+    "team": "India"
+}
+
+removed_item = player.popitem()
+
+print(removed_item)
+print(player)
+```
+
+**Output:**
+
+```text
+('team', 'India')
+{'name': 'Virat', 'runs': 85}
+```
+
+### 6.7 `setdefault()`
+
+Returns the value of a key if it exists. Otherwise, inserts the key with a default value and returns that value.
+
+```python
+player = {
+    "name": "Virat",
+    "runs": 85
+}
+
+print(player.setdefault("name", "Rohit"))
+print(player.setdefault("age", 37))
+
+print(player)
+```
+
+**Output:**
+
+```text
+Virat
+37
+{'name': 'Virat', 'runs': 85, 'age': 37}
+```
+
+Notice that the existing `"name"` value is not overwritten.
+
+### 6.8 `copy()`
+
+Creates a shallow copy of the dictionary.
+
+```python
+player = {
+    "name": "Virat",
+    "runs": 85
+}
+
+new_player = player.copy()
+
+new_player["runs"] = 100
+
+print(player)
+print(new_player)
+```
+
+**Output:**
+
+```text
+{'name': 'Virat', 'runs': 85}
+{'name': 'Virat', 'runs': 100}
+```
+
+The original dictionary is unchanged for this example.
+
+**Important:** A shallow copy creates a separate outer dictionary, but nested mutable objects are still shared. We will explore shallow and deep copying in more detail in Day 12.
+
+### 6.9 `clear()`
+
+Removes all items from the dictionary.
+
+```python
+player = {
+    "name": "Virat",
+    "runs": 85
+}
+
+player.clear()
+
+print(player)
+```
+
+**Output:**
+
+```text
+{}
+```
+
+### Dictionary Methods Summary
+
+| Method         | Purpose                           |
+| -------------- | --------------------------------- |
+| `keys()`       | Returns all keys                  |
+| `values()`     | Returns all values                |
+| `items()`      | Returns key-value pairs           |
+| `get()`        | Safely accesses a value           |
+| `update()`     | Adds or updates multiple items    |
+| `pop()`        | Removes a specified key           |
+| `popitem()`    | Removes the last inserted pair    |
+| `setdefault()` | Gets a value or inserts a default |
+| `copy()`       | Creates a shallow copy            |
+| `clear()`      | Removes all items                 |
+
+---
+
+## 7. Checking Whether a Key Exists
+
+Use `in` and `not in` to check dictionary keys.
+
+```python
+player = {
+    "name": "Virat",
+    "runs": 85,
+    "team": "India"
+}
+
+print("name" in player)
+print("age" in player)
+print("age" not in player)
+```
+
+**Output:**
+
+```text
+True
+False
+True
+```
+
+**Important:** By default, membership checks dictionary keys, not values.
+
+```python
+print("Virat" in player)
+print("Virat" in player.values())
+```
+
+**Output:**
+
+```text
+False
+True
+```
+
+---
+
+## 8. Iterating Through Dictionaries
+
+There are three common ways.
+
+### Iterating Through Keys
+
+```python
+player = {
+    "name": "Virat",
+    "runs": 85,
+    "team": "India"
+}
+
+for key in player:
+    print(key)
+```
+
+You can also use `player.keys()`.
+
+### Iterating Through Values
+
+```python
+for value in player.values():
+    print(value)
+```
+
+### Iterating Through Key-Value Pairs
+
+```python
+for key, value in player.items():
+    print(f"{key}: {value}")
+```
+
+For application development, `items()` is especially useful when you need both the property name and its value.
+
+---
+
+## 9. Nested Dictionaries
+
+A dictionary can contain another dictionary as its value.
+
+This is called a **nested dictionary**.
+
+### Example
+
+```python
+players = {
+    "player1": {
+        "name": "Virat",
+        "runs": 85,
+        "team": "India"
+    },
+    "player2": {
+        "name": "Rohit",
+        "runs": 65,
+        "team": "India"
+    },
+    "player3": {
+        "name": "Dhoni",
+        "runs": 42,
+        "team": "India"
+    }
+}
+
+print(players)
+```
+
+### Accessing Nested Dictionary Values
+
+```python
+print(players["player1"])
+print(players["player1"]["name"])
+print(players["player2"]["runs"])
+```
+
+**Output:**
+
+```text
+{'name': 'Virat', 'runs': 85, 'team': 'India'}
+Virat
+65
+```
+
+### Updating Nested Dictionary Values
+
+```python
+players["player1"]["runs"] = 100
+
+print(players["player1"])
+```
+
+### Iterating Through Nested Dictionaries
+
+```python
+for player_id, details in players.items():
+    print(f"Player ID: {player_id}")
+
+    for key, value in details.items():
+        print(f"{key}: {value}")
+```
+
+This structure is useful for representing API responses, user profiles, cricket scorecards and configuration data.
+
+---
+
+## 10. Dictionary Comprehension
+
+Dictionary comprehension provides a shorter way to create dictionaries.
+
+### Syntax
+
+```python
+new_dict = {
+    key_expression: value_expression
+    for item in iterable
+}
+```
+
+### Example 1: Create a Dictionary of Squares
+
+```python
+numbers = [1, 2, 3, 4, 5]
+
+squares = {
+    num: num ** 2
+    for num in numbers
+}
+
+print(squares)
+```
+
+**Output:**
+
+```text
+{1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+```
+
+**Explanation:**
+
+- `num` becomes the dictionary key.
+- `num ** 2` becomes the dictionary value.
+- The loop processes every number.
+
+### Example 2: Dictionary Comprehension with Condition
+
+```python
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+even_numbers = {
+    num: num ** 2
+    for num in numbers
+    if num % 2 == 0
+}
+
+print(even_numbers)
+```
+
+**Output:**
+
+```text
+{2: 4, 4: 16, 6: 36, 8: 64, 10: 100}
+```
+
+### Example 3: Convert Two Lists into a Dictionary
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+runs = [85, 65, 42]
+
+player_scores = {
+    players[index]: runs[index]
+    for index in range(len(players))
+}
+
+print(player_scores)
+```
+
+**Output:**
+
+```text
+{'Virat': 85, 'Rohit': 65, 'Dhoni': 42}
+```
+
+A more convenient alternative is `zip()`:
+
+```python
+player_scores = {
+    name: score
+    for name, score in zip(players, runs)
+}
+
+print(player_scores)
+```
+
+`zip()` combines corresponding elements from multiple iterables. We'll explore it further with functions and iteration.
+
+---
+
+## 11. Dictionary Keys and Hashability
+
+Dictionary keys must be **hashable**.
+
+A hashable object has a hash value that remains consistent during its lifetime and can be used as a dictionary key.
+
+### Valid Key Types
+
+- Strings
+- Integers
+- Floats
+- Booleans
+- Tuples containing only hashable elements
+- Frozensets
+
+### Example
+
+```python
+data = {
+    "name": "Virat",
+    10: "Runs",
+    (1, 2): "Coordinates"
+}
+
+print(data)
+```
+
+### Invalid Dictionary Keys
+
+Lists, sets and dictionaries cannot be dictionary keys because they are unhashable.
+
+```python
+# Invalid examples:
+
+# data[[1, 2]] = "List"
+# data[{1, 2}] = "Set"
+# data[{"a": 1}] = "Dictionary"
+```
+
+**Remember:** Dictionary values can be mutable. Only keys must be hashable.
+
+A tuple is valid as a dictionary key only if all its elements are hashable. For example, a tuple containing a list cannot be used as a key.
+
+---
+
+## 12. Common Mistakes
+
+| Mistake                                         | Correct understanding                       |
+| ----------------------------------------------- | ------------------------------------------- |
+| Accessing a missing key using `[]`              | Use `get()` if missing keys are expected    |
+| Using duplicate keys                            | Last assigned value is retained             |
+| Checking `"Virat" in player`                    | This checks keys, not values                |
+| Using a list as a key                           | Keys must be hashable                       |
+| Expecting `update()` to return a new dictionary | It modifies the original and returns `None` |
+| Assuming `copy()` is a deep copy                | It creates a shallow copy                   |
+| Assuming dictionary values are unique           | Values can be duplicated                    |
+| Assuming dictionaries are unordered             | Modern Python preserves insertion order     |
+
+---
+
+## 13. Interview Questions and Answers
+
+**Q1. What is a dictionary in Python?**
+
+A dictionary is a mutable data structure that stores information as key-value pairs.
+
+**Q2. Are dictionary keys unique?**
+
+Yes. Duplicate keys are not stored separately. The latest value for a repeated key is retained.
+
+**Q3. Are dictionary values required to be unique?**
+
+No. Multiple keys can contain the same value.
+
+**Q4. Are dictionaries mutable?**
+
+Yes. We can add, update and remove key-value pairs.
+
+**Q5. What is the difference between a list and a dictionary?**
+
+A list uses numeric indexes to access elements, while a dictionary uses keys.
+
+**Q6. What is the difference between `get()` and square bracket access?**
+
+Square bracket access raises `KeyError` for missing keys. `get()` returns `None` or a provided default value.
+
+**Q7. What is the difference between `keys()`, `values()` and `items()`?**
+
+- `keys()` returns keys.
+- `values()` returns values.
+- `items()` returns key-value pairs.
+
+**Q8. What is the difference between `pop()` and `popitem()`?**
+
+`pop()` removes a specified key. `popitem()` removes the last inserted key-value pair.
+
+**Q9. What does `setdefault()` do?**
+
+It returns the existing value of a key or inserts the key with a default value if it doesn't exist.
+
+**Q10. Can a dictionary contain another dictionary?**
+
+Yes. This is called a nested dictionary.
+
+**Q11. Can lists be dictionary keys?**
+
+No. Lists are mutable and unhashable.
+
+**Q12. What is dictionary comprehension?**
+
+It is a concise way to create dictionaries using an iterable and optional conditions.
+
+**Q13. What is the difference between `copy()` and assignment?**
+
+Assignment creates another reference to the same dictionary. `copy()` creates a separate shallow copy.
+
+**Q14. Does `update()` return a new dictionary?**
+
+No. It modifies the existing dictionary and returns `None`.
+
+**Q15. Are dictionaries ordered?**
+
+Yes. Dictionaries preserve insertion order in Python 3.7 and later.
+
+---
+
+## 14. Practical Tasks
+
+Complete these tasks yourself. Don't worry about getting everything right on the first attempt.
+
+### Task 1 – Create a Player Dictionary
+
+Create a dictionary containing:
+
+- Player name
+- Age
+- Country
+- Runs
+- Number of centuries
+- Active status
+
+Print the dictionary and its type.
+
+### Task 2 – Access Dictionary Values
+
+Using Task 1:
+
+- Access the player name.
+- Access the runs.
+- Access the country.
+- Access a missing key using `get()`.
+- Access a missing key with a default value.
+
+### Task 3 – Add and Update
+
+- Add a `team` key.
+- Update the player's runs.
+- Add a `role` key.
+- Print the updated dictionary.
+
+### Task 4 – Dictionary Methods
+
+Create a dictionary and demonstrate:
+
+- `keys()`
+- `values()`
+- `items()`
+- `update()`
+- `pop()`
+- `popitem()`
+- `setdefault()`
+- `copy()`
+- `clear()`
+
+### Task 5 – Check Dictionary Keys and Values
+
+Create a dictionary containing at least five players and their scores.
+
+- Check whether a particular player exists.
+- Check whether a particular score exists.
+- Print all keys.
+- Print all values.
+- Print all key-value pairs.
+
+### Task 6 – Nested Dictionary
+
+Create a dictionary containing at least three cricket players.
+
+Each player should contain:
+
+- Name
+- Age
+- Runs
+- Team
+
+Access each player's runs, update one player's score, and iterate through all players.
+
+### Task 7 – Dictionary Comprehension
+
+Given:
+
+```python
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+```
+
+Create dictionaries for:
+
+1. Number and its square.
+2. Number and its cube.
+3. Even numbers and their squares.
+4. Odd numbers and their cubes.
+
+### Task 8 – Cricket Statistics
+
+Given:
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Gill", "Jadeja"]
+runs = [85, 65, 42, 75, 50]
+```
+
+Create a dictionary that maps player names to their runs.
+
+Then calculate:
+
+- Total runs.
+- Highest score.
+- Lowest score.
+- Player with the highest score.
+
+### Task 9 – Word Frequency
+
+Given:
+
+```python
+text = "python is easy and python is powerful"
+```
+
+Create a dictionary that counts how many times each word appears.
+
+**Expected result:**
+
+```python
+{
+    "python": 2,
+    "is": 2,
+    "easy": 1,
+    "and": 1,
+    "powerful": 1
+}
+```
+
+### Task 10 – Real-World Application
+
+Create a user profile dictionary containing:
+
+- `user_id`
+- `name`
+- `email`
+- `is_active`
+- `skills` (list)
+- `address` (nested dictionary containing city and country)
+
+Perform these operations:
+
+1. Access the user's city.
+2. Add a new skill.
+3. Update the email.
+4. Change the account status.
+5. Print all user details.
+
+---
+
+## 15. Knowledge Check
+
+Try answering these without looking at the notes.
+
+1. What is a dictionary, and how is it different from a list?
+2. Why must dictionary keys be unique?
+3. What happens when we access a missing key using `[]`?
+4. What is the difference between `get()` and `setdefault()`?
+5. What is the difference between `pop()` and `popitem()`?
+6. What is the difference between `keys()`, `values()` and `items()`?
+7. Can a dictionary contain a list as a value? Can a list be a key?
+8. What is a nested dictionary?
+9. What is dictionary comprehension?
+10. What is the difference between assignment, shallow copy and deep copy?
+11. Why does `update()` return `None`?
+12. What does `"Virat" in player` check when `player` is a dictionary?
+
+---
+
+# Python – Day 12: Mutability, References, Shallow Copy and Deep Copy
+
+---
+
+## 1. What is an Object in Python?
+
+In Python, everything is an object.
+
+### Examples
+
+```python
+name = "Python"
+age = 25
+price = 99.5
+
+players = ["Virat", "Rohit"]
+player = {"name": "Virat", "runs": 85}
+```
+
+Each object has three important characteristics:
+
+1. **Identity:** Uniquely identifies an object during its lifetime.
+2. **Type:** Determines what kind of object it is.
+3. **Value:** The actual data stored in the object.
+
+You can inspect these using:
+
+```python
+name = "Python"
+
+print(id(name))
+print(type(name))
+print(name)
+```
+
+**Output (the identity number varies):**
+
+```text
+140000000000000
+<class 'str'>
+Python
+```
+
+- `id()` returns an object's identity.
+- `type()` returns its type.
+- `print()` displays its value.
+
+**Important:** `id()` is not a permanent ID. It identifies an object during its lifetime. In CPython, it is commonly related to the object's memory address.
+
+---
+
+## 2. Variables Are References to Objects
+
+A Python variable is a name that refers to an object. It does not work exactly like a traditional box that physically stores the value.
+
+### Example
+
+```python
+a = 10
+b = a
+
+print(a)
+print(b)
+```
+
+**Output:**
+
+```text
+10
+10
+```
+
+Both names refer to the integer object with value `10`.
+
+You can verify this:
+
+```python
+a = 10
+b = a
+
+print(id(a))
+print(id(b))
+print(a is b)
+```
+
+Both identities will be the same in this example.
+
+### What happens when you reassign a variable?
+
+```python
+a = 10
+b = a
+
+a = 20
+
+print(a)
+print(b)
+```
+
+**Output:**
+
+```text
+20
+10
+```
+
+**Why?**
+
+- Initially, both `a` and `b` refer to the integer object `10`.
+- When `a = 20` executes, `a` now refers to a different integer object.
+- `b` still refers to the original integer object `10`.
+
+Reassigning a variable does not automatically change the object referenced by another variable.
+
+---
+
+## 3. Mutable and Immutable Objects
+
+This is one of the most important Python concepts.
+
+### 3.1 Immutable Objects
+
+An immutable object cannot be modified after creation.
+
+Common immutable types:
+
+- `int`
+- `float`
+- `complex`
+- `bool`
+- `str`
+- `tuple`
+- `frozenset`
+- `bytes`
+
+### Example
+
+```python
+name = "Python"
+
+# name[0] = "J"  # TypeError
+
+name = "Java"
+
+print(name)
+```
+
+**Output:**
+
+```text
+Java
+```
+
+**What happened?**
+
+- You cannot modify the original string character.
+- `name = "Java"` creates or references another string object.
+- The variable `name` is reassigned.
+
+**Important:** Reassignment is allowed. Modifying the existing immutable object is not.
+
+### 3.2 Mutable Objects
+
+Mutable objects can be modified after creation.
+
+Common mutable types:
+
+- `list`
+- `dict`
+- `set`
+- `bytearray`
+
+### Example: List
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+players.append("Jadeja")
+
+print(players)
+```
+
+**Output:**
+
+```text
+['Virat', 'Rohit', 'Dhoni', 'Jadeja']
+```
+
+The existing list is modified instead of creating a new list.
+
+### Example: Dictionary
+
+```python
+player = {
+    "name": "Virat",
+    "runs": 85
+}
+
+player["runs"] = 100
+
+print(player)
+```
+
+**Output:**
+
+```text
+{'name': 'Virat', 'runs': 100}
+```
+
+### Mutable vs Immutable
+
+| Mutable                    | Immutable                     |
+| -------------------------- | ----------------------------- |
+| Can modify existing object | Cannot modify existing object |
+| List                       | Integer                       |
+| Dictionary                 | Float                         |
+| Set                        | String                        |
+| Bytearray                  | Tuple                         |
+|                            | Frozenset                     |
+
+---
+
+## 4. Understanding Aliasing
+
+Aliasing means multiple variable names refer to the same object.
+
+### Example
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+new_players = players
+
+print(players is new_players)
+```
+
+**Output:**
+
+```text
+True
+```
+
+Both variables refer to the same list.
+
+Now modify the list through `new_players`:
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+new_players = players
+
+new_players.append("Jadeja")
+
+print(players)
+print(new_players)
+```
+
+**Output:**
+
+```text
+['Virat', 'Rohit', 'Dhoni', 'Jadeja']
+['Virat', 'Rohit', 'Dhoni', 'Jadeja']
+```
+
+**Why did both change?**
+
+Because both names refer to the same mutable list.
+
+Changing the shared list through either reference affects the same object.
+
+This is important when passing lists or dictionaries between functions and components.
+
+---
+
+## 5. Copying Objects
+
+If you don't want two variables to refer to the same list, you need to create a copy.
+
+Python offers different copying techniques.
+
+### 5.1 Shallow Copy
+
+A shallow copy creates a new outer object but does not recursively copy nested objects.
+
+There are three common ways to make a shallow copy of a list.
+
+**Method 1: `copy()`**
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+new_players = players.copy()
+
+print(players is new_players)
+print(players == new_players)
+```
+
+**Output:**
+
+```text
+False
+True
+```
+
+**Explanation:**
+
+- `is` returns `False` because they are different list objects.
+- `==` returns `True` because their values are equal.
+
+**Method 2: Slicing**
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+new_players = players[:]
+
+print(players is new_players)
+```
+
+**Output:**
+
+```text
+False
+```
+
+**Method 3: `list()`**
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+new_players = list(players)
+
+print(players is new_players)
+```
+
+**Output:**
+
+```text
+False
+```
+
+All three create a shallow copy.
+
+### 5.2 Shallow Copy with Nested Objects
+
+This is where you need to be careful.
+
+**Example: Adding an element to the copied outer list**
+
+```python
+players = [
+    ["Virat", 85],
+    ["Rohit", 65]
+]
+
+new_players = players.copy()
+
+new_players.append(["Dhoni", 42])
+
+print(players)
+print(new_players)
+```
+
+**Output:**
+
+```text
+[['Virat', 85], ['Rohit', 65]]
+[['Virat', 85], ['Rohit', 65], ['Dhoni', 42]]
+```
+
+The outer lists are separate. Adding a new item to one doesn't affect the other.
+
+But what happens when you modify an inner list?
+
+**Example: Modifying a nested element**
+
+```python
+players = [
+    ["Virat", 85],
+    ["Rohit", 65]
+]
+
+new_players = players.copy()
+
+new_players[0][1] = 100
+
+print(players)
+print(new_players)
+```
+
+**Output:**
+
+```text
+[['Virat', 100], ['Rohit', 65]]
+[['Virat', 100], ['Rohit', 65]]
+```
+
+**Why did both change?**
+
+Because the shallow copy copies only the outer list. The nested lists are shared references.
+
+Both outer lists are different, but their nested list objects are shared.
+
+---
+
+## 6. Deep Copy
+
+A deep copy creates a new outer object and recursively copies nested objects.
+
+Python provides the `copy` module for this.
+
+### Example
+
+```python
+import copy
+
+players = [
+    ["Virat", 85],
+    ["Rohit", 65]
+]
+
+new_players = copy.deepcopy(players)
+
+new_players[0][1] = 100
+
+print(players)
+print(new_players)
+```
+
+**Output:**
+
+```text
+[['Virat', 85], ['Rohit', 65]]
+[['Virat', 100], ['Rohit', 65]]
+```
+
+Now the original nested list is unchanged.
+
+### How deep copy works
+
+1. Creates a new outer list.
+2. Creates copies of nested lists and other nested objects.
+3. Maintains a separate object structure while handling repeated references and cycles appropriately.
+
+Both the outer and nested objects are copied independently.
+
+### Shallow Copy vs Deep Copy
+
+| Feature                       | Shallow copy               | Deep copy     |
+| ----------------------------- | -------------------------- | ------------- |
+| New outer object              | Yes                        | Yes           |
+| Nested objects copied         | No                         | Yes           |
+| Nested mutable changes shared | Yes                        | Generally no  |
+| Module                        | Built-in methods or `copy` | `copy`        |
+| Performance                   | Usually faster             | Can be slower |
+
+---
+
+## 7. Copying Dictionaries
+
+The same concepts apply to dictionaries.
+
+### 7.1 Assignment
+
+```python
+player = {
+    "name": "Virat",
+    "stats": {
+        "runs": 85
+    }
+}
+
+new_player = player
+
+new_player["name"] = "Rohit"
+
+print(player)
+```
+
+The original dictionary changes because both names refer to the same object.
+
+### 7.2 Shallow Copy
+
+```python
+player = {
+    "name": "Virat",
+    "stats": {
+        "runs": 85
+    }
+}
+
+new_player = player.copy()
+
+new_player["name"] = "Rohit"
+new_player["stats"]["runs"] = 100
+
+print(player)
+print(new_player)
+```
+
+**Output:**
+
+```text
+{'name': 'Virat', 'stats': {'runs': 100}}
+{'name': 'Rohit', 'stats': {'runs': 100}}
+```
+
+The outer dictionaries are separate, but the nested `stats` dictionaries are shared.
+
+### 7.3 Deep Copy
+
+```python
+import copy
+
+player = {
+    "name": "Virat",
+    "stats": {
+        "runs": 85
+    }
+}
+
+new_player = copy.deepcopy(player)
+
+new_player["name"] = "Rohit"
+new_player["stats"]["runs"] = 100
+
+print(player)
+print(new_player)
+```
+
+**Output:**
+
+```text
+{'name': 'Virat', 'stats': {'runs': 85}}
+{'name': 'Rohit', 'stats': {'runs': 100}}
+```
+
+The original dictionary and its nested data remain unchanged.
+
+---
+
+## 8. Understanding `is` vs `==`
+
+You learned this in Day 2. Let's connect it with copying.
+
+- `==` compares values.
+- `is` compares object identity.
+
+### Example 1: Different Objects with Equal Values
+
+```python
+a = [10, 20, 30]
+b = [10, 20, 30]
+
+print(a == b)
+print(a is b)
+```
+
+**Output:**
+
+```text
+True
+False
+```
+
+The lists contain equal values, but they are different objects.
+
+### Example 2: Two References to the Same Object
+
+```python
+a = [10, 20, 30]
+b = a
+
+print(a == b)
+print(a is b)
+```
+
+**Output:**
+
+```text
+True
+True
+```
+
+Both names refer to the same list.
+
+**Best practice:** Use `==` for value comparisons and `is` for identity checks, particularly `is None`.
+
+---
+
+## 9. Passing Mutable Objects to Functions
+
+This is important for real-world Python development.
+
+When you pass a mutable object to a function, the function receives a reference to the same object.
+
+### Example
+
+```python
+def add_player(players):
+    players.append("Jadeja")
+
+
+cricket_players = ["Virat", "Rohit", "Dhoni"]
+
+add_player(cricket_players)
+
+print(cricket_players)
+```
+
+**Output:**
+
+```text
+['Virat', 'Rohit', 'Dhoni', 'Jadeja']
+```
+
+The original list changes because the function modifies the same list object.
+
+### Avoid Modifying the Original List
+
+If you want to preserve the original data, create a copy.
+
+```python
+def add_player(players):
+    updated_players = players.copy()
+    updated_players.append("Jadeja")
+
+    return updated_players
+
+
+cricket_players = ["Virat", "Rohit", "Dhoni"]
+
+new_players = add_player(cricket_players)
+
+print(cricket_players)
+print(new_players)
+```
+
+**Output:**
+
+```text
+['Virat', 'Rohit', 'Dhoni']
+['Virat', 'Rohit', 'Dhoni', 'Jadeja']
+```
+
+This approach is useful when you want predictable data updates and avoid unintended side effects.
+
+---
+
+## 10. Common Mistakes
+
+| Mistake                                                  | Correct understanding                                          |
+| -------------------------------------------------------- | -------------------------------------------------------------- |
+| Thinking `b = a` creates a copy                          | It creates another reference                                   |
+| Thinking shallow copy duplicates nested objects          | Nested objects remain shared                                   |
+| Thinking immutable means a variable cannot be reassigned | Reassignment is allowed                                        |
+| Using `is` to compare values                             | Use `==` for value comparison                                  |
+| Assuming function arguments are automatically copied     | Mutable objects can be modified through the received reference |
+| Using deep copy everywhere                               | Use it only when independent nested objects are needed         |
+
+---
+
+## 11. Interview Questions and Answers
+
+**Q1. What is mutability in Python?**
+
+Mutability means whether an object can be modified after it has been created.
+
+**Q2. What is the difference between mutable and immutable objects?**
+
+Mutable objects can be changed after creation. Immutable objects cannot be changed after creation.
+
+**Q3. Is a Python variable an object container?**
+
+Not exactly. A variable is a name that references an object.
+
+**Q4. What is aliasing?**
+
+Aliasing happens when multiple variable names refer to the same object.
+
+**Q5. What happens when we assign one list to another variable?**
+
+Both variables refer to the same list. Modifications through either variable affect the same object.
+
+**Q6. What is shallow copying?**
+
+Shallow copying creates a new outer object but retains references to nested objects.
+
+**Q7. What is deep copying?**
+
+Deep copying recursively copies nested objects, providing an independent object structure.
+
+**Q8. What is the difference between `is` and `==`?**
+
+`is` checks object identity. `==` checks value equality.
+
+**Q9. How do you create a shallow copy of a list?**
+
+Using `copy()`, slicing (`[:]`), or `list()`.
+
+**Q10. How do you create a deep copy?**
+
+Using `copy.deepcopy()` from Python's `copy` module.
+
+**Q11. Can immutable objects be reassigned?**
+
+Yes. The variable can reference another object, but the original immutable object cannot be modified.
+
+**Q12. What happens when you pass a list to a function?**
+
+The function receives a reference to the same list object. If it modifies that list, the caller can observe the change.
+
+---
+
+## 12. Practical Tasks
+
+Complete these tasks independently.
+
+### Task 1 – Object Identity
+
+Create two integer variables and two separate lists.
+
+- Print their values.
+- Print their types.
+- Print their identities using `id()`.
+- Compare them using `==` and `is`.
+
+### Task 2 – Mutable vs Immutable
+
+Create:
+
+- An integer.
+- A string.
+- A tuple.
+- A list.
+- A dictionary.
+
+Try modifying each object and observe the differences. Use comments for operations that raise errors.
+
+### Task 3 – Aliasing
+
+Create a list of five cricket players.
+
+Assign it to another variable.
+
+- Compare both variables using `is`.
+- Add a player through the second variable.
+- Print both lists.
+
+### Task 4 – Shallow Copy
+
+Create a list containing three nested lists representing cricket players and scores.
+
+- Create a shallow copy.
+- Modify an outer-level element.
+- Modify a nested element.
+- Observe which changes affect the original.
+
+### Task 5 – Deep Copy
+
+Use `copy.deepcopy()` with the same nested list.
+
+- Modify an outer-level element.
+- Modify a nested element.
+- Verify that the original remains unchanged.
+
+### Task 6 – Dictionary Copying
+
+Create a nested player dictionary.
+
+Demonstrate:
+
+1. Assignment.
+2. Shallow copy.
+3. Deep copy.
+
+Observe the changes in all three cases.
+
+### Task 7 – Function and Mutable Objects
+
+Create a function that accepts a list of players and adds a new player.
+
+Then create another version that returns an updated copy without modifying the original list.
+
+### Task 8 – Real-World Application
+
+Create a nested user profile dictionary containing:
+
+- User information.
+- Address information.
+- Skills.
+- Account settings.
+
+Create a deep copy and update the copied profile without modifying the original.
+
+---
+
+## 13. Knowledge Check
+
+Answer these questions in your own words:
+
+1. What are identity, type and value in Python?
+2. Why do we say variables are references to objects?
+3. What is the difference between reassignment and mutation?
+4. What is the difference between mutable and immutable objects?
+5. What is aliasing?
+6. Why do two lists assigned using `b = a` change together?
+7. What is shallow copying?
+8. Why can modifying a nested list affect the original after a shallow copy?
+9. What is deep copying?
+10. What is the difference between `is` and `==`?
+11. What happens when a mutable list is passed to a function?
+12. When should you use shallow copy instead of deep copy?
+
+---
