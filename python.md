@@ -9804,3 +9804,2618 @@ Answer these questions in your own words:
 12. When should you use shallow copy instead of deep copy?
 
 ---
+
+# Python – Day 13: Scope, Functional Tools, Recursion, Modules and Exceptions
+
+## 1. Variable Scope in Python
+
+Variable scope defines where a variable can be accessed in a Python program.
+
+Python follows the **LEGB rule** to search for variables.
+
+LEGB stands for:
+
+1. **L** – Local
+2. **E** – Enclosing
+3. **G** – Global
+4. **B** – Built-in
+
+### 1.1 Local Scope
+
+A variable created inside a function is called a local variable. It can only be accessed inside that function.
+
+```python
+def display_player():
+    player_name = "Virat"
+    print(player_name)
+
+display_player()
+```
+
+**Output:**
+```text
+Virat
+```
+
+Here, `player_name` is a local variable because it is created inside `display_player()`.
+
+Trying to access it outside the function causes a `NameError`.
+
+```python
+def display_player():
+    player_name = "Virat"
+
+display_player()
+
+# print(player_name)  # NameError
+```
+
+### 1.2 Global Scope
+
+A variable created outside all functions is called a global variable.
+
+It can be accessed throughout the module, including inside functions.
+
+```python
+player_name = "Virat"
+
+def display_player():
+    print(player_name)
+
+display_player()
+print(player_name)
+```
+
+**Output:**
+```text
+Virat
+Virat
+```
+
+Here, `player_name` is a global variable.
+
+### 1.3 Local Variable vs Global Variable
+
+If a local variable has the same name as a global variable, Python uses the local variable inside that function.
+
+```python
+player_name = "Virat"
+
+def display_player():
+    player_name = "Rohit"
+    print(player_name)
+
+display_player()
+print(player_name)
+```
+
+**Output:**
+```text
+Rohit
+Virat
+```
+
+The global variable remains unchanged.
+
+### 1.4 The `global` Keyword
+
+The `global` keyword allows you to modify a global variable from inside a function.
+
+```python
+score = 100
+
+def update_score():
+    global score
+    score = 200
+
+update_score()
+print(score)
+```
+
+**Output:**
+```text
+200
+```
+
+Without `global`, assigning to `score` inside the function creates a local variable instead.
+
+**Important:** Avoid using global variables excessively. Passing values through function parameters and returning updated values usually makes code easier to maintain and test.
+
+### 1.5 Enclosing Scope
+
+Enclosing scope occurs when a function is defined inside another function.
+
+The inner function can access variables from its outer function.
+
+```python
+def outer_function():
+    player_name = "Virat"
+
+    def inner_function():
+        print(player_name)
+
+    inner_function()
+
+outer_function()
+```
+
+**Output:**
+```text
+Virat
+```
+
+Here, `player_name` belongs to the enclosing function.
+
+### 1.6 The `nonlocal` Keyword
+
+The `nonlocal` keyword allows an inner function to modify a variable from its enclosing function.
+
+```python
+def outer_function():
+    score = 100
+
+    def inner_function():
+        nonlocal score
+        score = 200
+
+    inner_function()
+    print(score)
+
+outer_function()
+```
+
+**Output:**
+```text
+200
+```
+
+**Difference between `global` and `nonlocal`:**
+
+| Keyword | Purpose |
+|---|---|
+| Local | Variable belongs to the current function |
+| `global` | Refers to a module-level variable |
+| `nonlocal` | Refers to a variable in an enclosing function |
+
+### 1.7 Built-in Scope
+
+Python provides built-in names that are available without importing anything.
+
+Examples:
+
+- `print()`
+- `len()`
+- `max()`
+- `sum()`
+
+```python
+print("Hello")
+
+numbers = [10, 20, 30]
+
+print(len(numbers))
+print(max(numbers))
+print(sum(numbers))
+```
+
+Here, `print`, `len`, `max`, and `sum` are built-in functions.
+
+### LEGB Rule Example
+
+```python
+player_name = "Global Player"
+
+def outer_function():
+    player_name = "Enclosing Player"
+
+    def inner_function():
+        player_name = "Local Player"
+        print(player_name)
+
+    inner_function()
+
+outer_function()
+```
+
+**Output:**
+```text
+Local Player
+```
+
+Python searches in this order:
+
+- **L – Local:** Current function.
+- **E – Enclosing:** Outer function.
+- **G – Global:** Module-level scope.
+- **B – Built-in:** Python built-in names.
+
+---
+
+## 2. Lambda Functions
+
+A lambda function is a small anonymous function created using the `lambda` keyword.
+
+Unlike a regular function, a lambda function contains a single expression.
+
+### 2.1 Regular Function
+
+```python
+def add_numbers(a, b):
+    return a + b
+
+print(add_numbers(10, 20))
+```
+
+**Output:**
+```text
+30
+```
+
+### 2.2 Lambda Function
+
+```python
+add_numbers = lambda a, b: a + b
+
+print(add_numbers(10, 20))
+```
+
+**Output:**
+```text
+30
+```
+
+**Syntax:**
+```python
+lambda arguments: expression
+```
+
+Here:
+
+- `lambda` creates the function.
+- `a, b` are arguments.
+- `a + b` is the expression whose result is returned.
+
+### 2.3 Lambda with One Argument
+
+```python
+square = lambda number: number ** 2
+
+print(square(5))
+```
+
+**Output:**
+```text
+25
+```
+
+### 2.4 Lambda with Conditional Expression
+
+```python
+check_number = lambda number: "Even" if number % 2 == 0 else "Odd"
+
+print(check_number(10))
+print(check_number(7))
+```
+
+**Output:**
+```text
+Even
+Odd
+```
+
+### 2.5 Lambda with `sorted()`
+
+One of the most useful applications of lambda is sorting collections based on a particular value.
+
+```python
+players = [
+    {"name": "Virat", "runs": 85},
+    {"name": "Rohit", "runs": 45},
+    {"name": "Dhoni", "runs": 67}
+]
+
+sorted_players = sorted(players, key=lambda player: player["runs"])
+
+print(sorted_players)
+```
+
+**Output:**
+```python
+[
+    {'name': 'Rohit', 'runs': 45},
+    {'name': 'Dhoni', 'runs': 67},
+    {'name': 'Virat', 'runs': 85}
+]
+```
+
+To sort in descending order:
+
+```python
+sorted_players = sorted(
+    players,
+    key=lambda player: player["runs"],
+    reverse=True
+)
+```
+
+**When should you use lambda?**
+
+- Small operations.
+- Short transformations.
+- Sorting with custom keys.
+- Passing a simple function to another function.
+
+Avoid lambda for complex logic. Use a regular `def` function when readability matters.
+
+---
+
+## 3. `map()` Function
+
+The `map()` function applies a function to every element in an iterable.
+
+**Syntax:**
+```python
+map(function, iterable)
+```
+
+It returns a map iterator, not a list. Use `list()` when you need to see all the results immediately.
+
+### 3.1 Using a Regular Function
+
+```python
+def calculate_square(number):
+    return number ** 2
+
+numbers = [1, 2, 3, 4, 5]
+
+result = map(calculate_square, numbers)
+
+print(list(result))
+```
+
+**Output:**
+```text
+[1, 4, 9, 16, 25]
+```
+
+### 3.2 Using Lambda with `map()`
+
+```python
+numbers = [1, 2, 3, 4, 5]
+
+result = map(lambda number: number * 2, numbers)
+
+print(list(result))
+```
+
+**Output:**
+```text
+[2, 4, 6, 8, 10]
+```
+
+### 3.3 Convert Strings to Integers
+
+```python
+scores = ["45", "67", "89", "100"]
+
+result = map(int, scores)
+
+print(list(result))
+```
+
+**Output:**
+```text
+[45, 67, 89, 100]
+```
+
+### 3.4 Map with Multiple Iterables
+
+`map()` can accept multiple iterables when the supplied function accepts corresponding arguments.
+
+```python
+first_numbers = [10, 20, 30]
+second_numbers = [1, 2, 3]
+
+result = map(
+    lambda a, b: a + b,
+    first_numbers,
+    second_numbers
+)
+
+print(list(result))
+```
+
+**Output:**
+```text
+[11, 22, 33]
+```
+
+**Remember:** A map iterator is consumed when you iterate over it. If you need the results multiple times, store them in a list.
+
+---
+
+## 4. `filter()` Function
+
+The `filter()` function selects elements from an iterable based on a condition.
+
+**Syntax:**
+```python
+filter(function, iterable)
+```
+
+The function should return a truthy or falsy result for each element.
+
+### 4.1 Filter Even Numbers
+
+```python
+numbers = [1, 2, 3, 4, 5, 6, 7, 8]
+
+result = filter(lambda number: number % 2 == 0, numbers)
+
+print(list(result))
+```
+
+**Output:**
+```text
+[2, 4, 6, 8]
+```
+
+### 4.2 Filter Odd Numbers
+
+```python
+numbers = [1, 2, 3, 4, 5, 6, 7]
+
+result = filter(lambda number: number % 2 != 0, numbers)
+
+print(list(result))
+```
+
+**Output:**
+```text
+[1, 3, 5, 7]
+```
+
+### 4.3 Filter Players Based on Runs
+
+```python
+players = [
+    {"name": "Virat", "runs": 85},
+    {"name": "Rohit", "runs": 45},
+    {"name": "Dhoni", "runs": 67},
+    {"name": "Jadeja", "runs": 30}
+]
+
+result = filter(lambda player: player["runs"] >= 50, players)
+
+print(list(result))
+```
+
+**Output:**
+```python
+[
+    {'name': 'Virat', 'runs': 85},
+    {'name': 'Dhoni', 'runs': 67}
+]
+```
+
+### Difference Between `map()` and `filter()`
+
+| `map()` | `filter()` |
+|---|---|
+| Transforms every element | Selects matching elements |
+| Output generally has the same number of elements as the shortest input | Output can have fewer elements |
+| Applies a transformation | Applies a condition |
+| Example: Convert scores to integers | Example: Select scores above 50 |
+
+---
+
+## 5. `zip()` Function
+
+The `zip()` function combines multiple iterables element by element.
+
+It pairs elements based on their positions.
+
+### 5.1 Basic Example
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+scores = [85, 45, 67]
+
+result = zip(players, scores)
+
+print(list(result))
+```
+
+**Output:**
+```python
+[('Virat', 85), ('Rohit', 45), ('Dhoni', 67)]
+```
+
+### 5.2 Using `zip()` with a Loop
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+scores = [85, 45, 67]
+
+for player, score in zip(players, scores):
+    print(player, score)
+```
+
+**Output:**
+```text
+Virat 85
+Rohit 45
+Dhoni 67
+```
+
+### 5.3 Different Lengths
+
+By default, `zip()` stops when the shortest iterable is exhausted.
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+scores = [85, 45]
+
+print(list(zip(players, scores)))
+```
+
+**Output:**
+```python
+[('Virat', 85), ('Rohit', 45)]
+```
+
+`Dhoni` is not included because there is no corresponding score.
+
+### 5.4 Create a Dictionary Using `zip()`
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+scores = [85, 45, 67]
+
+player_scores = dict(zip(players, scores))
+
+print(player_scores)
+```
+
+**Output:**
+```python
+{'Virat': 85, 'Rohit': 45, 'Dhoni': 67}
+```
+
+### 5.5 Unzip Values
+
+You can also separate zipped values using `*`.
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+scores = [85, 45, 67]
+
+combined = list(zip(players, scores))
+
+names, runs = zip(*combined)
+
+print(names)
+print(runs)
+```
+
+**Output:**
+```python
+('Virat', 'Rohit', 'Dhoni')
+(85, 45, 67)
+```
+
+---
+
+## 6. `enumerate()` Function
+
+The `enumerate()` function returns an index and its corresponding value while iterating over an iterable.
+
+You have already used `enumerate()` with lists. Now understand it as a functional iteration tool.
+
+**Syntax:**
+```python
+enumerate(iterable, start=0)
+```
+
+### 6.1 Basic Example
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+for index, player in enumerate(players):
+    print(index, player)
+```
+
+**Output:**
+```text
+0 Virat
+1 Rohit
+2 Dhoni
+```
+
+### 6.2 Custom Starting Index
+
+```python
+players = ["Virat", "Rohit", "Dhoni"]
+
+for index, player in enumerate(players, start=1):
+    print(index, player)
+```
+
+**Output:**
+```text
+1 Virat
+2 Rohit
+3 Dhoni
+```
+
+### 6.3 Using `enumerate()` with a List of Scores
+
+```python
+scores = [85, 45, 67]
+
+for index, score in enumerate(scores, start=1):
+    print(f"Innings {index}: {score}")
+```
+
+**Output:**
+```text
+Innings 1: 85
+Innings 2: 45
+Innings 3: 67
+```
+
+### Quick Comparison
+
+| Function | Purpose |
+|---|---|
+| `map()` | Transform elements |
+| `filter()` | Select elements |
+| `zip()` | Combine iterables |
+| `enumerate()` | Get index and value |
+
+---
+
+## 7. Recursion
+
+Recursion is a programming technique in which a function calls itself to solve a problem.
+
+A recursive function must have two important parts:
+
+1. **Base case:** Stops the recursive calls.
+2. **Recursive case:** Calls the same function with a smaller or simpler problem.
+
+Without a proper base case, recursion can continue until Python raises a `RecursionError`.
+
+### 7.1 Basic Recursion Example
+
+```python
+def display_number(number):
+    if number == 0:
+        return
+
+    print(number)
+
+    display_number(number - 1)
+
+display_number(5)
+```
+
+**Output:**
+```text
+5
+4
+3
+2
+1
+```
+
+**Understanding the execution:**
+
+- `display_number(5)` prints 5 and calls `display_number(4)`.
+- `display_number(4)` prints 4 and calls `display_number(3)`.
+- This continues until `display_number(0)`.
+- The base case stops further calls.
+
+### 7.2 Factorial Using Recursion
+
+Factorial means multiplying a positive integer by all positive integers below it.
+
+For example:
+
+\[
+5! = 5 \times 4 \times 3 \times 2 \times 1 = 120
+\]
+
+**Python implementation:**
+
+```python
+def factorial(number):
+    if number == 0 or number == 1:
+        return 1
+
+    return number * factorial(number - 1)
+
+print(factorial(5))
+```
+
+**Output:**
+```text
+120
+```
+
+**Execution flow:**
+
+```text
+factorial(5)
+5 * factorial(4)
+5 * 4 * factorial(3)
+5 * 4 * 3 * factorial(2)
+5 * 4 * 3 * 2 * factorial(1)
+5 * 4 * 3 * 2 * 1
+120
+```
+
+### 7.3 Fibonacci Using Recursion
+
+The Fibonacci sequence is a sequence in which each number is the sum of the previous two numbers.
+
+```text
+0, 1, 1, 2, 3, 5, 8, 13, ...
+```
+
+**Python implementation:**
+
+```python
+def fibonacci(number):
+    if number <= 1:
+        return number
+
+    return fibonacci(number - 1) + fibonacci(number - 2)
+
+for index in range(7):
+    print(fibonacci(index), end=" ")
+```
+
+**Output:**
+```text
+0 1 1 2 3 5 8
+```
+
+**Important performance note:** This simple recursive Fibonacci implementation repeats calculations and becomes very slow for larger inputs. Iteration or memoization is more efficient.
+
+### 7.4 Recursion vs Iteration
+
+| Recursion | Iteration |
+|---|---|
+| Function calls itself | Uses loops |
+| Uses call stack | Usually uses less call-stack memory |
+| Can make recursive problems easier to express | Often more efficient for straightforward repetition |
+| Must have a base case | Must have a terminating loop condition |
+
+Python has a recursion limit to prevent excessive recursion. Avoid increasing it casually; redesigning the solution or using iteration is often better.
+
+---
+
+## 8. Modules in Python
+
+A module is a Python file containing reusable code such as variables, functions, and classes.
+
+Instead of writing everything in one file, you can organize your code into multiple modules.
+
+### 8.1 Built-in Modules
+
+Python provides several built-in modules.
+
+Examples:
+
+- `math`
+- `random`
+- `datetime`
+- `os`
+- `json`
+
+Using the `math` module:
+
+```python
+import math
+
+print(math.sqrt(25))
+print(math.pi)
+print(math.factorial(5))
+```
+
+**Output:**
+```text
+5.0
+3.141592653589793
+120
+```
+
+### 8.2 Different Ways to Import Modules
+
+**Import the entire module:**
+
+```python
+import math
+
+print(math.sqrt(16))
+```
+
+**Import a specific function:**
+
+```python
+from math import sqrt
+
+print(sqrt(16))
+```
+
+**Import with an alias:**
+
+```python
+import math as m
+
+print(m.sqrt(16))
+```
+
+**Import multiple functions:**
+
+```python
+from math import sqrt, factorial
+
+print(sqrt(25))
+print(factorial(5))
+```
+
+Avoid `from module import *` in production code because it can make names unclear and cause naming conflicts.
+
+### 8.3 Creating Your Own Module
+
+Create two Python files in the same directory.
+
+**Project structure:**
+
+```text
+python_project/
+│
+├── player.py
+└── main.py
+```
+
+**`player.py`**
+
+```python
+def display_player(name, runs):
+    print(f"Player: {name}")
+    print(f"Runs: {runs}")
+
+player_role = "Batsman"
+```
+
+**`main.py`**
+
+```python
+import player
+
+player.display_player("Virat", 85)
+
+print(player.player_role)
+```
+
+**Output:**
+```text
+Player: Virat
+Runs: 85
+Batsman
+```
+
+Here, `main.py` imports and reuses the function and variable from `player.py`.
+
+### 8.4 The `if __name__ == "__main__"` Condition
+
+Every Python module has a special variable called `__name__`.
+
+- When a file runs directly, `__name__` is set to `"__main__"`.
+- When a file is imported, `__name__` is set to its module name.
+
+**Example:**
+
+`player.py`
+
+```python
+def display_player():
+    print("Player details")
+
+if __name__ == "__main__":
+    display_player()
+```
+
+When you execute `player.py` directly, `display_player()` runs.
+
+When another file imports `player`, the function is defined but the code inside the condition does not execute.
+
+This helps prevent unwanted execution during imports.
+
+---
+
+## 9. Packages in Python
+
+A package is a way to organize related Python modules into directories.
+
+**Example structure:**
+
+```text
+cricket_app/
+│
+├── main.py
+│
+└── players/
+    ├── __init__.py
+    ├── batting.py
+    └── bowling.py
+```
+
+**`batting.py`**
+
+```python
+def calculate_runs(balls, boundaries):
+    return balls + boundaries
+```
+
+**`bowling.py`**
+
+```python
+def calculate_economy(runs, overs):
+    return runs / overs
+```
+
+**`main.py`**
+
+```python
+from players.batting import calculate_runs
+from players.bowling import calculate_economy
+
+print(calculate_runs(40, 45))
+print(calculate_economy(30, 5))
+```
+
+**Output:**
+```text
+85
+6.0
+```
+
+### Module vs Package
+
+| Module | Package |
+|---|---|
+| A Python file | A directory organizing modules |
+| Contains functions, classes, variables | Contains related modules and potentially subpackages |
+| Example: `player.py` | Example: `players/` |
+
+An `__init__.py` file is commonly used to mark a directory as a regular Python package and can also contain package initialization code. Modern Python also supports namespace packages without it.
+
+---
+
+## 10. Exception Handling
+
+An exception is an error that occurs while a program is executing.
+
+Exception handling allows you to handle expected runtime problems without abruptly terminating the entire program.
+
+### 10.1 Common Python Exceptions
+
+| Exception | Meaning |
+|---|---|
+| `ZeroDivisionError` | Dividing by zero |
+| `ValueError` | Correct type but invalid value |
+| `TypeError` | Operation with an inappropriate type |
+| `IndexError` | Invalid sequence index |
+| `KeyError` | Dictionary key does not exist |
+| `NameError` | Variable name is not defined |
+| `AttributeError` | Object does not have the requested attribute |
+| `FileNotFoundError` | Requested file does not exist |
+| `ImportError` | Import operation fails |
+
+### 10.2 Basic `try` and `except`
+
+```python
+try:
+    number = 10 / 0
+    print(number)
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+```
+
+**Output:**
+```text
+Cannot divide by zero
+```
+
+- `try`: Contains code that may raise an exception.
+- `except`: Handles the specified exception.
+
+### 10.3 Handling Multiple Exceptions
+
+```python
+try:
+    number = int(input("Enter a number: "))
+    result = 100 / number
+    print(result)
+
+except ValueError:
+    print("Please enter a valid integer")
+
+except ZeroDivisionError:
+    print("Number cannot be zero")
+```
+
+Each exception has its own handling block.
+
+### 10.4 Using `else`
+
+The `else` block executes only when no exception occurs in the `try` block.
+
+```python
+try:
+    number = int(input("Enter a number: "))
+    result = 100 / number
+
+except ValueError:
+    print("Invalid number")
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+else:
+    print("Result:", result)
+```
+
+### 10.5 Using `finally`
+
+The `finally` block executes whether an exception occurs or not.
+
+```python
+try:
+    number = 10 / 2
+    print(number)
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+finally:
+    print("Execution finished")
+```
+
+**Output:**
+```text
+5.0
+Execution finished
+```
+
+It is commonly used for cleanup operations.
+
+### 10.6 `raise` Keyword
+
+The `raise` keyword allows you to manually raise an exception.
+
+```python
+age = 15
+
+if age < 18:
+    raise ValueError("Age must be 18 or above")
+
+print("Eligible")
+```
+
+**Output:**
+```text
+ValueError: Age must be 18 or above
+```
+
+This is useful when validating application data.
+
+### 10.7 Custom Exceptions
+
+You can create your own exception by inheriting from Python's `Exception` class.
+
+```python
+class InvalidScoreError(Exception):
+    pass
+
+def validate_score(score):
+    if score < 0:
+        raise InvalidScoreError("Score cannot be negative")
+
+    print("Valid score")
+
+validate_score(-10)
+```
+
+**Output:**
+```text
+InvalidScoreError: Score cannot be negative
+```
+
+### 10.8 Best Practices
+
+- Catch specific exceptions instead of using a broad `except`.
+- Do not silently ignore exceptions.
+- Use `finally` or context managers for cleanup.
+- Validate user input.
+- Raise meaningful exceptions when a function receives invalid data.
+
+**Avoid this:**
+
+```python
+try:
+    result = 10 / 0
+
+except:
+    pass
+```
+
+It hides the error and makes debugging difficult.
+
+---
+
+## 11. Interview Questions and Answers
+
+**1. What is variable scope in Python?**
+
+Variable scope defines where a variable can be accessed. Python follows the LEGB rule: Local, Enclosing, Global, Built-in.
+
+**2. What is the difference between `global` and `nonlocal`?**
+
+`global` refers to a module-level variable, while `nonlocal` refers to a variable in an enclosing function.
+
+**3. What is a lambda function?**
+
+A lambda function is an anonymous function that contains a single expression and returns its result.
+
+**4. What is the difference between `map()` and `filter()`?**
+
+`map()` transforms elements, whereas `filter()` selects elements based on a condition.
+
+**5. What does `zip()` do?**
+
+It combines multiple iterables element by element and stops when the shortest iterable is exhausted.
+
+**6. What is the purpose of `enumerate()`?**
+
+It provides both the index and value while iterating over an iterable.
+
+**7. What is recursion?**
+
+Recursion is a technique where a function calls itself to solve a smaller version of a problem.
+
+**8. What is a base case?**
+
+A base case is the stopping condition that prevents infinite recursive calls.
+
+**9. What is the difference between a module and a package?**
+
+A module is a Python file, whereas a package organizes related modules into a directory structure.
+
+**10. What is the purpose of `if __name__ == "__main__"`?**
+
+It ensures that certain code runs only when the Python file is executed directly, not when it is imported.
+
+**11. What is exception handling?**
+
+Exception handling allows a program to respond to runtime errors using `try`, `except`, `else`, and `finally`.
+
+**12. What is the difference between `raise` and `except`?**
+
+`raise` generates an exception, while `except` handles an exception.
+
+---
+
+## 12. Practical Coding Tasks
+
+Try these tasks yourself. Don't worry about completing every optional task before moving forward.
+
+### Task 1: Variable Scope
+
+Create a global variable `score = 100`.
+
+- Create a function that prints the global score.
+- Create another function with a local variable named `score = 200`.
+- Demonstrate the difference.
+- Use `global` to update the global score to 300.
+
+### Task 2: Enclosing and Nonlocal Scope
+
+Create an outer function with a variable `runs = 50`.
+
+Create an inner function that modifies `runs` to 100 using `nonlocal`.
+
+Print the updated value.
+
+### Task 3: Lambda Functions
+
+Create lambda functions to:
+
+- Calculate the square of a number.
+- Check whether a number is even or odd.
+- Find the largest of two numbers.
+- Calculate the total of three numbers.
+
+### Task 4: `map()` and `filter()`
+
+Given:
+
+```python
+numbers = [10, 15, 20, 25, 30, 35, 40]
+```
+
+- Use `map()` to multiply every number by 2.
+- Use `filter()` to select even numbers.
+- Use `filter()` to select numbers greater than 25.
+- Convert a list of numeric strings into integers using `map()`.
+
+### Task 5: `zip()` and `enumerate()`
+
+Given:
+
+```python
+players = ["Virat", "Rohit", "Dhoni", "Jadeja"]
+runs = [85, 45, 67, 30]
+```
+
+- Combine players and runs using `zip()`.
+- Convert the result into a dictionary.
+- Print each player with an index starting from 1 using `enumerate()`.
+
+### Task 6: Recursion
+
+Write recursive functions to:
+
+- Print numbers from 1 to N.
+- Calculate the factorial of a number.
+- Calculate the sum of numbers from 1 to N.
+- Find the Nth Fibonacci number.
+
+### Task 7: Modules
+
+Create two files:
+
+- `player.py`
+- `main.py`
+
+Add a player-detail function in `player.py` and import it into `main.py`.
+
+Also demonstrate `if __name__ == "__main__"`.
+
+### Task 8: Exception Handling
+
+Create a simple division program.
+
+- Accept two numbers.
+- Handle invalid input.
+- Handle division by zero.
+- Display the result only if there is no exception.
+- Display an execution-finished message using `finally`.
+
+### Task 9: Custom Exception
+
+Create a custom exception called `InvalidRunsError`.
+
+Raise it when a player's runs are negative.
+
+---
+
+## 13. Knowledge Check
+
+1. What are the four levels of the LEGB rule?
+2. What happens when a local and global variable have the same name?
+3. Why do we use `global` and `nonlocal`?
+4. Can a lambda function contain multiple statements?
+5. What is the return type of `map()`?
+6. What is the main difference between `map()` and `filter()`?
+7. What happens when two iterables passed to `zip()` have different lengths?
+8. What is the default starting index of `enumerate()`?
+9. Why does recursion need a base case?
+10. What happens when Python reaches its recursion limit?
+11. What is the difference between a module and a package?
+12. Why do we use `if __name__ == "__main__"`?
+13. What is the purpose of `else` in exception handling?
+14. Does `finally` execute when an exception occurs?
+15. What is the difference between built-in and custom exceptions?
+
+---
+# Python – Day 14: Object-Oriented Programming (OOP)
+
+## 1. What is Object-Oriented Programming?
+
+Object-Oriented Programming (OOP) is a programming approach that organizes code around objects and classes.
+
+Instead of writing all the logic as separate functions, OOP allows us to combine related data and behavior into reusable structures.
+
+Consider a cricket application.
+
+A player has:
+
+- Name
+- Age
+- Runs
+- Matches
+
+A player can also perform actions:
+
+- Display player details.
+- Update runs.
+- Calculate batting average.
+
+In OOP, we can represent a player using a class.
+
+### Procedural Programming vs OOP
+
+**Procedural approach:**
+
+```python
+player_name = "Virat"
+player_runs = 85
+
+def display_player(name, runs):
+    print(f"Player: {name}")
+    print(f"Runs: {runs}")
+
+display_player(player_name, player_runs)
+```
+
+**Object-oriented approach:**
+
+```python
+class Player:
+    def display_player(self):
+        print(f"Player: {self.name}")
+        print(f"Runs: {self.runs}")
+
+
+player = Player()
+player.name = "Virat"
+player.runs = 85
+
+player.display_player()
+```
+
+**Output:**
+
+```text
+Player: Virat
+Runs: 85
+```
+
+The OOP approach groups related data and functionality together.
+
+### Four Major OOP Principles
+
+1. Encapsulation
+2. Abstraction
+3. Inheritance
+4. Polymorphism
+
+Today, we'll focus on **encapsulation and abstraction**. Inheritance and polymorphism are covered in Day 15.
+
+---
+
+## 2. Classes and Objects
+
+### 2.1 What is a Class?
+
+A class is a blueprint or template used to create objects.
+
+It defines the data and behavior that its objects can have.
+
+**Example:**
+
+```python
+class Player:
+    pass
+```
+
+Here:
+
+- `class` is the keyword used to define a class.
+- `Player` is the class name.
+- `pass` indicates that the class currently has no implementation.
+
+Python naming convention generally uses **PascalCase** for class names.
+
+**Examples:**
+
+- `Player`
+- `Team`
+- `MatchDetails`
+- `UserProfile`
+
+### 2.2 What is an Object?
+
+An object is an instance of a class.
+
+We create an object by calling the class.
+
+```python
+class Player:
+    pass
+
+
+player1 = Player()
+player2 = Player()
+
+print(player1)
+print(player2)
+```
+
+Here:
+
+- `Player` is the class.
+- `player1` is an object.
+- `player2` is another object.
+
+Both objects are created from the same class, but they are separate instances.
+
+### 2.3 Adding Attributes to Objects
+
+Attributes represent the data associated with an object.
+
+```python
+class Player:
+    pass
+
+
+player1 = Player()
+
+player1.name = "Virat"
+player1.runs = 85
+
+print(player1.name)
+print(player1.runs)
+```
+
+**Output:**
+
+```text
+Virat
+85
+```
+
+We can also create another object:
+
+```python
+player2 = Player()
+
+player2.name = "Rohit"
+player2.runs = 45
+
+print(player2.name)
+print(player2.runs)
+```
+
+Each object maintains its own attributes.
+
+**Important:** Python allows attributes to be added dynamically, but defining expected attributes in the initializer is usually a better practice.
+
+---
+
+## 3. Constructor – `__init__()`
+
+A constructor-like initialization method is used to initialize an object's attributes when an object is created.
+
+In Python, `__init__()` initializes an already-created instance.
+
+```python
+class Player:
+    def __init__(self, name, runs):
+        self.name = name
+        self.runs = runs
+
+
+player1 = Player("Virat", 85)
+
+print(player1.name)
+print(player1.runs)
+```
+
+**Output:**
+
+```text
+Virat
+85
+```
+
+### 3.1 Understanding `__init__()`
+
+```python
+def __init__(self, name, runs):
+    self.name = name
+    self.runs = runs
+```
+
+Let's understand each part.
+
+| Part        | Meaning                                   |
+| ----------- | ----------------------------------------- |
+| `__init__`  | Special initialization method             |
+| `self`      | Reference to the current object           |
+| `name`      | Parameter received during object creation |
+| `runs`      | Another parameter                         |
+| `self.name` | Instance attribute                        |
+| `self.runs` | Instance attribute                        |
+
+### 3.2 What is `self`?
+
+`self` refers to the current object.
+
+It allows us to access and modify the attributes and methods belonging to that object.
+
+**Example:**
+
+```python
+class Player:
+    def __init__(self, name, runs):
+        self.name = name
+        self.runs = runs
+
+    def display_player(self):
+        print(self.name)
+        print(self.runs)
+
+
+player1 = Player("Virat", 85)
+player2 = Player("Rohit", 45)
+
+player1.display_player()
+player2.display_player()
+```
+
+**Output:**
+
+```text
+Virat
+85
+Rohit
+45
+```
+
+When we call:
+
+```python
+player1.display_player()
+```
+
+Python internally passes `player1` as the first argument to the instance method.
+
+Conceptually, this is equivalent to:
+
+```python
+Player.display_player(player1)
+```
+
+Similarly:
+
+```python
+player2.display_player()
+```
+
+is equivalent to:
+
+```python
+Player.display_player(player2)
+```
+
+This is why `self` refers to the object that calls the method.
+
+### 3.3 Is `self` a Keyword?
+
+No. `self` is a naming convention, not a reserved Python keyword.
+
+You could technically use another name, but always use `self` for readability and consistency.
+
+### 3.4 Can a Class Have an Initializer Without Parameters?
+
+Yes.
+
+```python
+class Player:
+    def __init__(self):
+        self.name = "Unknown"
+        self.runs = 0
+
+
+player = Player()
+
+print(player.name)
+print(player.runs)
+```
+
+**Output:**
+
+```text
+Unknown
+0
+```
+
+### 3.5 Initializer with Default Values
+
+```python
+class Player:
+    def __init__(self, name="Unknown", runs=0):
+        self.name = name
+        self.runs = runs
+
+
+player1 = Player()
+player2 = Player("Virat", 85)
+
+print(player1.name, player1.runs)
+print(player2.name, player2.runs)
+```
+
+**Output:**
+
+```text
+Unknown 0
+Virat 85
+```
+
+---
+
+## 4. Instance Variables and Class Variables
+
+This is an important OOP concept.
+
+### 4.1 Instance Variables
+
+Instance variables belong to individual objects.
+
+Each object can have its own values.
+
+```python
+class Player:
+    def __init__(self, name, runs):
+        self.name = name
+        self.runs = runs
+
+
+player1 = Player("Virat", 85)
+player2 = Player("Rohit", 45)
+
+print(player1.name)
+print(player2.name)
+```
+
+Here, `name` and `runs` are instance variables.
+
+Changing one object's instance variable does not automatically change another object's value.
+
+```python
+player1.runs = 100
+
+print(player1.runs)
+print(player2.runs)
+```
+
+**Output:**
+
+```text
+100
+45
+```
+
+### 4.2 Class Variables
+
+Class variables are defined directly inside a class, outside instance methods.
+
+They are shared through the class and are available to its instances unless shadowed by an instance attribute.
+
+```python
+class Player:
+    team_name = "India"
+
+    def __init__(self, name, runs):
+        self.name = name
+        self.runs = runs
+
+
+player1 = Player("Virat", 85)
+player2 = Player("Rohit", 45)
+
+print(player1.team_name)
+print(player2.team_name)
+print(Player.team_name)
+```
+
+**Output:**
+
+```text
+India
+India
+India
+```
+
+Here:
+
+- `team_name` is a class variable.
+- `name` is an instance variable.
+- `runs` is an instance variable.
+
+### 4.3 Modifying Class Variables
+
+You can modify a class variable through the class itself.
+
+```python
+class Player:
+    team_name = "India"
+
+
+player1 = Player()
+player2 = Player()
+
+Player.team_name = "India A"
+
+print(player1.team_name)
+print(player2.team_name)
+```
+
+**Output:**
+
+```text
+India A
+India A
+```
+
+### 4.4 Important Difference: Class vs Instance Assignment
+
+Consider this:
+
+```python
+class Player:
+    team_name = "India"
+
+
+player1 = Player()
+player2 = Player()
+
+player1.team_name = "Australia"
+
+print(player1.team_name)
+print(player2.team_name)
+print(Player.team_name)
+```
+
+**Output:**
+
+```text
+Australia
+India
+India
+```
+
+**Why?**
+
+When you assign:
+
+```python
+player1.team_name = "Australia"
+```
+
+Python creates an instance attribute named `team_name` on `player1`.
+
+It does not modify the class variable.
+
+This is called **attribute shadowing**.
+
+### Comparison
+
+| Instance Variable                     | Class Variable                     |
+| ------------------------------------- | ---------------------------------- |
+| Belongs to an object                  | Belongs to a class                 |
+| Usually defined using `self`          | Defined directly inside the class  |
+| Each object can have a separate value | Shared through the class           |
+| Access using an instance              | Access using the class or instance |
+
+**Practical rule:** Use instance variables for player-specific data and class variables for genuinely shared class-level data.
+
+Avoid using mutable class variables such as lists or dictionaries for per-object data unless sharing is intentional.
+
+---
+
+## 5. Instance Methods
+
+An instance method operates on a particular object.
+
+It receives `self` as its first parameter.
+
+```python
+class Player:
+    def __init__(self, name, runs):
+        self.name = name
+        self.runs = runs
+
+    def display_details(self):
+        print(f"Name: {self.name}")
+        print(f"Runs: {self.runs}")
+
+    def update_runs(self, new_runs):
+        self.runs = new_runs
+
+
+player = Player("Virat", 85)
+
+player.display_details()
+
+player.update_runs(100)
+
+player.display_details()
+```
+
+**Output:**
+
+```text
+Name: Virat
+Runs: 85
+Name: Virat
+Runs: 100
+```
+
+Here:
+
+- `display_details()` reads the object's data.
+- `update_runs()` modifies the object's data.
+
+Both are instance methods because they operate on `self`.
+
+---
+
+## 6. Class Methods
+
+A class method operates on the class itself rather than a particular instance.
+
+It uses the `@classmethod` decorator and receives `cls` as its first parameter.
+
+```python
+class Player:
+    team_name = "India"
+
+    @classmethod
+    def update_team_name(cls, new_name):
+        cls.team_name = new_name
+
+
+Player.update_team_name("India A")
+
+print(Player.team_name)
+```
+
+**Output:**
+
+```text
+India A
+```
+
+### 6.1 Understanding `cls`
+
+Just as `self` refers to the current object, `cls` refers to the current class.
+
+**Example:**
+
+```python
+class Player:
+    team_name = "India"
+
+    @classmethod
+    def display_team(cls):
+        print(cls.team_name)
+
+
+Player.display_team()
+```
+
+**Output:**
+
+```text
+India
+```
+
+### 6.2 Class Method as an Alternative Constructor
+
+Class methods are often used to create objects from alternative input formats.
+
+```python
+class Player:
+    def __init__(self, name, runs):
+        self.name = name
+        self.runs = runs
+
+    @classmethod
+    def from_string(cls, player_data):
+        name, runs = player_data.split(",")
+        return cls(name, int(runs))
+
+
+player = Player.from_string("Virat,85")
+
+print(player.name)
+print(player.runs)
+```
+
+**Output:**
+
+```text
+Virat
+85
+```
+
+Here:
+
+1. `from_string()` receives a string.
+2. `split(",")` separates the name and runs.
+3. `cls(name, int(runs))` creates a new object.
+4. The new object is returned.
+
+This is called an **alternative constructor**.
+
+---
+
+## 7. Static Methods
+
+A static method is a method that belongs to the class's namespace but does not automatically receive `self` or `cls`.
+
+It uses the `@staticmethod` decorator.
+
+Use it when a function is logically related to a class but does not need access to instance or class state.
+
+```python
+class Player:
+    @staticmethod
+    def is_valid_score(runs):
+        return runs >= 0
+
+
+print(Player.is_valid_score(85))
+print(Player.is_valid_score(-10))
+```
+
+**Output:**
+
+```text
+True
+False
+```
+
+Here, `is_valid_score()` does not need player-specific information or class-level information.
+
+### Another Example
+
+```python
+class CricketRules:
+    @staticmethod
+    def calculate_strike_rate(runs, balls):
+        if balls == 0:
+            return 0
+
+        return (runs / balls) * 100
+
+
+print(CricketRules.calculate_strike_rate(85, 50))
+```
+
+**Output:**
+
+```text
+170.0
+```
+
+### Instance vs Class vs Static Methods
+
+| Feature              | Instance Method   | Class Method           | Static Method          |
+| -------------------- | ----------------- | ---------------------- | ---------------------- |
+| Decorator            | None              | `@classmethod`         | `@staticmethod`        |
+| First parameter      | `self`            | `cls`                  | No automatic parameter |
+| Access instance data | Yes               | No automatic instance  | No automatic instance  |
+| Access class data    | Yes               | Yes                    | No automatic class     |
+| Main purpose         | Object operations | Class-level operations | Related utility logic  |
+
+### Quick Visual Comparison
+
+**Instance method**
+
+```python
+player.display_details()
+```
+
+Works with a particular player object.
+
+**Class method**
+
+```python
+Player.update_team_name("India A")
+```
+
+Works with class-level information.
+
+**Static method**
+
+```python
+Player.is_valid_score(85)
+```
+
+Performs related logic without needing object or class state.
+
+---
+
+## 8. Encapsulation
+
+Encapsulation is the OOP principle of grouping data and the methods that operate on that data inside a class, while controlling how the internal state is accessed or modified.
+
+For example, consider a bank account.
+
+It contains:
+
+- Account holder name.
+- Account balance.
+- Deposit operation.
+- Withdrawal operation.
+
+We should not allow arbitrary updates to the balance without validation.
+
+### 8.1 Public Attributes
+
+Public attributes can be accessed from outside the class.
+
+```python
+class BankAccount:
+    def __init__(self, balance):
+        self.balance = balance
+
+
+account = BankAccount(1000)
+
+print(account.balance)
+
+account.balance = -500
+
+print(account.balance)
+```
+
+**Output:**
+
+```text
+1000
+-500
+```
+
+There is no validation preventing the invalid balance.
+
+### 8.2 Protected Attributes
+
+A single underscore prefix indicates that an attribute is intended for internal or subclass use.
+
+```python
+class BankAccount:
+    def __init__(self, balance):
+        self._balance = balance
+
+
+account = BankAccount(1000)
+
+print(account._balance)
+```
+
+A single underscore is a convention, not enforced access control. Python still allows access.
+
+### 8.3 Private Attributes
+
+A double underscore prefix triggers name mangling.
+
+```python
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance
+
+
+account = BankAccount(1000)
+
+# print(account.__balance)  # AttributeError
+```
+
+Python transforms the attribute name internally, approximately to:
+
+```python
+account._BankAccount__balance
+```
+
+This helps avoid accidental access and naming conflicts. It is not strong security or absolute privacy.
+
+### 8.4 Encapsulation with Methods
+
+A better approach is to expose controlled operations.
+
+```python
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance
+
+    def deposit(self, amount):
+        if amount <= 0:
+            print("Deposit amount must be positive")
+            return
+
+        self.__balance += amount
+        print("Deposit successful")
+
+    def withdraw(self, amount):
+        if amount <= 0:
+            print("Withdrawal amount must be positive")
+            return
+
+        if amount > self.__balance:
+            print("Insufficient balance")
+            return
+
+        self.__balance -= amount
+        print("Withdrawal successful")
+
+    def display_balance(self):
+        print(f"Balance: {self.__balance}")
+
+
+account = BankAccount(1000)
+
+account.deposit(500)
+account.withdraw(200)
+account.display_balance()
+```
+
+**Output:**
+
+```text
+Deposit successful
+Withdrawal successful
+Balance: 1300
+```
+
+The balance is modified through controlled methods rather than arbitrary public assignment.
+
+### 8.5 Properties – Controlled Attribute Access
+
+Python provides the `@property` decorator to expose a method like an attribute.
+
+```python
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance
+
+    @property
+    def balance(self):
+        return self.__balance
+
+
+account = BankAccount(1000)
+
+print(account.balance)
+```
+
+**Output:**
+
+```text
+1000
+```
+
+Now we can add a setter to validate updates.
+
+```python
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance
+
+    @property
+    def balance(self):
+        return self.__balance
+
+    @balance.setter
+    def balance(self, amount):
+        if amount < 0:
+            raise ValueError("Balance cannot be negative")
+
+        self.__balance = amount
+
+
+account = BankAccount(1000)
+
+account.balance = 2000
+
+print(account.balance)
+```
+
+**Output:**
+
+```text
+2000
+```
+
+If we try:
+
+```python
+account.balance = -500
+```
+
+Python raises:
+
+```text
+ValueError: Balance cannot be negative
+```
+
+**Remember:** `@property` lets you use method-based logic through attribute syntax.
+
+---
+
+## 9. Abstraction
+
+Abstraction means hiding implementation details and exposing only the essential functionality.
+
+Consider a cricket scoring application.
+
+A user clicks the "Record Ball" button. They don't need to understand:
+
+- How the backend validates the delivery.
+- How the score is updated.
+- How the database is modified.
+- How the WebSocket event is emitted.
+
+They only need the operation:
+
+```python
+match.record_ball()
+```
+
+This is the idea behind abstraction: expose what an object can do while hiding unnecessary implementation details.
+
+### 9.1 Abstract Classes
+
+Python provides the `abc` module for defining abstract base classes.
+
+An abstract class defines a contract that its subclasses must implement.
+
+```python
+from abc import ABC, abstractmethod
+
+
+class Payment(ABC):
+    @abstractmethod
+    def pay(self, amount):
+        pass
+```
+
+Here:
+
+- `ABC` is the abstract base class.
+- `@abstractmethod` marks a method that subclasses must implement.
+- `Payment` defines the required interface.
+
+### 9.2 Implementing an Abstract Class
+
+```python
+from abc import ABC, abstractmethod
+
+
+class Payment(ABC):
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+
+class CreditCardPayment(Payment):
+    def pay(self, amount):
+        print(f"Paid {amount} using Credit Card")
+
+
+class UpiPayment(Payment):
+    def pay(self, amount):
+        print(f"Paid {amount} using UPI")
+
+
+payment1 = CreditCardPayment()
+payment2 = UpiPayment()
+
+payment1.pay(1000)
+payment2.pay(500)
+```
+
+**Output:**
+
+```text
+Paid 1000 using Credit Card
+Paid 500 using UPI
+```
+
+Both classes implement the required `pay()` method.
+
+### 9.3 Why Can't We Create an Object of an Abstract Class?
+
+This is not allowed:
+
+```python
+payment = Payment()
+```
+
+Python raises a `TypeError` because the abstract method has not been implemented.
+
+### 9.4 Encapsulation vs Abstraction
+
+| Encapsulation                      | Abstraction                     |
+| ---------------------------------- | ------------------------------- |
+| Groups data and behavior together  | Hides implementation complexity |
+| Controls access to internal state  | Exposes essential operations    |
+| Focuses on protecting object state | Focuses on simplifying usage    |
+| Example: private bank balance      | Example: payment interface      |
+
+**Simple way to remember:**
+
+- **Encapsulation:** How do we control access to data?
+- **Abstraction:** What should the user need to know?
+
+---
+
+## 10. Complete OOP Example
+
+Let's combine several concepts into a single cricket player class.
+
+```python
+class Player:
+    team_name = "India"
+
+    def __init__(self, name, runs, balls):
+        self.name = name
+        self.__runs = runs
+        self.balls = balls
+
+    def display_details(self):
+        print(f"Player: {self.name}")
+        print(f"Team: {self.team_name}")
+        print(f"Runs: {self.__runs}")
+        print(f"Balls: {self.balls}")
+
+    def update_runs(self, runs):
+        if runs < 0:
+            raise ValueError("Runs cannot be negative")
+
+        self.__runs = runs
+
+    @property
+    def runs(self):
+        return self.__runs
+
+    @classmethod
+    def update_team(cls, team_name):
+        cls.team_name = team_name
+
+    @staticmethod
+    def is_valid_score(runs):
+        return runs >= 0
+
+
+player1 = Player("Virat", 85, 50)
+
+player1.display_details()
+
+player1.update_runs(100)
+
+print("Updated runs:", player1.runs)
+
+Player.update_team("India A")
+
+print("Updated team:", player1.team_name)
+
+print(Player.is_valid_score(100))
+```
+
+This example combines:
+
+- Class and object creation.
+- Initializer.
+- Instance variables.
+- Class variables.
+- Instance methods.
+- Class methods.
+- Static methods.
+- Encapsulation.
+- Property-based access.
+
+---
+
+## 11. Interview Questions and Answers
+
+**Q1. What is OOP?**
+
+OOP is a programming paradigm that organizes software around classes and objects, combining data and related behavior.
+
+**Q2. What is a class?**
+
+A class is a blueprint used to create objects.
+
+**Q3. What is an object?**
+
+An object is an instance of a class with its own state and behavior.
+
+**Q4. What is `self`?**
+
+`self` refers to the current object and is used to access its attributes and instance methods.
+
+**Q5. Is `self` a keyword?**
+
+No. It is a convention used for the first parameter of instance methods.
+
+**Q6. What is `__init__()`?**
+
+It is a special initialization method automatically called when an object is created.
+
+**Q7. What is the difference between instance and class variables?**
+
+Instance variables belong to individual objects, while class variables are shared through the class.
+
+**Q8. What is an instance method?**
+
+A method that operates on an individual object and receives `self`.
+
+**Q9. What is a class method?**
+
+A method that receives `cls` and operates on class-level information.
+
+**Q10. What is a static method?**
+
+A method defined inside a class that does not automatically receive `self` or `cls`.
+
+**Q11. What is encapsulation?**
+
+Encapsulation groups data and related methods inside a class and provides controlled access to internal state.
+
+**Q12. Does Python support private variables?**
+
+Python uses name mangling with double-underscore attributes to reduce accidental access and naming conflicts, but it does not enforce absolute private access.
+
+**Q13. What is abstraction?**
+
+Abstraction hides implementation details and exposes only essential functionality.
+
+**Q14. What is an abstract class?**
+
+An abstract class defines a common interface and can require subclasses to implement specific methods.
+
+**Q15. What is the difference between `@classmethod` and `@staticmethod`?**
+
+A class method receives `cls` automatically, while a static method receives neither `self` nor `cls` automatically.
+
+---
+
+## 12. Practical Coding Tasks
+
+Try these tasks independently. Send your code for review before asking for solutions.
+
+### Task 1: Create a Player Class
+
+Create a `Player` class with:
+
+- `name`
+- `age`
+- `runs`
+- `team_name`
+
+Create two player objects and display their details.
+
+### Task 2: Initializer and Instance Variables
+
+Create a `Student` class.
+
+- Initialize `name`, `age`, and `marks` using `__init__()`.
+- Create three student objects.
+- Update the marks of one student.
+- Display all student details.
+
+### Task 3: Class Variables
+
+Create a `Player` class with a class variable:
+
+```python
+team_name = "India"
+```
+
+- Create three player objects.
+- Display the team name.
+- Update the team name using the class.
+- Demonstrate what happens when you assign a different `team_name` directly to one object.
+
+### Task 4: Instance Methods
+
+Create a `BankAccount` class.
+
+Implement:
+
+- `deposit()`
+- `withdraw()`
+- `display_balance()`
+
+Validate that deposits and withdrawals are positive and withdrawals do not exceed the balance.
+
+### Task 5: Class Methods
+
+Create a `Player` class with:
+
+- Name
+- Runs
+- Team name
+
+Implement a class method to update the team name.
+
+Also implement an alternative constructor that creates a player from a string such as:
+
+```text
+Virat,85
+```
+
+### Task 6: Static Methods
+
+Create a `CricketRules` class with static methods to:
+
+- Check whether runs are valid.
+- Calculate strike rate.
+- Calculate batting average, handling zero dismissals appropriately.
+
+### Task 7: Encapsulation
+
+Create a `BankAccount` class with a private balance.
+
+- Add a deposit method.
+- Add a withdrawal method.
+- Add a method to display balance.
+- Prevent negative deposits and withdrawals.
+- Try accessing the private balance directly and observe what happens.
+
+### Task 8: Properties
+
+Extend the bank account example.
+
+- Add a `@property` for balance.
+- Add a setter.
+- Prevent negative balance assignments.
+- Display the balance using attribute syntax.
+
+### Task 9: Abstraction
+
+Create an abstract class called `Notification`.
+
+Add an abstract method called `send()`.
+
+Create two subclasses:
+
+- `EmailNotification`
+- `SmsNotification`
+
+Implement the `send()` method in both classes.
+
+---
+
+## 13. Knowledge Check
+
+Answer these questions in your own words:
+
+1. What is the difference between a class and an object?
+2. What is the purpose of `__init__()`?
+3. Why do we use `self`?
+4. Is `self` a Python keyword?
+5. What is the difference between instance and class variables?
+6. What happens when an instance variable has the same name as a class variable?
+7. What is the difference between instance, class, and static methods?
+8. What is the purpose of `@classmethod`?
+9. What is the purpose of `@staticmethod`?
+10. What is encapsulation?
+11. What is the difference between `_variable` and `__variable`?
+12. What is name mangling?
+13. What is abstraction?
+14. Why do we use abstract classes?
+15. Can we directly create an object of an abstract class containing unimplemented abstract methods?
+
+---
