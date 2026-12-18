@@ -12419,3 +12419,1222 @@ Answer these questions in your own words:
 15. Can we directly create an object of an abstract class containing unimplemented abstract methods?
 
 ---
+
+# Python – Day 15: Inheritance, Polymorphism, Method Overriding & Dunder Methods
+
+---
+
+## 1. Inheritance
+
+### 1.1 What is Inheritance?
+
+Inheritance is an OOP concept that allows one class to acquire the properties and methods of another class.
+
+Instead of writing the same code repeatedly, we can create a parent class containing common functionality and reuse it in child classes.
+
+Imagine we are developing a cricket application.
+
+We have different types of players:
+
+- Batsman
+- Bowler
+- All-rounder
+
+All players share common properties:
+
+- Name
+- Age
+- Team name
+- Player details
+
+However, each player type has different functionality.
+
+Instead of creating all properties repeatedly, we can create a common `Player` class and inherit it.
+
+### 1.2 Parent Class and Child Class
+
+- **Parent class (Base class):** The class whose properties and methods are inherited.
+- **Child class (Derived class):** The class that inherits properties and methods from another class.
+
+**Example:**
+
+```python
+class Player:
+    def __init__(self, name, age, team_name):
+        self.name = name
+        self.age = age
+        self.team_name = team_name
+
+    def display_details(self):
+        print(f"Name: {self.name}")
+        print(f"Age: {self.age}")
+        print(f"Team: {self.team_name}")
+
+
+class Batsman(Player):
+    def __init__(self, name, age, team_name, total_runs):
+        super().__init__(name, age, team_name)
+        self.total_runs = total_runs
+
+    def display_runs(self):
+        print(f"Total Runs: {self.total_runs}")
+
+
+player = Batsman("Virat", 37, "India", 14000)
+
+player.display_details()
+player.display_runs()
+```
+
+**Output:**
+
+```text
+Name: Virat
+Age: 37
+Team: India
+Total Runs: 14000
+```
+
+### Understanding the Code
+
+**Step 1 – Parent class**
+
+```python
+class Player:
+```
+
+This is our parent class. It contains common player information.
+
+**Step 2 – Child class**
+
+```python
+class Batsman(Player):
+```
+
+By placing `Player` inside the parentheses, `Batsman` inherits from `Player`.
+
+**Step 3 – Constructor**
+
+```python
+def __init__(self, name, age, team_name, total_runs):
+```
+
+The child constructor accepts its own property (`total_runs`) along with the parent properties.
+
+**Step 4 – Calling the parent constructor**
+
+```python
+super().__init__(name, age, team_name)
+```
+
+This calls the next appropriate implementation of `__init__()` in the method resolution order (MRO).
+
+It initializes:
+
+- `self.name`
+- `self.age`
+- `self.team_name`
+
+**Step 5 – Child-specific property**
+
+```python
+self.total_runs = total_runs
+```
+
+This property belongs specifically to the `Batsman` class.
+
+**Step 6 – Reusing parent methods**
+
+```python
+player.display_details()
+```
+
+Even though `display_details()` is not defined inside `Batsman`, the child object can access it through inheritance.
+
+---
+
+## 2. Types of Inheritance
+
+Python supports several inheritance patterns.
+
+### 2.1 Single Inheritance
+
+One child class inherits from one parent class.
+
+```python
+class Player:
+    def display(self):
+        print("Player details")
+
+
+class Batsman(Player):
+    def batting(self):
+        print("Batting")
+
+
+player = Batsman()
+
+player.display()
+player.batting()
+```
+
+Here, `Batsman` inherits from `Player`.
+
+### 2.2 Multilevel Inheritance
+
+A class inherits from another child class, creating multiple levels.
+
+```python
+class Person:
+    def display_person(self):
+        print("Person details")
+
+
+class Player(Person):
+    def display_player(self):
+        print("Player details")
+
+
+class Batsman(Player):
+    def display_batting(self):
+        print("Batsman details")
+
+
+player = Batsman()
+
+player.display_person()
+player.display_player()
+player.display_batting()
+```
+
+**Inheritance chain:**
+
+```text
+Person → Player → Batsman
+```
+
+The `Batsman` class can access methods from both `Player` and `Person`.
+
+### 2.3 Multiple Inheritance
+
+One child class inherits from multiple parent classes.
+
+```python
+class Batting:
+    def batting(self):
+        print("Player is batting")
+
+
+class Bowling:
+    def bowling(self):
+        print("Player is bowling")
+
+
+class AllRounder(Batting, Bowling):
+    pass
+
+
+player = AllRounder()
+
+player.batting()
+player.bowling()
+```
+
+**Output:**
+
+```text
+Player is batting
+Player is bowling
+```
+
+Here, `AllRounder` inherits from both `Batting` and `Bowling`.
+
+### 2.4 Hierarchical Inheritance
+
+Multiple child classes inherit from the same parent class.
+
+```python
+class Player:
+    def display(self):
+        print("Common player details")
+
+
+class Batsman(Player):
+    pass
+
+
+class Bowler(Player):
+    pass
+
+
+batsman = Batsman()
+bowler = Bowler()
+
+batsman.display()
+bowler.display()
+```
+
+Both child classes inherit the same parent method.
+
+### 2.5 Hybrid Inheritance
+
+Hybrid inheritance combines two or more inheritance patterns.
+
+For example, a class hierarchy can combine multilevel and multiple inheritance.
+
+```python
+class Person:
+    pass
+
+
+class Player(Person):
+    pass
+
+
+class Coach(Person):
+    pass
+
+
+class PlayerCoach(Player, Coach):
+    pass
+```
+
+This combines hierarchical and multiple inheritance.
+
+**Remember:** Python supports all these inheritance patterns.
+
+### Inheritance Types – Quick Revision
+
+| Type         | Meaning                                   |
+| ------------ | ----------------------------------------- |
+| Single       | One child inherits from one parent        |
+| Multilevel   | Inheritance across multiple levels        |
+| Multiple     | One child inherits from multiple parents  |
+| Hierarchical | Multiple children inherit from one parent |
+| Hybrid       | Combination of inheritance patterns       |
+
+---
+
+## 3. `super()` Function
+
+### 3.1 What is `super()`?
+
+`super()` allows a class to access the next implementation of a method in the Method Resolution Order (MRO).
+
+It is commonly used to:
+
+- Call a parent constructor.
+- Reuse a parent method.
+- Extend existing functionality without duplicating code.
+
+### Example 1 – Calling Parent Constructor
+
+```python
+class Player:
+    def __init__(self, name):
+        self.name = name
+
+
+class Batsman(Player):
+    def __init__(self, name, runs):
+        super().__init__(name)
+        self.runs = runs
+
+
+player = Batsman("Virat", 14000)
+
+print(player.name)
+print(player.runs)
+```
+
+**Output:**
+
+```text
+Virat
+14000
+```
+
+Without `super()`, you would need to initialize `name` again inside the child constructor.
+
+### Example 2 – Calling Parent Method
+
+```python
+class Player:
+    def display(self):
+        print("Player details")
+
+
+class Batsman(Player):
+    def display(self):
+        super().display()
+        print("Batsman details")
+
+
+player = Batsman()
+player.display()
+```
+
+**Output:**
+
+```text
+Player details
+Batsman details
+```
+
+Here:
+
+```python
+super().display()
+```
+
+Calls the next `display()` implementation in the MRO.
+
+Then the child class executes its own additional logic.
+
+### 3.2 What Happens Without `super()`?
+
+```python
+class Player:
+    def display(self):
+        print("Player details")
+
+
+class Batsman(Player):
+    def display(self):
+        print("Batsman details")
+
+
+player = Batsman()
+player.display()
+```
+
+**Output:**
+
+```text
+Batsman details
+```
+
+The child method replaces the inherited method for this call. The parent implementation is not automatically executed.
+
+---
+
+## 4. Method Resolution Order (MRO)
+
+### 4.1 What is MRO?
+
+MRO stands for Method Resolution Order.
+
+It determines the order in which Python searches classes when looking for a method or attribute.
+
+This is especially important in multiple inheritance.
+
+**Example:**
+
+```python
+class Batting:
+    def display(self):
+        print("Batting")
+
+
+class Bowling:
+    def display(self):
+        print("Bowling")
+
+
+class AllRounder(Batting, Bowling):
+    pass
+
+
+player = AllRounder()
+player.display()
+```
+
+**Output:**
+
+```text
+Batting
+```
+
+**Why?**
+
+Because the inheritance order is:
+
+```python
+class AllRounder(Batting, Bowling):
+```
+
+Python checks `Batting` before `Bowling`.
+
+You can inspect the MRO:
+
+```python
+print(AllRounder.mro())
+```
+
+**Output:**
+
+```text
+[
+    <class '__main__.AllRounder'>,
+    <class '__main__.Batting'>,
+    <class '__main__.Bowling'>,
+    <class 'object'>
+]
+```
+
+Python searches in this order:
+
+1. `AllRounder`
+2. `Batting`
+3. `Bowling`
+4. `object`
+
+**Important:** `super()` follows MRO, not necessarily a direct parent class. This matters when working with multiple inheritance.
+
+---
+
+## 5. Method Overriding
+
+### 5.1 What is Method Overriding?
+
+Method overriding happens when a child class defines a method with the same name as a method in its parent class.
+
+The child class provides its own implementation.
+
+**Example:**
+
+```python
+class Player:
+    def display_role(self):
+        print("General Player")
+
+
+class Batsman(Player):
+    def display_role(self):
+        print("Batsman")
+
+
+class Bowler(Player):
+    def display_role(self):
+        print("Bowler")
+
+
+batsman = Batsman()
+bowler = Bowler()
+
+batsman.display_role()
+bowler.display_role()
+```
+
+**Output:**
+
+```text
+Batsman
+Bowler
+```
+
+Although both classes inherit from `Player`, they provide their own implementation of `display_role()`.
+
+### Why Do We Need Overriding?
+
+Imagine you are developing ScoreWick.
+
+Different player types need different behavior:
+
+- Batsman → Display batting statistics.
+- Bowler → Display bowling statistics.
+- All-rounder → Display both statistics.
+
+Rather than creating unrelated method names, you can use the same method name and implement it differently in each class.
+
+---
+
+## 6. Polymorphism
+
+### 6.1 What is Polymorphism?
+
+Polymorphism means "many forms".
+
+In Python, the same method name or operation can behave differently depending on the object using it.
+
+**Example:**
+
+```python
+class Batsman:
+    def play(self):
+        print("Playing a batting shot")
+
+
+class Bowler:
+    def play(self):
+        print("Bowling the ball")
+
+
+class WicketKeeper:
+    def play(self):
+        print("Keeping wickets")
+
+
+players = [
+    Batsman(),
+    Bowler(),
+    WicketKeeper()
+]
+
+for player in players:
+    player.play()
+```
+
+**Output:**
+
+```text
+Playing a batting shot
+Bowling the ball
+Keeping wickets
+```
+
+Notice:
+
+- The method name is the same: `play()`.
+- Each object has a different implementation.
+- Python executes the appropriate method based on the object.
+
+This is polymorphism.
+
+### 6.2 Polymorphism Through Inheritance
+
+```python
+class Player:
+    def play(self):
+        print("Player is playing")
+
+
+class Batsman(Player):
+    def play(self):
+        print("Batsman is batting")
+
+
+class Bowler(Player):
+    def play(self):
+        print("Bowler is bowling")
+
+
+players = [Batsman(), Bowler(), Player()]
+
+for player in players:
+    player.play()
+```
+
+**Output:**
+
+```text
+Batsman is batting
+Bowler is bowling
+Player is playing
+```
+
+This is an example of runtime polymorphism through method overriding.
+
+### 6.3 Duck Typing
+
+Duck typing is another important Python concept.
+
+The idea is:
+
+"If an object behaves like the required type, Python can use it, regardless of its actual class."
+
+**Example:**
+
+```python
+class Batsman:
+    def play(self):
+        print("Batting")
+
+
+class Bowler:
+    def play(self):
+        print("Bowling")
+
+
+class Coach:
+    def play(self):
+        print("Coaching")
+
+
+def start_match(person):
+    person.play()
+
+
+start_match(Batsman())
+start_match(Bowler())
+start_match(Coach())
+```
+
+**Output:**
+
+```text
+Batting
+Bowling
+Coaching
+```
+
+Notice that `start_match()` does not check whether the object is a `Player`, `Batsman`, or `Bowler`.
+
+It only expects the object to have a callable `play()` method.
+
+**Real-world connection:** This is useful when designing reusable functions that work with different object types, including components from different modules.
+
+---
+
+## 7. Dunder Methods (Magic Methods)
+
+### 7.1 What Are Dunder Methods?
+
+Dunder means double underscore.
+
+Dunder methods are special methods that start and end with double underscores.
+
+Examples:
+
+```python
+__init__()
+__str__()
+__repr__()
+__len__()
+__eq__()
+__add__()
+```
+
+Python uses these methods to define how objects behave with built-in operations.
+
+For example:
+
+```python
+print(player)
+```
+
+Internally, Python uses the object's `__str__()` method when available.
+
+### 7.2 `__str__()` Method
+
+Used to provide a readable string representation of an object.
+
+```python
+class Player:
+    def __init__(self, name, runs):
+        self.name = name
+        self.runs = runs
+
+    def __str__(self):
+        return f"{self.name} scored {self.runs} runs"
+
+
+player = Player("Virat", 120)
+
+print(player)
+```
+
+**Output:**
+
+```text
+Virat scored 120 runs
+```
+
+Without `__str__()`, printing an object usually displays a default representation containing its class and identity information.
+
+### 7.3 `__repr__()` Method
+
+Used to provide an unambiguous, developer-oriented representation of an object.
+
+```python
+class Player:
+    def __init__(self, name, runs):
+        self.name = name
+        self.runs = runs
+
+    def __repr__(self):
+        return f"Player(name={self.name!r}, runs={self.runs})"
+
+
+player = Player("Virat", 120)
+
+print(repr(player))
+```
+
+**Output:**
+
+```text
+Player(name='Virat', runs=120)
+```
+
+### Difference Between `__str__()` and `__repr__()`
+
+| `__str__()`                   | `__repr__()`                                |
+| ----------------------------- | ------------------------------------------- |
+| User-friendly representation  | Developer-friendly representation           |
+| Used by `str()` and `print()` | Used by `repr()` and interactive inspection |
+| Focuses on readability        | Focuses on clarity and debugging            |
+
+If `__str__()` is not defined, Python can fall back to `__repr__()`.
+
+### 7.4 `__len__()` Method
+
+Used when calling the built-in `len()` function on an object.
+
+```python
+class Team:
+    def __init__(self, players):
+        self.players = players
+
+    def __len__(self):
+        return len(self.players)
+
+
+team = Team(["Virat", "Rohit", "Bumrah"])
+
+print(len(team))
+```
+
+**Output:**
+
+```text
+3
+```
+
+Here, `len(team)` calls `team.__len__()`.
+
+### 7.5 `__eq__()` Method
+
+Used to define how two objects should be compared using `==`.
+
+```python
+class Player:
+    def __init__(self, name, player_code):
+        self.name = name
+        self.player_code = player_code
+
+    def __eq__(self, other):
+        if not isinstance(other, Player):
+            return NotImplemented
+
+        return self.player_code == other.player_code
+
+
+player1 = Player("Virat", "SWP001")
+player2 = Player("Virat Kohli", "SWP001")
+
+print(player1 == player2)
+```
+
+**Output:**
+
+```text
+True
+```
+
+Although the names differ, the player codes match.
+
+Python uses your custom `__eq__()` implementation for the `==` operation.
+
+### 7.6 `__add__()` Method
+
+Used to customize the behavior of the `+` operator for objects.
+
+```python
+class Score:
+    def __init__(self, runs):
+        self.runs = runs
+
+    def __add__(self, other):
+        return Score(self.runs + other.runs)
+
+
+score1 = Score(80)
+score2 = Score(60)
+
+total = score1 + score2
+
+print(total.runs)
+```
+
+**Output:**
+
+```text
+140
+```
+
+Here:
+
+```python
+score1 + score2
+```
+
+Internally invokes:
+
+```python
+score1.__add__(score2)
+```
+
+### 7.7 Other Useful Dunder Methods
+
+| Method       | Purpose                                      |
+| ------------ | -------------------------------------------- |
+| `__init__()` | Initialize an object                         |
+| `__str__()`  | Readable string representation               |
+| `__repr__()` | Developer representation                     |
+| `__len__()`  | Support `len()`                              |
+| `__eq__()`   | Customize `==`                               |
+| `__add__()`  | Customize `+`                                |
+| `__iter__()` | Make an object iterable                      |
+| `__next__()` | Return the next iterator value               |
+| `__call__()` | Allow an object to be called like a function |
+
+You don't need to memorize every dunder method today. Understand how Python uses them and how to customize common object behavior.
+
+---
+
+## 8. `isinstance()` and `issubclass()`
+
+These functions help check relationships between objects and classes.
+
+### 8.1 `isinstance()`
+
+Checks whether an object is an instance of a particular class or its subclasses.
+
+```python
+class Player:
+    pass
+
+
+class Batsman(Player):
+    pass
+
+
+player = Batsman()
+
+print(isinstance(player, Batsman))
+print(isinstance(player, Player))
+```
+
+**Output:**
+
+```text
+True
+True
+```
+
+**Why are both `True`?**
+
+Because `Batsman` inherits from `Player`.
+
+### 8.2 `issubclass()`
+
+Checks whether one class inherits from another class.
+
+```python
+class Player:
+    pass
+
+
+class Batsman(Player):
+    pass
+
+
+print(issubclass(Batsman, Player))
+print(issubclass(Player, Batsman))
+```
+
+**Output:**
+
+```text
+True
+False
+```
+
+### Difference
+
+- `isinstance()` → Checks an object.
+- `issubclass()` → Checks a class.
+
+---
+
+## 9. Properties – Getter, Setter and Deleter
+
+You already learned `@property` in Day 14. Let's understand all three operations together.
+
+Properties allow us to access methods like attributes while controlling how values are retrieved, modified, or deleted.
+
+**Example:**
+
+```python
+class Player:
+    def __init__(self, name, runs):
+        self.name = name
+        self._runs = runs
+
+    @property
+    def runs(self):
+        return self._runs
+
+    @runs.setter
+    def runs(self, value):
+        if value < 0:
+            raise ValueError("Runs cannot be negative")
+
+        self._runs = value
+
+    @runs.deleter
+    def runs(self):
+        del self._runs
+
+
+player = Player("Virat", 100)
+
+print(player.runs)
+
+player.runs = 150
+
+print(player.runs)
+
+del player.runs
+```
+
+### Understanding
+
+**Getter**
+
+```python
+@property
+def runs(self):
+    return self._runs
+```
+
+Used when reading:
+
+```python
+print(player.runs)
+```
+
+**Setter**
+
+```python
+@runs.setter
+def runs(self, value):
+    if value < 0:
+        raise ValueError("Runs cannot be negative")
+
+    self._runs = value
+```
+
+Used when modifying:
+
+```python
+player.runs = 150
+```
+
+**Deleter**
+
+```python
+@runs.deleter
+def runs(self):
+    del self._runs
+```
+
+Used when deleting:
+
+```python
+del player.runs
+```
+
+**Note:** The deleter removes the underlying attribute. Accessing `player.runs` afterward raises `AttributeError`.
+
+---
+
+## 10. Composition vs Inheritance
+
+This is an important software design concept.
+
+### 10.1 Inheritance – IS-A Relationship
+
+Inheritance represents an IS-A relationship.
+
+Examples:
+
+- Batsman IS-A Player.
+- Bowler IS-A Player.
+- All-rounder IS-A Player.
+
+```python
+class Player:
+    def play(self):
+        print("Player playing")
+
+
+class Batsman(Player):
+    pass
+```
+
+A Batsman is a type of Player.
+
+### 10.2 Composition – HAS-A Relationship
+
+Composition means one class contains or uses an object of another class.
+
+**Example:**
+
+A cricket team HAS-A collection of players.
+
+```python
+class Player:
+    def __init__(self, name):
+        self.name = name
+
+
+class Team:
+    def __init__(self, team_name, players):
+        self.team_name = team_name
+        self.players = players
+
+
+player1 = Player("Virat")
+player2 = Player("Rohit")
+
+team = Team("India", [player1, player2])
+
+for player in team.players:
+    print(player.name)
+```
+
+**Output:**
+
+```text
+Virat
+Rohit
+```
+
+Here, `Team` contains player objects.
+
+### Quick Comparison
+
+| Inheritance                         | Composition                             |
+| ----------------------------------- | --------------------------------------- |
+| IS-A relationship                   | HAS-A relationship                      |
+| Batsman → Player                    | Team → Players                          |
+| Reuse and specialize class behavior | Build functionality using other objects |
+
+### When Should You Use Each?
+
+- Use inheritance when the child genuinely represents a specialized type of parent.
+- Use composition when one object needs to contain or use another object.
+- Avoid deep inheritance hierarchies when composition provides a simpler design.
+
+In production applications, composition is often preferable for combining independent functionality.
+
+---
+
+## 11. Interview Questions and Answers
+
+**Q1. What is inheritance?**
+
+Inheritance allows a child class to reuse properties and methods from a parent class.
+
+**Q2. What are the types of inheritance in Python?**
+
+Single, multiple, multilevel, hierarchical, and hybrid inheritance.
+
+**Q3. What is `super()`?**
+
+`super()` returns a proxy that delegates method calls to the next class in the MRO.
+
+**Q4. What is method overriding?**
+
+When a child class defines its own implementation of a method already defined in its parent class.
+
+**Q5. What is polymorphism?**
+
+Polymorphism allows the same interface or method name to behave differently depending on the object.
+
+**Q6. What is duck typing?**
+
+Python focuses on what an object can do rather than requiring it to belong to a specific class.
+
+**Q7. What is MRO?**
+
+MRO determines the order in which Python searches classes for methods and attributes.
+
+**Q8. What are dunder methods?**
+
+Special methods surrounded by double underscores that customize how objects behave with Python operations.
+
+**Q9. What is the difference between `__str__()` and `__repr__()`?**
+
+`__str__()` provides a readable representation, while `__repr__()` provides a developer-oriented representation.
+
+**Q10. What is the difference between `isinstance()` and `issubclass()`?**
+
+`isinstance()` checks an object against a class. `issubclass()` checks whether one class derives from another.
+
+**Q11. What is the difference between inheritance and composition?**
+
+Inheritance represents an IS-A relationship. Composition represents a HAS-A relationship.
+
+**Q12. Does Python support multiple inheritance?**
+
+Yes. A class can inherit from multiple parent classes. Python uses MRO to resolve method lookup order.
+
+---
+
+## 12. Practical Coding Tasks
+
+Try these tasks yourself. Don't worry about writing perfect code on the first attempt.
+
+### Day 15 Task Tracker
+
+**Task 1: Single Inheritance**
+
+Create a `Player` parent class with `name` and `age`. Create a `Batsman` child class with `total_runs`. Display all details using inherited and child methods.
+
+**Task 2: Multilevel Inheritance**
+
+Create `Person → Player → Batsman`. Add one method to each class and call all three methods using a `Batsman` object.
+
+**Task 3: Multiple Inheritance**
+
+Create `Batting` and `Bowling` classes. Create an `AllRounder` class that inherits from both and uses both methods.
+
+**Task 4: Method Overriding**
+
+Create a `Player` class with a `play()` method. Override it in `Batsman` and `Bowler` with different messages.
+
+**Task 5: `super()`**
+
+Create an `Employee` parent class and `Developer` child class. Initialize common details using `super()` and add a `programming_language` property.
+
+**Task 6: Polymorphism**
+
+Create `Batsman`, `Bowler`, and `WicketKeeper` classes. Each should implement `display_role()`. Call them using one loop.
+
+**Task 7: Dunder Methods**
+
+Create a `Score` class. Implement `__str__()`, `__eq__()`, and `__add__()`. Test them using two `Score` objects.
+
+**Task 8: Composition**
+
+Create a `Player` class and a `Team` class. Store multiple `Player` objects inside `Team` and display their names.
+
+---
+
+## 13. Knowledge Check
+
+Try answering these without looking at the lesson.
+
+1. What is the difference between single and multilevel inheritance?
+2. Why do we use `super()`?
+3. What happens when a child class overrides a parent method?
+4. What is the difference between overriding and polymorphism?
+5. How does Python decide which method to call in multiple inheritance?
+6. What is the purpose of `__str__()`?
+7. What is the difference between `__eq__()` and `is`?
+8. What is the difference between inheritance and composition?
+
+---
